@@ -9,6 +9,7 @@ bash -n scripts/*.sh tests/*.sh
 bash tests/publish-deb.sh
 bash tests/build-keyring-deb.sh
 bash tests/build-metapackage.sh
+bash tests/build-suite-debs.sh
 bash tests/overlay-pipeline.sh
 ```
 
