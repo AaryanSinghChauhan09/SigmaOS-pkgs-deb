@@ -48,6 +48,15 @@ if [[ -x "${CHLOG}/scripts/build-deb.sh" ]]; then
     DEBS+=("$CHLOG_DEB")
 fi
 
+# Bash-tool components ship build-deb.sh too (Architecture: all).
+for comp in SigmaOS-doctor SigmaOS-welcome; do
+    if [[ -x "${FLEET}/${comp}/scripts/build-deb.sh" ]]; then
+        comp_deb="$("${FLEET}/${comp}/scripts/build-deb.sh" --output="${TMP}/${comp}-dist" | tail -1)"
+        [[ -f "$comp_deb" ]] || fail "$comp deb missing: $comp_deb"
+        DEBS+=("$comp_deb")
+    fi
+done
+
 # 4. Publish dry-run must emit one reprepro line per deb.
 REPO="${TMP}/repo"
 OUT="$("${ROOT}/scripts/publish-deb.sh" --repo="$REPO" --dry-run "${DEBS[@]}")"
