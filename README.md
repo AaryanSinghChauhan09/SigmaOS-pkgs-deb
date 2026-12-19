@@ -29,9 +29,15 @@ as an additional apt source.
 # Validate and preview (no reprepro needed):
 scripts/publish-deb.sh --dry-run path/to/package.deb
 
-# Real publish (requires reprepro + signing key in keyring):
+# Real publish (requires sigmaos-reprepro or reprepro on PATH;
+# signing key must already be in the local keyring):
 SIGMAOS_DEB_SIGN_KEY=<keyid> scripts/publish-deb.sh path/to/package.deb
 ```
+
+`publish-deb.sh` prefers `sigmaos-reprepro` (the SigmaOS component,
+which implements `includedeb` pool copy + Packages index regeneration)
+and falls back to the system `reprepro`. Both are invoked as
+`<bin> -b <repo> includedeb trixie-sigmaos <deb>`.
 
 Generated repo output lands in `repo/dists/` and `repo/pool/` and is
 served over HTTPS by the release pipeline.

@@ -78,14 +78,22 @@ if [[ -z "$SIGN_KEY" && "$DRY_RUN" -eq 0 ]]; then
     echo "publish-deb: warning: SIGMAOS_DEB_SIGN_KEY unset — repository will be unsigned" >&2
 fi
 
+REP_BIN=""
+for cand in sigmaos-reprepro reprepro; do
+    if command -v "$cand" >/dev/null 2>&1; then
+        REP_BIN="$cand"
+        break
+    fi
+done
+
 for deb in "${DEBS[@]}"; do
     if [[ "$DRY_RUN" -eq 1 ]]; then
-        printf 'reprepro -b %s includedeb %s %s\n' "$REPO_DIR" "$SUITE" "$deb"
+        printf '%s -b %s includedeb %s %s\n' "${REP_BIN:-reprepro}" "$REPO_DIR" "$SUITE" "$deb"
     else
-        if ! command -v reprepro >/dev/null 2>&1; then
-            echo "publish-deb: reprepro not installed; install reprepro or use --dry-run" >&2
+        if [[ -z "$REP_BIN" ]]; then
+            echo "publish-deb: neither sigmaos-reprepro nor reprepro installed; use --dry-run" >&2
             exit 1
         fi
-        reprepro -b "$REPO_DIR" includedeb "$SUITE" "$deb"
+        "$REP_BIN" -b "$REPO_DIR" includedeb "$SUITE" "$deb"
     fi
 done
