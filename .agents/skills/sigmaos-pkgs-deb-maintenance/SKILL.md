@@ -39,4 +39,5 @@ layout, manifests, or documentation.
 bash -n scripts/*.sh tests/*.sh
 bash tests/publish-deb.sh
 bash tests/build-keyring-deb.sh
+bash tests/overlay-pipeline.sh
 ```
