@@ -46,3 +46,18 @@ jobs:
 
       - name: overlay pipeline
         run: bash tests/overlay-pipeline.sh
+
+  lintian:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+
+      - name: Install lintian
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lintian
+
+      - name: Build suite metapackages
+        run: bash scripts/build-suite-debs.sh --output="$RUNNER_TEMP/debs"
+
+      - name: Lintian
+        run: lintian "$RUNNER_TEMP"/debs/*.deb
