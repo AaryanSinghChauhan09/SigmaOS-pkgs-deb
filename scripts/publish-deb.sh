@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+# publish-deb.sh — publish SigmaOS-built .deb packages into the
+# trixie-sigmaos reprepro overlay repository.
+#
+# Usage:
+#   publish-deb.sh [--repo=DIR] [--dry-run] <package.deb>...
+#
+# Environment:
+#   SIGMAOS_DEB_SIGN_KEY  GPG key ID/fingerprint for repo signing.
+#                         Empty = unsigned repo (development only).
+#
+# The rendered repo/conf/distributions is written on every run so the
+# signing state always matches the environment.
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_DIR="${SCRIPT_DIR}/../repo"
+SUITE="trixie-sigmaos"
+DRY_RUN=0
+DEBS=()
+
+usage() {
+    cat <<'EOF'
+usage: publish-deb.sh [--repo=DIR] [--dry-run] <package.deb>...
+
+Publishes .deb files into the SigmaOS trixie-sigmaos reprepro overlay.
+--dry-run validates the packages and prints the reprepro commands
+without executing them.
+EOF
+}
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --repo=*) REPO_DIR="${1#--repo=}" ;;
+        --repo) shift; REPO_DIR="${1:?--repo requires an argument}" ;;
+        --dry-run|-n) DRY_RUN=1 ;;
+        -h|--help) usage; exit 0 ;;
+        *.deb) DEBS+=("$1") ;;
+        *) echo "publish-deb: not a .deb file: $1" >&2; exit 2 ;;
+    esac
+    shift
+done
+
+if [[ ${#DEBS[@]} -eq 0 ]]; then
+    usage >&2
+    exit 2
+fi
+
+# Validate every package with dpkg-deb before touching the repo.
+for deb in "${DEBS[@]}"; do
+    if [[ ! -f "$deb" ]]; then
+        echo "publish-deb: no such file: $deb" >&2
+        exit 1
+    fi
+    if ! info="$(dpkg-deb --field "$deb" Package Version Architecture 2>&1)"; then
+        echo "publish-deb: invalid .deb $deb: $info" >&2
+        exit 1
+    fi
+    arch="$(printf '%s\n' "$info" | awk -F': ' '/^Architecture:/{print $2}')"
+    case "$arch" in
+        amd64|arm64|all) ;;
+        *) echo "publish-deb: unsupported architecture '$arch' in $deb" >&2; exit 1 ;;
+    esac
+done
+
+# Render distributions from the template.
+mkdir -p "$REPO_DIR/conf"
+SIGN_KEY="${SIGMAOS_DEB_SIGN_KEY:-}"
+if [[ -n "$SIGN_KEY" ]]; then
+    sign_line="SignWith: ${SIGN_KEY}"
+else
+    sign_line=""
+fi
+sed "s|@SIGN_WITH@|${sign_line}|" \
+    "${SCRIPT_DIR}/../repo/conf/distributions.in" \
+    > "${REPO_DIR}/conf/distributions"
+if [[ -z "$SIGN_KEY" && "$DRY_RUN" -eq 0 ]]; then
+    echo "publish-deb: warning: SIGMAOS_DEB_SIGN_KEY unset — repository will be unsigned" >&2
+fi
+
+for deb in "${DEBS[@]}"; do
+    if [[ "$DRY_RUN" -eq 1 ]]; then
+        printf 'reprepro -b %s includedeb %s %s\n' "$REPO_DIR" "$SUITE" "$deb"
+    else
+        if ! command -v reprepro >/dev/null 2>&1; then
+            echo "publish-deb: reprepro not installed; install reprepro or use --dry-run" >&2
+            exit 1
+        fi
+        reprepro -b "$REPO_DIR" includedeb "$SUITE" "$deb"
+    fi
+done

@@ -1,0 +1,31 @@
+# AGENTS.md — SigmaOS-pkgs-deb
+
+Machine-readable rules for AI agents working in this repository.
+
+## Build & Test
+
+```sh
+bash -n scripts/*.sh tests/*.sh
+bash tests/publish-deb.sh
+```
+
+## Rules
+
+- Single `main` branch; feature branches only for work needing tests,
+  merged after tests pass.
+- No hardcoded secrets — `SIGMAOS_DEB_SIGN_KEY` comes from the
+  environment or a secret manager, never committed.
+- GPL-3.0-or-later. SigmaOS identity only; no upstream project references.
+- Docs live in the GitHub Wiki; keep `docs/` minimal staging content.
+- Follow SOLID, DRY, KISS, YAGNI; fail-fast errors; secure defaults.
+- Component manifest: `COMPONENT.toml`. Interconnect: `tools-sigmaos.sh`.
+- `repo/dists/`, `repo/pool/`, and the rendered
+  `repo/conf/distributions` are generated artifacts — never commit them.
+- Publishing requires `reprepro` and a signing key in the local GPG
+  keyring; CI/maintainers run real publishes, tests only use
+  `--dry-run`.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-pkgs-deb-maintenance/SKILL.md` before
+  changing scripts, repo layout, manifests, or documentation.

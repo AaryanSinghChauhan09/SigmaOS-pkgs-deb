@@ -1,0 +1,12 @@
+# reprepro distributions template for the SigmaOS Debian overlay.
+# scripts/publish-deb.sh renders this to repo/conf/distributions,
+# substituting @SIGN_WITH@ from SIGMAOS_DEB_SIGN_KEY. An empty key
+# produces an unsigned repository (development only).
+Origin: SigmaOS
+Label: SigmaOS
+Suite: trixie-sigmaos
+Codename: trixie-sigmaos
+Architectures: amd64 arm64
+Components: main
+UtbComponents: main
+@SIGN_WITH@

@@ -1,0 +1,21 @@
+[component]
+name = "SigmaOS-pkgs-deb"
+kind = "component"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+id = "sigmaos-pkgs-deb"
+description = "SigmaOS Debian binary overlay repository tooling: reprepro trixie-sigmaos suite layout, signed .deb publish pipeline, and dpkg-deb validation"
+
+[component.metadata]
+category = "packaging"
+branch = "main"
+docs = "github-wiki"
+
+[contract]
+provides = ["sigmaos-deb-repo", "sigmaos-pkgs-deb"]
+depends_on = ["SigmaOS-dget"]
+
+[maturity]
+status = "beta"
+test_evidence = "tests/publish-deb.sh: dpkg-deb fixture build + dry-run plan + rendered distributions assertions"
+next_milestone = "first signed trixie-sigmaos pool entry (sigmaos-changelog .deb); keyring package"
