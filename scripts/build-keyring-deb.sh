@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# build-keyring-deb.sh — pack the SigmaOS archive public key into a
+# sigmaos-archive-keyring .deb for trixie-sigmaos apt consumers.
+#
+# The package installs:
+#   /usr/share/keyrings/sigmaos-archive-keyring.gpg
+#   /etc/apt/sources.list.d/sigmaos-debian.list  (signed-by entry)
+#   /usr/share/doc/sigmaos-archive-keyring/copyright
+#
+# Usage:
+#   SIGMAOS_DEB_REPO_URL=https://host/debian \
+#     build-keyring-deb.sh [--version=VER] [--output=DIR] <public-key.{gpg,asc}>
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+
+VERSION="${SIGMAOS_KEYRING_VERSION:-0.1.0-1}"
+OUT="${ROOT}/dist"
+KEY=""
+
+usage() {
+    cat <<'EOF'
+usage: build-keyring-deb.sh [--version=VER] [--output=DIR] <public-key.{gpg,asc}>
+
+Env:
+  SIGMAOS_DEB_REPO_URL    required — base URL of the trixie-sigmaos repo
+  SIGMAOS_KEYRING_VERSION package version (default 0.1.0-1)
+EOF
+}
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --version=*) VERSION="${1#--version=}" ;;
+        --version) shift; VERSION="${1:?--version requires an argument}" ;;
+        --output=*) OUT="${1#--output=}" ;;
+        --output) shift; OUT="${1:?--output requires an argument}" ;;
+        -h|--help) usage; exit 0 ;;
+        *) KEY="$1" ;;
+    esac
+    shift
+done
+
+REPO_URL="${SIGMAOS_DEB_REPO_URL:-}"
+if [[ -z "$REPO_URL" ]]; then
+    echo "build-keyring-deb: SIGMAOS_DEB_REPO_URL is required" >&2
+    exit 2
+fi
+if [[ -z "$KEY" || ! -f "$KEY" ]]; then
+    echo "build-keyring-deb: missing public key file" >&2
+    usage >&2
+    exit 2
+fi
+case "$KEY" in
+    *.gpg|*.asc) ;;
+    *) echo "build-keyring-deb: key must be .gpg or .asc: $KEY" >&2; exit 2 ;;
+esac
+
+ARCH="$(dpkg --print-architecture 2>/dev/null || uname -m)"
+STAGE="$(mktemp -d)"
+trap 'rm -rf "$STAGE"' EXIT
+
+mkdir -p "${STAGE}/DEBIAN" \
+         "${STAGE}/usr/share/keyrings" \
+         "${STAGE}/etc/apt/sources.list.d" \
+         "${STAGE}/usr/share/doc/sigmaos-archive-keyring"
+
+# Keyring payload: dearmor ASCII-armored input, copy binary as-is.
+if [[ "$KEY" == *.asc ]]; then
+    gpg --batch --yes --dearmor -o "${STAGE}/usr/share/keyrings/sigmaos-archive-keyring.gpg" "$KEY"
+else
+    install -m 644 "$KEY" "${STAGE}/usr/share/keyrings/sigmaos-archive-keyring.gpg"
+fi
+
+cat > "${STAGE}/etc/apt/sources.list.d/sigmaos-debian.list" <<EOF
+deb [signed-by=/usr/share/keyrings/sigmaos-archive-keyring.gpg] ${REPO_URL} trixie-sigmaos main
+EOF
+
+cat > "${STAGE}/usr/share/doc/sigmaos-archive-keyring/copyright" <<'EOF'
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: sigmaos-archive-keyring
+Upstream-Contact: SigmaOS Contributors <sigmaos@users.noreply.github.com>
+Source: https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb
+
+Files: *
+Copyright: SigmaOS Contributors
+License: GPL-3.0-or-later
+EOF
+
+cat > "${STAGE}/DEBIAN/control" <<EOF
+Package: sigmaos-archive-keyring
+Version: ${VERSION}
+Architecture: ${ARCH}
+Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
+Section: utils
+Priority: optional
+Description: SigmaOS Debian archive signing key and apt source
+ Ships the SigmaOS trixie-sigmaos repository public key and a
+ signed-by sources.list entry for apt.
+EOF
+
+mkdir -p "$OUT"
+DEB="${OUT}/sigmaos-archive-keyring_${VERSION}_${ARCH}.deb"
+dpkg-deb --build --root-owner-group "$STAGE" "$DEB" >/dev/null
+echo "$DEB"
