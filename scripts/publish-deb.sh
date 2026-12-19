@@ -15,15 +15,17 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="${SCRIPT_DIR}/../repo"
-SUITE="trixie-sigmaos"
+SUITE="${SIGMAOS_DEB_SUITE:-trixie-sigmaos}"
 DRY_RUN=0
 DEBS=()
 
 usage() {
     cat <<'EOF'
-usage: publish-deb.sh [--repo=DIR] [--dry-run] <package.deb>...
+usage: publish-deb.sh [--repo=DIR] [--suite=SUITE] [--dry-run] <package.deb>...
 
 Publishes .deb files into the SigmaOS trixie-sigmaos reprepro overlay.
+--suite selects the target suite (default: $SIGMAOS_DEB_SUITE or
+trixie-sigmaos; use trixie-sigmaos-security for security updates).
 --dry-run validates the packages and prints the reprepro commands
 without executing them.
 EOF
@@ -33,6 +35,8 @@ while [[ $# -gt 0 ]]; do
     case "$1" in
         --repo=*) REPO_DIR="${1#--repo=}" ;;
         --repo) shift; REPO_DIR="${1:?--repo requires an argument}" ;;
+        --suite=*) SUITE="${1#--suite=}" ;;
+        --suite) shift; SUITE="${1:?--suite requires an argument}" ;;
         --dry-run|-n) DRY_RUN=1 ;;
         -h|--help) usage; exit 0 ;;
         *.deb) DEBS+=("$1") ;;
@@ -40,6 +44,11 @@ while [[ $# -gt 0 ]]; do
     esac
     shift
 done
+
+if [[ ! "$SUITE" =~ ^[a-z0-9][a-z0-9+._-]*$ ]]; then
+    echo "publish-deb: invalid suite name: $SUITE" >&2
+    exit 2
+fi
 
 if [[ ${#DEBS[@]} -eq 0 ]]; then
     usage >&2

@@ -46,6 +46,17 @@ SIGMAOS_DEB_SIGN_KEY="TESTKEY123" "$PUBLISH" --repo="$REPO" --dry-run "$DEB" >/d
 grep -q '^SignWith: TESTKEY123$' "${REPO}/conf/distributions" \
     || fail "SignWith not rendered from SIGMAOS_DEB_SIGN_KEY"
 
+# --- --suite override targets the security suite ---
+out="$("$PUBLISH" --repo="$REPO" --suite=trixie-sigmaos-security --dry-run "$DEB")"
+grep -q "includedeb trixie-sigmaos-security ${DEB}" <<<"$out" \
+    || fail "--suite override missing from dry-run plan: $out"
+out="$(SIGMAOS_DEB_SUITE=trixie-sigmaos-security "$PUBLISH" --repo="$REPO" --dry-run "$DEB")"
+grep -q "includedeb trixie-sigmaos-security ${DEB}" <<<"$out" \
+    || fail "SIGMAOS_DEB_SUITE env not honored: $out"
+if "$PUBLISH" --repo="$REPO" --suite='Bad Suite!' --dry-run "$DEB" 2>/dev/null; then
+    fail "invalid suite name accepted"
+fi
+
 # --- rejects non-.deb argument ---
 if "$PUBLISH" --repo="$REPO" --dry-run "${TMP}/not-a-deb.txt" 2>/dev/null; then
     fail "non-.deb argument accepted"

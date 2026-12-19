@@ -10,3 +10,12 @@ Architectures: amd64 arm64
 Components: main
 UtbComponents: main
 @SIGN_WITH@
+
+Origin: SigmaOS
+Label: SigmaOS
+Suite: trixie-sigmaos-security
+Codename: trixie-sigmaos-security
+Architectures: amd64 arm64
+Components: main
+UtbComponents: main
+@SIGN_WITH@

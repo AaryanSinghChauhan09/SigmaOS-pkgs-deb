@@ -32,6 +32,9 @@ scripts/publish-deb.sh --dry-run path/to/package.deb
 # Real publish (requires sigmaos-reprepro or reprepro on PATH;
 # signing key must already be in the local keyring):
 SIGMAOS_DEB_SIGN_KEY=<keyid> scripts/publish-deb.sh path/to/package.deb
+
+# Publish a security update to the trixie-sigmaos-security suite:
+scripts/publish-deb.sh --suite=trixie-sigmaos-security path/to/package.deb
 ```
 
 `publish-deb.sh` prefers `sigmaos-reprepro` (the SigmaOS component,
