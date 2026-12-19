@@ -7,6 +7,7 @@ Machine-readable rules for AI agents working in this repository.
 ```sh
 bash -n scripts/*.sh tests/*.sh
 bash tests/publish-deb.sh
+bash tests/build-keyring-deb.sh
 ```
 
 ## Rules

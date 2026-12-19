@@ -12,7 +12,10 @@ as an additional apt source.
 - `scripts/publish-deb.sh` — validate `.deb` files with `dpkg-deb`,
   render `distributions` (optional `SignWith:` from
   `SIGMAOS_DEB_SIGN_KEY`), and run `reprepro includedeb`
-- `tests/publish-deb.sh` — dry-run/validation test suite
+- `scripts/build-keyring-deb.sh` — pack a SigmaOS archive public key
+  into a `sigmaos-archive-keyring` `.deb` (keyring + `signed-by`
+  sources.list entry); requires `SIGMAOS_DEB_REPO_URL`
+- `tests/publish-deb.sh`, `tests/build-keyring-deb.sh` — test suites
 
 ## Usage
 
