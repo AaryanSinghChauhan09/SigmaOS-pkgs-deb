@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+# build-metapackage.sh — pack a Debian metapackage (.deb with control
+# only, no payload) for composition packages like sigmaos-base.
+#
+# Usage:
+#   build-metapackage.sh --package=NAME --depends="dep1, dep2, ..." \
+#       [--version=VER] [--output=DIR] [--description=TEXT]
+#
+# Env: SIGMAOS_META_VERSION overrides the default 0.1.0-1.
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+
+PACKAGE=""
+DEPENDS=""
+VERSION="${SIGMAOS_META_VERSION:-0.1.0-1}"
+OUT="${ROOT}/dist"
+DESCRIPTION="SigmaOS metapackage"
+
+usage() {
+    cat <<'EOF'
+usage: build-metapackage.sh --package=NAME --depends="d1, d2" \
+       [--version=VER] [--output=DIR] [--description=TEXT]
+EOF
+}
+
+debian_name_ok() {
+    [[ "$1" =~ ^[a-z0-9][a-z0-9+.-]*$ ]]
+}
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --package=*) PACKAGE="${1#--package=}" ;;
+        --package) shift; PACKAGE="${1:?--package requires an argument}" ;;
+        --depends=*) DEPENDS="${1#--depends=}" ;;
+        --depends) shift; DEPENDS="${1:?--depends requires an argument}" ;;
+        --version=*) VERSION="${1#--version=}" ;;
+        --version) shift; VERSION="${1:?--version requires an argument}" ;;
+        --output=*) OUT="${1#--output=}" ;;
+        --output) shift; OUT="${1:?--output requires an argument}" ;;
+        --description=*) DESCRIPTION="${1#--description=}" ;;
+        --description) shift; DESCRIPTION="${1:?--description requires an argument}" ;;
+        -h|--help) usage; exit 0 ;;
+        *) echo "build-metapackage: unknown option: $1" >&2; exit 2 ;;
+    esac
+    shift
+done
+
+if [[ -z "$PACKAGE" || -z "$DEPENDS" ]]; then
+    usage >&2
+    exit 2
+fi
+debian_name_ok "$PACKAGE" || { echo "build-metapackage: invalid package name: $PACKAGE" >&2; exit 2; }
+# Reject empty dependency entries and obvious garbage.
+IFS=',' read -ra DEPS <<< "$DEPENDS"
+for d in "${DEPS[@]}"; do
+    d="$(echo "$d" | tr -d '[:space:]')"
+    [[ -n "$d" ]] || { echo "build-metapackage: empty dependency entry" >&2; exit 2; }
+done
+
+command -v dpkg-deb >/dev/null || { echo "build-metapackage: dpkg-deb not installed" >&2; exit 1; }
+ARCH="all"
+
+STAGE="$(mktemp -d)"
+trap 'rm -rf "$STAGE"' EXIT
+mkdir -p "${STAGE}/DEBIAN" "${STAGE}/usr/share/doc/${PACKAGE}"
+
+cat > "${STAGE}/usr/share/doc/${PACKAGE}/copyright" <<EOF
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: ${PACKAGE}
+Upstream-Contact: SigmaOS Contributors <sigmaos@users.noreply.github.com>
+Source: https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb
+
+Files: *
+Copyright: SigmaOS Contributors
+License: GPL-3.0-or-later
+EOF
+
+cat > "${STAGE}/DEBIAN/control" <<EOF
+Package: ${PACKAGE}
+Version: ${VERSION}
+Architecture: ${ARCH}
+Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
+Section: metapackages
+Priority: optional
+Depends: ${DEPENDS}
+Description: ${DESCRIPTION}
+EOF
+
+mkdir -p "$OUT"
+DEB="${OUT}/${PACKAGE}_${VERSION}_${ARCH}.deb"
+dpkg-deb --build --root-owner-group "$STAGE" "$DEB" >/dev/null
+echo "$DEB"
