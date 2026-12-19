@@ -57,6 +57,14 @@ for comp in SigmaOS-doctor SigmaOS-welcome; do
     fi
 done
 
+# sigmaos-live-credentials is packaged by the ISO component.
+LC_DEB_SCRIPT="${FLEET}/SigmaOS-ISO/scripts/build-live-credentials-deb.sh"
+if [[ -x "$LC_DEB_SCRIPT" ]]; then
+    lc_deb="$("$LC_DEB_SCRIPT" --output "${TMP}/live-credentials-debs" | awk '/^built:/{print $2; exit}')"
+    [[ -f "$lc_deb" ]] || fail "live-credentials deb missing: $lc_deb"
+    DEBS+=("$lc_deb")
+fi
+
 # 4. Publish dry-run must emit one reprepro line per deb.
 REPO="${TMP}/repo"
 OUT="$("${ROOT}/scripts/publish-deb.sh" --repo="$REPO" --dry-run "${DEBS[@]}")"
