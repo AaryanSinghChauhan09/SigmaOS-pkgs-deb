@@ -4,7 +4,8 @@
 #
 # Usage:
 #   build-metapackage.sh --package=NAME --depends="dep1, dep2, ..." \
-#       [--version=VER] [--output=DIR] [--description=TEXT]
+#       [--recommends="rec1, rec2"] [--version=VER] [--output=DIR] \
+#       [--description=TEXT]
 #
 # Env: SIGMAOS_META_VERSION overrides the default 0.1.0-1.
 set -euo pipefail
@@ -14,6 +15,7 @@ ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
 PACKAGE=""
 DEPENDS=""
+RECOMMENDS=""
 VERSION="${SIGMAOS_META_VERSION:-0.1.0-1}"
 OUT="${ROOT}/dist"
 DESCRIPTION="SigmaOS metapackage"
@@ -21,7 +23,8 @@ DESCRIPTION="SigmaOS metapackage"
 usage() {
     cat <<'EOF'
 usage: build-metapackage.sh --package=NAME --depends="d1, d2" \
-       [--version=VER] [--output=DIR] [--description=TEXT]
+       [--recommends="r1, r2"] [--version=VER] [--output=DIR] \
+       [--description=TEXT]
 EOF
 }
 
@@ -35,6 +38,8 @@ while [[ $# -gt 0 ]]; do
         --package) shift; PACKAGE="${1:?--package requires an argument}" ;;
         --depends=*) DEPENDS="${1#--depends=}" ;;
         --depends) shift; DEPENDS="${1:?--depends requires an argument}" ;;
+        --recommends=*) RECOMMENDS="${1#--recommends=}" ;;
+        --recommends) shift; RECOMMENDS="${1:?--recommends requires an argument}" ;;
         --version=*) VERSION="${1#--version=}" ;;
         --version) shift; VERSION="${1:?--version requires an argument}" ;;
         --output=*) OUT="${1#--output=}" ;;
@@ -59,6 +64,14 @@ for d in "${DEPS[@]}"; do
     [[ -n "$d" ]] || { echo "build-metapackage: empty dependency entry" >&2; exit 2; }
 done
 
+if [[ -n "$RECOMMENDS" ]]; then
+    IFS=',' read -ra RDEPS <<< "$RECOMMENDS"
+    for d in "${RDEPS[@]}"; do
+        d="$(echo "$d" | tr -d '[:space:]')"
+        [[ -n "$d" ]] || { echo "build-metapackage: empty recommends entry" >&2; exit 2; }
+    done
+fi
+
 command -v dpkg-deb >/dev/null || { echo "build-metapackage: dpkg-deb not installed" >&2; exit 1; }
 ARCH="all"
 
@@ -77,7 +90,8 @@ Copyright: SigmaOS Contributors
 License: GPL-3.0-or-later
 EOF
 
-cat > "${STAGE}/DEBIAN/control" <<EOF
+{
+cat <<EOF
 Package: ${PACKAGE}
 Version: ${VERSION}
 Architecture: ${ARCH}
@@ -85,8 +99,14 @@ Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
 Section: metapackages
 Priority: optional
 Depends: ${DEPENDS}
+EOF
+if [[ -n "$RECOMMENDS" ]]; then
+    printf 'Recommends: %s\n' "$RECOMMENDS"
+fi
+cat <<EOF
 Description: ${DESCRIPTION}
 EOF
+} > "${STAGE}/DEBIAN/control"
 
 mkdir -p "$OUT"
 DEB="${OUT}/${PACKAGE}_${VERSION}_${ARCH}.deb"

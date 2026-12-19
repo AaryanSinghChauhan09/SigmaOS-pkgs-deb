@@ -16,9 +16,12 @@ as an additional apt source.
   into a `sigmaos-archive-keyring` `.deb` (keyring + `signed-by`
   sources.list entry); requires `SIGMAOS_DEB_REPO_URL`
 - `scripts/build-metapackage.sh` — pack composition metapackages
-  (e.g. `sigmaos-base`) with an explicit `Depends:` list
+  (e.g. `sigmaos-base`) with explicit `Depends:`/`Recommends:` lists
+- `scripts/build-suite-debs.sh` + `packages/*.env` — build every
+  composition metapackage (`sigmaos-base`, `sigmaos-desktop-xfce`)
 - `tests/publish-deb.sh`, `tests/build-keyring-deb.sh`,
-  `tests/build-metapackage.sh`, `tests/overlay-pipeline.sh` — test suites
+  `tests/build-metapackage.sh`, `tests/build-suite-debs.sh`,
+  `tests/overlay-pipeline.sh` — test suites
 
 ## Usage
 
@@ -39,6 +42,9 @@ Example metapackage:
 scripts/build-metapackage.sh --package=sigmaos-base \
   --depends="sigmaos-changelog, sigmaos-doctor, sigmaos-welcome, apt-listchanges, unattended-upgrades, needrestart" \
   --output=dist
+
+# Or build the whole suite (sigmaos-base + sigmaos-desktop-xfce):
+scripts/build-suite-debs.sh --output=dist
 ```
 
 ## See Also
