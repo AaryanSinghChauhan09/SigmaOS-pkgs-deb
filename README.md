@@ -15,7 +15,10 @@ as an additional apt source.
 - `scripts/build-keyring-deb.sh` — pack a SigmaOS archive public key
   into a `sigmaos-archive-keyring` `.deb` (keyring + `signed-by`
   sources.list entry); requires `SIGMAOS_DEB_REPO_URL`
-- `tests/publish-deb.sh`, `tests/build-keyring-deb.sh` — test suites
+- `scripts/build-metapackage.sh` — pack composition metapackages
+  (e.g. `sigmaos-base`) with an explicit `Depends:` list
+- `tests/publish-deb.sh`, `tests/build-keyring-deb.sh`,
+  `tests/build-metapackage.sh`, `tests/overlay-pipeline.sh` — test suites
 
 ## Usage
 
@@ -29,6 +32,14 @@ SIGMAOS_DEB_SIGN_KEY=<keyid> scripts/publish-deb.sh path/to/package.deb
 
 Generated repo output lands in `repo/dists/` and `repo/pool/` and is
 served over HTTPS by the release pipeline.
+
+Example metapackage:
+
+```sh
+scripts/build-metapackage.sh --package=sigmaos-base \
+  --depends="sigmaos-changelog, sigmaos-doctor, sigmaos-welcome, apt-listchanges, unattended-upgrades, needrestart" \
+  --output=dist
+```
 
 ## See Also
 

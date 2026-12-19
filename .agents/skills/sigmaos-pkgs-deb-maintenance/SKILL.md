@@ -12,7 +12,7 @@ layout, manifests, or documentation.
 
 - **Component:** `SigmaOS-pkgs-deb` · **Version:** `0.1.0` · **Category:** `packaging` · **Maturity:** `beta`
 - **Provides:** `sigmaos-deb-repo`, `sigmaos-pkgs-deb` · **Depends On:** `SigmaOS-dget`
-- **Test Evidence:** `tests/publish-deb.sh` + `tests/build-keyring-deb.sh` green — dpkg-deb fixtures, dry-run plan, distributions rendering, keyring .deb with signed-by sources.list
+- **Test Evidence:** all `tests/*.sh` green — dpkg-deb fixtures, dry-run plan, distributions rendering, keyring/metapackage .debs, end-to-end trixie-sigmaos dry-run
 - **Next Milestone:** first signed `trixie-sigmaos` pool entries (`sigmaos-changelog` + `sigmaos-archive-keyring` .debs); release signing key
 
 ## 2. Source of Truth
@@ -39,5 +39,6 @@ layout, manifests, or documentation.
 bash -n scripts/*.sh tests/*.sh
 bash tests/publish-deb.sh
 bash tests/build-keyring-deb.sh
+bash tests/build-metapackage.sh
 bash tests/overlay-pipeline.sh
 ```
