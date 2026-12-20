@@ -19,3 +19,39 @@
 - Read `.agents/skills/sigmaos-pkgs-deb-maintenance/SKILL.md` before making changes.
 - **Comparable Open-Source OS Benchmarks:** Arch pacman/libalpm + AUR, Debian trixie dpkg/apt/deb822/sbuild/lintian/piuparts/autopkgtest, LMDE/Mint apt-mint, NixOS declarative manifests, Fedora dnf, openSUSE zypper, FreeBSD pkg.
 - Follow SigmaOS engineering standards: no stubs, SigmaOS identity only, single `main` branch, zero hardcoded secrets, AAA + FIRST tests.
+
+## 4. Readiness Roadmap (Debian-overlay release gates)
+
+Verified locally 2026-12-20: all five `tests/*.sh` pass (`publish-deb.sh`
+dry-run, keyring deb, metapackage deb, suite debs, overlay pipeline).
+
+Remaining steps before the overlay is "ready to use" (ordered; each maps
+to a Debian archive-process gate):
+
+1. **Host the repo on GitHub** — local `main` is complete but
+   `github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb` does not exist yet;
+   `gh repo create` is blocked by a secondary rate limit. Retry, then
+   `git push -u origin main` (CI `shell-tests` + `lintian` jobs run on
+   first push).
+2. **Signing key custody** — generate an offline master key + CI signing
+   subkey; document in wiki; `SIGMAOS_DEB_SIGN_KEY` must come from
+   Actions secrets, never the repo. Until then publishes are unsigned
+   (development only).
+3. **First real publish** — `scripts/publish-deb.sh` the
+   `trixie-sigmaos` + `trixie-sigmaos-security` suites (keyring deb,
+   `sigmaos-base`, `sigmaos-desktop-xfce`, component debs built by each
+   repo's `scripts/build-deb.sh` — all now lintian-clean: conffiles,
+   GPL License-Reference, stripped ELF, max-compression changelog).
+4. **Serve the repo** — stand up `repo/` at a stable URL (e.g.
+   `pkgs.sigmaos.org/debian/`); wire `SIGMAOS_DEB_REPO_URL` +
+   `SIGMAOS_ARCHIVE_KEYRING` into `SigmaOS-ISO`'s
+   `build_debian_live.sh` so the live/installed image carries
+   `sigmaos-debian-trixie.sources` and `sigmaos-debian-extras.service`
+   can `apt install sigmaos-base` on first boot.
+5. **QA gates in CI** — add `lintian` (errors fail), `piuparts`
+   install/upgrade, and `autopkgtest`-style smoke (`--help`, exit codes)
+   jobs; the `lintian` job already exists in `ci.yml` — extend it to the
+   full suite set once more component debs join the pipeline.
+6. **Point-release cadence** — rebuild/retest suite debs within two
+   weeks of each Debian `13.x` point release; never hold back Debian
+   packages.
