@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-pkgs-deb` code, tests, manifests, or 
 | **Category** | packaging |
 | **Language** | unknown |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Not declared in COMPONENT.toml |
 | **Provides** | "sigmaos-deb-repo", "sigmaos-pkgs-deb" |
 | **Depends on** | "SigmaOS-dget" |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** See STATUS.md
+- **Test Evidence:** See STATUS.md §1
+- **Next Milestone:** See STATUS.md §1
+- **CI Workflows:** see .github/workflows/
+- **Git State:** `main` @ b1b783c; clean, pushed
 
 ## 3. Rules & Guidelines
 
