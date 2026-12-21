@@ -28,11 +28,8 @@ dry-run, keyring deb, metapackage deb, suite debs, overlay pipeline).
 Remaining steps before the overlay is "ready to use" (ordered; each maps
 to a Debian archive-process gate):
 
-1. **Host the repo on GitHub** — local `main` is complete but
-   `github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb` does not exist yet;
-   `gh repo create` is blocked by a secondary rate limit. Retry, then
-   `git push -u origin main` (CI `shell-tests` + `lintian` jobs run on
-   first push).
+1. ~~**Host the repo on GitHub**~~ — **done 2026-12-21:** repo created and
+   `main` pushed; CI runs on every push.
 2. **Signing key custody** — generate an offline master key + CI signing
    subkey; document in wiki; `SIGMAOS_DEB_SIGN_KEY` must come from
    Actions secrets, never the repo. Until then publishes are unsigned
