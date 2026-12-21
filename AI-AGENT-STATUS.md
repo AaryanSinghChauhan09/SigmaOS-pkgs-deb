@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-pkgs-deb
 - **Description:** SigmaOS Debian binary overlay repository tooling: reprepro trixie-sigmaos suite layout, signed .deb publish pipeline, and dpkg-deb validation
-- **Implementation:** No source files detected (meta/docs only)
+- **Implementation:** 10 shell script(s), ~735 LOC
 - **Language:** shell · **Maturity:** beta
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: fix build/test gates in wiki staging and agent rules (2026-12-21)
+- **Last commit:** docs(skill): fill maintenance status from STATUS.md + README touch-ups (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
