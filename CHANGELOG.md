@@ -1,3 +1,16 @@
 # Changelog
+
 ## Unreleased
-- Initial implementation.
+
+### Added
+
+- trixie-sigmaos-security suite + publish --suite override (2026-12-20, `e027f9b`)
+- publish via sigmaos-reprepro with system-reprepro fallback (2026-12-19, `0c5cddb`)
+- suite metapackages sigmaos-base + sigmaos-desktop-xfce (2026-12-19, `a17d888`)
+- generic metapackage .deb builder (sigmaos-base) (2026-12-19, `59eeb25`)
+- build sigmaos-archive-keyring .deb for apt consumers (2026-12-19, `87f79e9`)
+- scaffold SigmaOS Debian .deb overlay repository (2026-12-19, `e48ec3d`)
+
+### Fixed
+
+- satisfy lintian on metapackages (2026-12-21, `b1b783c`)
