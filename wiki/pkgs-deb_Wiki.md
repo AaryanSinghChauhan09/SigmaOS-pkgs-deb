@@ -26,10 +26,12 @@ AAA + FIRST testing, SigmaOS identity only, GPL-3.0-or-later, and
 Run the build/test/lint gates before committing:
 
 ```sh
-cargo build
-cargo test
-cargo clippy -- -D warnings
-cargo fmt --check
+bash -n scripts/*.sh tests/*.sh
+bash tests/publish-deb.sh
+bash tests/build-keyring-deb.sh
+bash tests/build-metapackage.sh
+bash tests/build-suite-debs.sh
+bash tests/overlay-pipeline.sh
 ```
 
 See `AGENTS.md` and `COMPONENT.toml` for the full contract and agent rules.
