@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** No source files detected (meta/docs only)
 - **Language:** shell · **Maturity:** beta
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: add missing LICENSE/CONTRIBUTING/SECURITY/CHANGELOG fleet-standard files (2026-12-20)
+- **Last commit:** docs: fix build/test gates in wiki staging and agent rules (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
