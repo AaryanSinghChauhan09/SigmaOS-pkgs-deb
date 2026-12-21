@@ -55,7 +55,7 @@ the rendered conf are generated artifacts — never commit them.
 
 Consumers add the suite via the `sigmaos-debian-trixie.sources` apt
 source shipped in the Debian live image (`SigmaOS-ISO`,
-`iso/debian-live/config/includes.chroot/etc/apt/sources.list.d/`). The
+`SigmaOS-ISO/iso/debian-live/config/includes.chroot/etc/apt/sources.list.d/`). The
 live image embeds the archive **public key** (`.gpg`) when
 `SIGMAOS_DEB_REPO_URL` + `SIGMAOS_ARCHIVE_KEYRING` are set at build
 time; installed systems get the same trust anchor as the
