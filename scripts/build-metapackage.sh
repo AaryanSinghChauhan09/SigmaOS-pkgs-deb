@@ -88,7 +88,19 @@ Source: https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb
 Files: *
 Copyright: SigmaOS Contributors
 License: GPL-3.0-or-later
+ /usr/share/common-licenses/GPL-3
 EOF
+
+CHANGELOG_DATE="$(date -u -d "@${SOURCE_DATE_EPOCH:-$(date +%s)}" '+%a, %d %b %Y %H:%M:%S +0000')"
+cat > "${STAGE}/usr/share/doc/${PACKAGE}/changelog" <<EOF
+${PACKAGE} (${VERSION}) unstable; urgency=medium
+
+  * Initial SigmaOS metapackage.
+
+ -- SigmaOS Contributors <sigmaos@users.noreply.github.com>  ${CHANGELOG_DATE}
+EOF
+gzip -n -9 < "${STAGE}/usr/share/doc/${PACKAGE}/changelog" > "${STAGE}/usr/share/doc/${PACKAGE}/changelog.Debian.gz"
+rm "${STAGE}/usr/share/doc/${PACKAGE}/changelog"
 
 {
 cat <<EOF
@@ -105,6 +117,8 @@ if [[ -n "$RECOMMENDS" ]]; then
 fi
 cat <<EOF
 Description: ${DESCRIPTION}
+ This metapackage composes the SigmaOS ${PACKAGE} package set for the
+ trixie-sigmaos archive; it carries no payload of its own.
 EOF
 } > "${STAGE}/DEBIAN/control"
 
