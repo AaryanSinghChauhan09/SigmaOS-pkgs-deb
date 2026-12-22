@@ -11,7 +11,7 @@
 
 ## 2. Connections
 
-- **Provides:** `sigmaos-deb-repo`, `sigmaos-pkgs-deb`
+- **Provides:** sigmaos-deb-repo, sigmaos-pkgs-deb
 - **Depends On:** `SigmaOS-dget`
 
 ## 3. AI Agent Rules & Competitor Parity
