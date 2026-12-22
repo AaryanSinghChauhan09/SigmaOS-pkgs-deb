@@ -4,9 +4,12 @@ name: Publish Debian overlay repo
 # trixie-sigmaos reprepro repository to GitHub Pages. The repo/ directory
 # is generated — never committed.
 #
-# Signing: set the SIGMAOS_DEB_SIGN_KEY secret (GPG key ID/fingerprint
-# present in the runner keyring) to produce a signed repo. Without it the
-# publish is unsigned (development only).
+# Signing: set SIGMAOS_DEB_GPG_KEY (base64-encoded ASCII-armored GPG
+# private key, imported into an ephemeral GNUPGHOME) plus
+# SIGMAOS_DEB_SIGN_KEY (its key ID/fingerprint) to produce a signed
+# repo. The CI signing subkey should have no passphrase — the offline
+# master key stays with the maintainer. Without the secret the publish
+# is unsigned (development only).
 #
 # Keyring: set SIGMAOS_ARCHIVE_PUBKEY (contents of the archive public key,
 # .gpg or .asc) to also ship sigmaos-archive-keyring. SIGMAOS_DEB_REPO_URL
@@ -26,7 +29,7 @@ concurrency:
 
 env:
   DEBIAN_FRONTEND: noninteractive
-  PAGES_URL: https://aryansinghchauhan09.github.io/SigmaOS-pkgs-deb
+  PAGES_URL: https://aaryansinghchauhan09.github.io/SigmaOS-pkgs-deb
 
 jobs:
   publish:
@@ -90,6 +93,22 @@ jobs:
             bash scripts/build-keyring-deb.sh \
             --output "$RUNNER_TEMP/keyring-dist" "$RUNNER_TEMP/archive-pubkey.gpg")"
           cp "$deb" "$RUNNER_TEMP/debs/"
+
+      - name: Import archive signing key (when secret is set)
+        env:
+          SIGMAOS_DEB_GPG_KEY: ${{ secrets.SIGMAOS_DEB_GPG_KEY }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${SIGMAOS_DEB_GPG_KEY:-}" ]]; then
+            echo "::warning::SIGMAOS_DEB_GPG_KEY unset — unsigned dev publish"
+            exit 0
+          fi
+          export GNUPGHOME="$RUNNER_TEMP/gnupg"
+          mkdir -p "$GNUPGHOME" && chmod 700 "$GNUPGHOME"
+          printf '%s' "$SIGMAOS_DEB_GPG_KEY" | base64 -d \
+            | gpg --batch --import
+          gpg --batch --list-secret-keys
+          echo "GNUPGHOME=$GNUPGHOME" >> "$GITHUB_ENV"
 
       - name: Publish into reprepro repo
         env:

@@ -36,6 +36,44 @@ bash tests/overlay-pipeline.sh
 
 See `AGENTS.md` and `COMPONENT.toml` for the full contract and agent rules.
 
+## Maintainer runbook: signing keys & secrets
+
+The publish pipeline is fully automated; the only manual step is GPG key
+custody (offline master + CI subkey). Follow Debian archive practice:
+the master key stays offline, CI gets a passphrase-less **signing
+subkey** exported as a secret.
+
+```sh
+# 1. Offline master key (certify-only; keep on offline media)
+gpg --full-generate-key          # RSA 4096, Certify only, no expiry
+
+# 2. Add a signing subkey with NO passphrase (required for CI batch signing)
+gpg --quick-add-key <MASTER_FPR> rsa4096 sign never
+SUBKEY_FPR=$(gpg --with-colons --list-keys <MASTER_FPR> \
+  | awk -F: '/^sub/{print $5; exit}')
+
+# 3. Secrets for SigmaOS-pkgs-deb
+#    SIGMAOS_DEB_GPG_KEY  (base64 armored secret key for CI import):
+gpg --export-secret-keys --armor <MASTER_FPR> | base64 -w0
+#    SIGMAOS_DEB_SIGN_KEY (subkey fingerprint):
+echo "$SUBKEY_FPR"
+#    SIGMAOS_ARCHIVE_PUBKEY (armored public key for the keyring .deb):
+gpg --export --armor <MASTER_FPR>
+
+# 4. Secrets for SigmaOS-ISO
+#    SIGMAOS_ARCHIVE_KEYRING_B64 (binary .gpg keyring, base64):
+gpg --export <MASTER_FPR> | base64 -w0
+#    SIGMAOS_GPG_KEY_FILE (armored secret key for ISO detached signing):
+gpg --export-secret-keys --armor <MASTER_FPR> | base64 -w0
+```
+
+Add the secrets with `gh secret set <NAME> --repo
+AaryanSinghChauhan09/SigmaOS-pkgs-deb` (or `-R
+AaryanSinghChauhan09/SigmaOS-ISO` for the ISO-side pair), then re-run
+`publish-repo.yml` for a signed `trixie-sigmaos` publish and
+`debian-live-build.yml` so the ISO ships `sigmaos-debian-trixie.sources`
++ `sigmaos-archive-keyring.gpg` + `sigmaos-debian-extras.service`.
+
 ## Roadmap
 
 **Next milestone:** first signed trixie-sigmaos pool entries (sigmaos-base + sigmaos-desktop-xfce + tools + keyring .debs); release signing key

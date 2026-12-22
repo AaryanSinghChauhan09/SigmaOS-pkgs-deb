@@ -30,11 +30,15 @@ to a Debian archive-process gate):
 
 1. ~~**Host the repo on GitHub**~~ — **done 2026-12-21:** repo created and
    `main` pushed; CI runs on every push.
-2. **Signing key custody** — generate an offline master key + CI signing
-   subkey; document in wiki; `SIGMAOS_DEB_SIGN_KEY` must come from
-   Actions secrets, never the repo. Until then publishes are unsigned
-   (development only). The archive public key also goes into the
-   `SIGMAOS_ARCHIVE_PUBKEY` secret so `sigmaos-archive-keyring` ships.
+2. **Signing key custody** — generate an offline master key + passphrase-less
+   CI signing subkey; exact export/`gh secret set` commands are in
+   `wiki/pkgs-deb_Wiki.md` "Maintainer runbook". Secrets:
+   `SIGMAOS_DEB_GPG_KEY` (base64 armored secret key — imported into an
+   ephemeral GNUPGHOME by `publish-repo.yml`), `SIGMAOS_DEB_SIGN_KEY`
+   (subkey fingerprint), `SIGMAOS_ARCHIVE_PUBKEY` (armored public key for
+   the `sigmaos-archive-keyring` deb), plus `SIGMAOS_ARCHIVE_KEYRING_B64`
+   and `SIGMAOS_GPG_KEY_FILE` on SigmaOS-ISO. Until then publishes are
+   unsigned (development only).
 3. ~~**First real publish**~~ — **done 2026-12-22 (unsigned dev
    publish):** run `51041204229` published `sigmaos-base`,
    `sigmaos-desktop-xfce`, `sigmaos-changelog`, `sigmaos-doctor`,
