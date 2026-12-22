@@ -6,7 +6,7 @@ SigmaOS Debian binary overlay repository tooling: reprepro trixie-sigmaos suite 
 
 SigmaOS-pkgs-deb is a SigmaOS component. **Kind:** component · **Category:** packaging
 
-**Provides:** `sigmaos-deb-repo` `sigmaos-pkgs-deb`
+**Provides:** `sigmaos-deb-repo`, `sigmaos-pkgs-deb`
 
 **Depends on:** `SigmaOS-dget`
 
