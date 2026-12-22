@@ -1,0 +1,120 @@
+name: Publish Debian overlay repo
+
+# Builds the SigmaOS component .debs and republishes the complete
+# trixie-sigmaos reprepro repository to GitHub Pages. The repo/ directory
+# is generated — never committed.
+#
+# Signing: set the SIGMAOS_DEB_SIGN_KEY secret (GPG key ID/fingerprint
+# present in the runner keyring) to produce a signed repo. Without it the
+# publish is unsigned (development only).
+#
+# Keyring: set SIGMAOS_ARCHIVE_PUBKEY (contents of the archive public key,
+# .gpg or .asc) to also ship sigmaos-archive-keyring. SIGMAOS_DEB_REPO_URL
+# is pinned to this repo's Pages URL below.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publish-debian-overlay
+  cancel-in-progress: false
+
+env:
+  DEBIAN_FRONTEND: noninteractive
+  PAGES_URL: https://aryansinghchauhan09.github.io/SigmaOS-pkgs-deb
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Check out deb-producing component repos
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-changelog
+          path: fleet/SigmaOS-changelog
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-doctor
+          path: fleet/SigmaOS-doctor
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-welcome
+          path: fleet/SigmaOS-welcome
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-ISO
+          path: fleet/SigmaOS-ISO
+
+      - name: Install reprepro
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq reprepro
+
+      - name: Build suite metapackages
+        run: bash scripts/build-suite-debs.sh --output="$RUNNER_TEMP/debs"
+
+      - name: Build component .debs
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/debs"
+          for comp in SigmaOS-changelog SigmaOS-doctor SigmaOS-welcome; do
+            deb="$("fleet/${comp}/scripts/build-deb.sh" --output="$RUNNER_TEMP/${comp}-dist" | tail -1)"
+            [[ -f "$deb" ]] || { echo "missing deb from $comp: $deb" >&2; exit 1; }
+            cp "$deb" "$RUNNER_TEMP/debs/"
+          done
+          lc_deb="$(fleet/SigmaOS-ISO/scripts/build-live-credentials-deb.sh \
+            --output "$RUNNER_TEMP/live-credentials-debs" | awk '/^built:/{print $2; exit}')"
+          [[ -f "$lc_deb" ]] || { echo "missing live-credentials deb: $lc_deb" >&2; exit 1; }
+          cp "$lc_deb" "$RUNNER_TEMP/debs/"
+
+      - name: Build archive keyring .deb (when pubkey secret is set)
+        env:
+          SIGMAOS_ARCHIVE_PUBKEY: ${{ secrets.SIGMAOS_ARCHIVE_PUBKEY }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${SIGMAOS_ARCHIVE_PUBKEY:-}" ]]; then
+            echo "::warning::SIGMAOS_ARCHIVE_PUBKEY unset — skipping keyring deb (unsigned dev publish)"
+            exit 0
+          fi
+          printf '%s' "$SIGMAOS_ARCHIVE_PUBKEY" > "$RUNNER_TEMP/archive-pubkey.gpg"
+          deb="$(SIGMAOS_DEB_REPO_URL="$PAGES_URL" \
+            bash scripts/build-keyring-deb.sh \
+            --output "$RUNNER_TEMP/keyring-dist" "$RUNNER_TEMP/archive-pubkey.gpg")"
+          cp "$deb" "$RUNNER_TEMP/debs/"
+
+      - name: Publish into reprepro repo
+        env:
+          SIGMAOS_DEB_SIGN_KEY: ${{ secrets.SIGMAOS_DEB_SIGN_KEY }}
+        run: |
+          set -euo pipefail
+          debs=("$RUNNER_TEMP"/debs/*.deb)
+          [[ -e "${debs[0]}" ]] || { echo "no .deb files produced" >&2; exit 1; }
+          bash scripts/publish-deb.sh --repo=repo "${debs[@]}"
+          reprepro -b repo list trixie-sigmaos | tee "$RUNNER_TEMP/pool.txt"
+          touch repo/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: repo/
+
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3a0f03e # v4.0.5
