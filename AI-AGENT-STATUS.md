@@ -10,9 +10,9 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Description:** SigmaOS Debian binary overlay repository tooling: reprepro trixie-sigmaos suite layout, signed .deb publish pipeline, and dpkg-deb validation
 - **Implementation:** 10 shell script(s), ~735 LOC
 - **Language:** shell · **Maturity:** beta
-- **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: refresh STATUS.md what's-next + skill maturity + generated snapshots (2026-12-21)
-- **Working tree:** 1 uncommitted change(s)
+- **Tests:** `tests/` present · **CI workflows:** 2
+- **Last commit:** docs(status): record Pages publish pipeline and secrets needed (2026-12-22)
+- **Working tree:** clean
 
 ## Connection status
 
