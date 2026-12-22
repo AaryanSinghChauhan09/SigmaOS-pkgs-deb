@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** 10 shell script(s), ~735 LOC
 - **Language:** shell · **Maturity:** beta
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs(status): overlay repo live on Pages, first publish verified via apt (2026-12-22)
+- **Last commit:** feat(publish): import CI signing key + fix Pages URL typo (2026-12-22)
 - **Working tree:** clean
 
 ## Connection status
