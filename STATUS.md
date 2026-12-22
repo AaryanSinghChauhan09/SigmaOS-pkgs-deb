@@ -35,23 +35,28 @@ to a Debian archive-process gate):
    Actions secrets, never the repo. Until then publishes are unsigned
    (development only). The archive public key also goes into the
    `SIGMAOS_ARCHIVE_PUBKEY` secret so `sigmaos-archive-keyring` ships.
-3. **First real publish** — `scripts/publish-deb.sh` the
-   `trixie-sigmaos` + `trixie-sigmaos-security` suites (keyring deb,
-   `sigmaos-base`, `sigmaos-desktop-xfce`, component debs built by each
-   repo's `scripts/build-deb.sh` — all now lintian-clean: conffiles,
-   GPL License-Reference, stripped ELF, max-compression changelog).
-   Automation: `.github/workflows/publish-repo.yml` (manual dispatch)
-   builds all debs, runs reprepro, and deploys `repo/` to GitHub Pages
-   at `https://aaryansinghchauhan09.github.io/SigmaOS-pkgs-deb/` — the
+3. ~~**First real publish**~~ — **done 2026-12-22 (unsigned dev
+   publish):** run `51041204229` published `sigmaos-base`,
+   `sigmaos-desktop-xfce`, `sigmaos-changelog`, `sigmaos-doctor`,
+   `sigmaos-welcome`, and `sigmaos-live-credentials` into
+   `trixie-sigmaos` and deployed to GitHub Pages. Verified end-to-end:
+   a clean `debian:trixie` container's `apt-get update` + `apt-cache
+   policy` resolves candidates from the Pages URL. Publish automation:
+   `.github/workflows/publish-repo.yml` (manual dispatch) builds all
+   debs, runs reprepro, and deploys `repo/` to Pages at
+   `https://aaryansinghchauhan09.github.io/SigmaOS-pkgs-deb/` — the
    interim `SIGMAOS_DEB_REPO_URL` until `pkgs.sigmaos.org` exists.
-   Unsigned until the secrets above are configured.
-4. **Serve the repo** — GitHub Pages is live for this repo (workflow
-   deploy); a custom domain (e.g. `pkgs.sigmaos.org/debian/`) can replace
-   it later. Wire `SIGMAOS_DEB_REPO_URL` +
-   `SIGMAOS_ARCHIVE_KEYRING` into `SigmaOS-ISO`'s
-   `build_debian_live.sh` so the live/installed image carries
-   `sigmaos-debian-trixie.sources` and `sigmaos-debian-extras.service`
-   can `apt install sigmaos-base` on first boot.
+   Re-run the workflow after adding the signing secrets for a signed
+   publish; the `sigmaos-archive-keyring` deb ships once
+   `SIGMAOS_ARCHIVE_PUBKEY` is set.
+4. **Serve the repo** — **live on GitHub Pages** (workflow deploy,
+   verified via apt). A custom domain (e.g. `pkgs.sigmaos.org/debian/`)
+   can replace it later — update `SIGMAOS_DEB_REPO_URL` in both repos.
+   `SigmaOS-ISO`'s `debian-live-build.yml` already forwards
+   `SIGMAOS_DEB_REPO_URL` (repo variable, currently the Pages URL) and
+   `SIGMAOS_ARCHIVE_KEYRING_B64` (secret) into the image build so
+   `sigmaos-debian-trixie.sources` + `sigmaos-debian-extras.service`
+   activate once the keyring secret exists.
 5. **QA gates in CI** — add `lintian` (errors fail), `piuparts`
    install/upgrade, and `autopkgtest`-style smoke (`--help`, exit codes)
    jobs; the `lintian` job already exists in `ci.yml` — extend it to the
