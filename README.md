@@ -66,3 +66,7 @@ scripts/build-suite-debs.sh --output=dist
 
 - SigmaOS-dget — Debian source fetcher used to obtain upstream sources
 - SigmaOS-changelog — first component targeted for `.deb` packaging
+
+## Depends on
+
+- [SigmaOS-dget](https://github.com/AaryanSinghChauhan09/SigmaOS-dget) — dget-compatible Debian source fetcher: package-spec parsing (.dsc/.changes/URL/pkg=version), Files: field extraction, Sources-index resolution, ordered download URLs, curl/wget download mode
