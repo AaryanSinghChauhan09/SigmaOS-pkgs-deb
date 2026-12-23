@@ -2,6 +2,7 @@
 name = "SigmaOS-pkgs-deb"
 kind = "component"
 version = "0.1.0"
+language = "shell"
 license = "GPL-3.0-or-later"
 id = "sigmaos-pkgs-deb"
 description = "SigmaOS Debian binary overlay repository tooling: reprepro trixie-sigmaos suite layout, signed .deb publish pipeline, and dpkg-deb validation"
