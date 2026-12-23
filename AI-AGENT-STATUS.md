@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** 10 shell script(s), ~735 LOC
 - **Language:** shell · **Maturity:** Beta
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** feat(publish): import CI signing key + fix Pages URL typo (2026-12-22)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** chore(manifest): backfill language field (2026-12-23)
+- **Working tree:** clean
 
 ## Connection status
 
