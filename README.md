@@ -56,6 +56,12 @@ scripts/build-metapackage.sh --package=sigmaos-base \
 scripts/build-suite-debs.sh --output=dist
 ```
 
+## What's next
+
+- Declared next milestone: first signed trixie-sigmaos pool entries (sigmaos-base + sigmaos-desktop-xfce + tools + keyring .debs); release signing key
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
 ## See Also
 
 - SigmaOS-dget — Debian source fetcher used to obtain upstream sources
