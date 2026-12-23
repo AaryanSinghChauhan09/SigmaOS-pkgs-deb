@@ -16,6 +16,6 @@ provides = ["sigmaos-deb-repo", "sigmaos-pkgs-deb"]
 depends_on = ["SigmaOS-dget"]
 
 [maturity]
-status = "beta"
+status = "Beta"
 test_evidence = "tests/publish-deb.sh + tests/build-keyring-deb.sh + tests/build-metapackage.sh + tests/build-suite-debs.sh + tests/overlay-pipeline.sh: dpkg-deb fixtures, dry-run plan, distributions rendering, keyring/metapackage/suite .debs, end-to-end trixie-sigmaos dry-run"
 next_milestone = "first signed trixie-sigmaos pool entries (sigmaos-base + sigmaos-desktop-xfce + tools + keyring .debs); release signing key"
