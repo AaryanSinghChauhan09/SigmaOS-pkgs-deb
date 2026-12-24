@@ -71,6 +71,21 @@ jobs:
 
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          repository: AaryanSinghChauhan09/SigmaOS-mintupdate
+          path: fleet/SigmaOS-mintupdate
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-mintsources
+          path: fleet/SigmaOS-mintsources
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-mintbackup
+          path: fleet/SigmaOS-mintbackup
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
           repository: AaryanSinghChauhan09/SigmaOS-ISO
           path: fleet/SigmaOS-ISO
 
@@ -81,7 +96,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/component-debs"
-          for comp in SigmaOS-changelog SigmaOS-doctor SigmaOS-welcome; do
+          for comp in SigmaOS-changelog SigmaOS-doctor SigmaOS-welcome \
+                      SigmaOS-mintupdate SigmaOS-mintsources SigmaOS-mintbackup; do
             deb="$("fleet/${comp}/scripts/build-deb.sh" --output="$RUNNER_TEMP/${comp}-dist" | tail -1)"
             [[ -f "$deb" ]] || { echo "missing deb from $comp: $deb" >&2; exit 1; }
             cp "$deb" "$RUNNER_TEMP/component-debs/"
