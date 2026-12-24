@@ -56,6 +56,9 @@ grep -q "signed-by=/usr/share/keyrings/sigmaos-archive-keyring.gpg" \
 grep -q "trixie-sigmaos main" \
     "${TMP}/x/etc/apt/sources.list.d/sigmaos-debian.list" \
     || { echo "FAIL: sources.list missing suite" >&2; exit 1; }
+grep -q "trixie-sigmaos-security main" \
+    "${TMP}/x/etc/apt/sources.list.d/sigmaos-debian.list" \
+    || { echo "FAIL: sources.list missing security suite" >&2; exit 1; }
 grep -q "$URL" "${TMP}/x/etc/apt/sources.list.d/sigmaos-debian.list" \
     || { echo "FAIL: sources.list missing repo URL" >&2; exit 1; }
 

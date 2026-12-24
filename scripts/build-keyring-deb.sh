@@ -74,6 +74,7 @@ fi
 
 cat > "${STAGE}/etc/apt/sources.list.d/sigmaos-debian.list" <<EOF
 deb [signed-by=/usr/share/keyrings/sigmaos-archive-keyring.gpg] ${REPO_URL} trixie-sigmaos main
+deb [signed-by=/usr/share/keyrings/sigmaos-archive-keyring.gpg] ${REPO_URL} trixie-sigmaos-security main
 EOF
 
 cat > "${STAGE}/usr/share/doc/sigmaos-archive-keyring/copyright" <<'EOF'
