@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tests/build-keyring-deb.sh — build the keyring .deb from an ephemeral
 # public key and verify control fields, keyring payload, and the
-# signed-by sources.list entry.
+# deb822 signed-by sources stanza.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -50,17 +50,16 @@ mkdir -p "${TMP}/x"
 dpkg-deb -x "$DEB_GPG" "${TMP}/x"
 [[ -f "${TMP}/x/usr/share/keyrings/sigmaos-archive-keyring.gpg" ]] \
     || { echo "FAIL: keyring missing" >&2; exit 1; }
-grep -q "signed-by=/usr/share/keyrings/sigmaos-archive-keyring.gpg" \
-    "${TMP}/x/etc/apt/sources.list.d/sigmaos-debian.list" \
-    || { echo "FAIL: sources.list missing signed-by" >&2; exit 1; }
-grep -q "trixie-sigmaos main" \
-    "${TMP}/x/etc/apt/sources.list.d/sigmaos-debian.list" \
-    || { echo "FAIL: sources.list missing suite" >&2; exit 1; }
-grep -q "trixie-sigmaos-security main" \
-    "${TMP}/x/etc/apt/sources.list.d/sigmaos-debian.list" \
-    || { echo "FAIL: sources.list missing security suite" >&2; exit 1; }
-grep -q "$URL" "${TMP}/x/etc/apt/sources.list.d/sigmaos-debian.list" \
-    || { echo "FAIL: sources.list missing repo URL" >&2; exit 1; }
+SRC="${TMP}/x/etc/apt/sources.list.d/sigmaos-debian.sources"
+[[ -f "$SRC" ]] || { echo "FAIL: deb822 sources file missing" >&2; exit 1; }
+grep -q "Signed-By: /usr/share/keyrings/sigmaos-archive-keyring.gpg" "$SRC" \
+    || { echo "FAIL: sources missing Signed-By" >&2; exit 1; }
+grep -q "Suites: trixie-sigmaos trixie-sigmaos-security" "$SRC" \
+    || { echo "FAIL: sources missing both suites" >&2; exit 1; }
+grep -q "Components: main" "$SRC" \
+    || { echo "FAIL: sources missing components" >&2; exit 1; }
+grep -q "^URIs: $URL" "$SRC" \
+    || { echo "FAIL: sources missing repo URL" >&2; exit 1; }
 
 # Armored input must dearmor to the same keyring.
 mkdir -p "${TMP}/y"

@@ -4,7 +4,7 @@
 #
 # The package installs:
 #   /usr/share/keyrings/sigmaos-archive-keyring.gpg
-#   /etc/apt/sources.list.d/sigmaos-debian.list  (signed-by entry)
+#   /etc/apt/sources.list.d/sigmaos-debian.sources  (deb822 signed-by stanza)
 #   /usr/share/doc/sigmaos-archive-keyring/copyright
 #
 # Usage:
@@ -72,9 +72,12 @@ else
     install -m 644 "$KEY" "${STAGE}/usr/share/keyrings/sigmaos-archive-keyring.gpg"
 fi
 
-cat > "${STAGE}/etc/apt/sources.list.d/sigmaos-debian.list" <<EOF
-deb [signed-by=/usr/share/keyrings/sigmaos-archive-keyring.gpg] ${REPO_URL} trixie-sigmaos main
-deb [signed-by=/usr/share/keyrings/sigmaos-archive-keyring.gpg] ${REPO_URL} trixie-sigmaos-security main
+cat > "${STAGE}/etc/apt/sources.list.d/sigmaos-debian.sources" <<EOF
+Types: deb
+URIs: ${REPO_URL}
+Suites: trixie-sigmaos trixie-sigmaos-security
+Components: main
+Signed-By: /usr/share/keyrings/sigmaos-archive-keyring.gpg
 EOF
 
 cat > "${STAGE}/usr/share/doc/sigmaos-archive-keyring/copyright" <<'EOF'
