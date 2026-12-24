@@ -61,13 +61,14 @@ to a Debian archive-process gate):
    `SIGMAOS_ARCHIVE_KEYRING_B64` (secret) into the image build so
    `sigmaos-debian-trixie.sources` + `sigmaos-debian-extras.service`
    activate once the keyring secret exists.
-5. **QA gates in CI** — ~~`lintian` (errors fail) + autopkgtest-style
-   smoke (`--help`, exit codes)~~ **done 2026-12-24:** `ci.yml` gained a
+5. **QA gates in CI** — **done 2026-12-24:** `ci.yml` gained a
    `component-debs` job that builds all four component .debs, runs
-   lintian on them, and `tests/smoke-debs.sh` extracts every payload
-   with `dpkg-deb -x` and smoke-runs the installed binaries (including
-   a deterministic failure-path check on `sigmaos-live-password`).
-   Remaining: `piuparts` install/upgrade job.
+   lintian on them, `tests/smoke-debs.sh` extracts every payload with
+   `dpkg-deb -x` and smoke-runs the installed binaries (including a
+   deterministic failure-path check on `sigmaos-live-password`), and a
+   `piuparts -d trixie` install/upgrade pass inside a digest-pinned
+   `debian:trixie-slim` container (verified locally: all four component
+   debs PASS).
 6. **Point-release cadence** — rebuild/retest suite debs within two
    weeks of each Debian `13.x` point release; never hold back Debian
    packages.

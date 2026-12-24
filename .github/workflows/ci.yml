@@ -49,7 +49,7 @@ jobs:
 
   component-debs:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
 
@@ -99,6 +99,24 @@ jobs:
 
       - name: Smoke test without fleet (metapackages only)
         run: bash tests/smoke-debs.sh --fleet-dir="$RUNNER_TEMP/empty-fleet"
+
+      - name: piuparts install/upgrade (component debs)
+        # piuparts is not in the Ubuntu archive; run it inside a pinned
+        # trixie container on the runner's docker daemon.
+        run: |
+          docker run --rm --privileged \
+            -v "$RUNNER_TEMP/component-debs:/debs:ro" \
+            debian@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747 \
+            bash -c '
+              set -euo pipefail
+              export DEBIAN_FRONTEND=noninteractive
+              apt-get update -qq
+              apt-get install -y -qq piuparts debootstrap
+              for deb in /debs/*.deb; do
+                echo "=== piuparts $(basename "$deb")"
+                piuparts --no-eatmydata -d trixie "$deb"
+              done
+            '
 
   lintian:
     runs-on: ubuntu-latest
