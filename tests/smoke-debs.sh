@@ -64,6 +64,7 @@ COMPONENTS=(
     "sigmaos-mintupdate|SigmaOS-mintupdate/scripts/build-deb.sh"
     "sigmaos-mintsources|SigmaOS-mintsources/scripts/build-deb.sh"
     "sigmaos-mintbackup|SigmaOS-mintbackup/scripts/build-deb.sh"
+    "sigmaos-mintstick|SigmaOS-mintstick/scripts/build-deb.sh"
     "sigmaos-live-credentials|SigmaOS-ISO/scripts/build-live-credentials-deb.sh"
 )
 
@@ -162,6 +163,9 @@ for deb in "${debs[@]}"; do
             ;;
         sigmaos-mintbackup)
             run_smoke "$pkg" usr/bin/sigmaos_mintbackup --help
+            ;;
+        sigmaos-mintstick)
+            run_smoke "$pkg" usr/bin/sigmaos_mintstick --help
             ;;
         sigmaos-live-credentials)
             # Failure path: outside the live session the reveal tool must
