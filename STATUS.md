@@ -62,13 +62,16 @@ to a Debian archive-process gate):
    `sigmaos-debian-trixie.sources` + `sigmaos-debian-extras.service`
    activate once the keyring secret exists.
 5. **QA gates in CI** — **done 2026-12-24:** `ci.yml` gained a
-   `component-debs` job that builds all four component .debs, runs
-   lintian on them, `tests/smoke-debs.sh` extracts every payload with
-   `dpkg-deb -x` and smoke-runs the installed binaries (including a
-   deterministic failure-path check on `sigmaos-live-password`), and a
-   `piuparts -d trixie` install/upgrade pass inside a digest-pinned
-   `debian:trixie-slim` container (verified locally: all four component
-   debs PASS).
+   `component-debs` job that builds all component .debs (changelog,
+   doctor, welcome, live-credentials, plus the Mint-parity tools
+   `sigmaos-mintupdate`/`sigmaos-mintsources`/`sigmaos-mintbackup`/
+   `sigmaos-mintstick`), runs lintian on them, `tests/smoke-debs.sh`
+   extracts every payload with `dpkg-deb -x` and smoke-runs the
+   installed binaries (including a deterministic failure-path check on
+   `sigmaos-live-password`), and a `piuparts -d trixie` install/upgrade
+   pass inside a digest-pinned `debian:trixie-slim` container. The four
+   Mint-parity debs are also listed in `sigmaos-base`'s `Depends` so
+   `apt install sigmaos-base` pulls the full toolset.
 6. **Point-release cadence** — rebuild/retest suite debs within two
    weeks of each Debian `13.x` point release; never hold back Debian
    packages.
