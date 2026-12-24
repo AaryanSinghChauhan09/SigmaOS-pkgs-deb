@@ -72,6 +72,13 @@ to a Debian archive-process gate):
    pass inside a digest-pinned `debian:trixie-slim` container. The four
    Mint-parity debs are also listed in `sigmaos-base`'s `Depends` so
    `apt install sigmaos-base` pulls the full toolset.
+   **End-to-end install verified 2026-12-24:** `tests/repo-install.sh`
+   assembles all debs into a flat apt repo and runs
+   `apt-get install sigmaos-base` inside a digest-pinned
+   `debian:trixie-slim` container against the real trixie archive —
+   all 9 sigmaos packages resolve and install, and every installed
+   binary passes its smoke check (wired into the `component-debs`
+   CI job).
 6. **Point-release cadence** — rebuild/retest suite debs within two
    weeks of each Debian `13.x` point release; never hold back Debian
    packages.
@@ -82,7 +89,7 @@ to a Debian archive-process gate):
 
 - **Declared maturity:** `Beta`
 - **Next milestone:** first signed trixie-sigmaos pool entries (sigmaos-base + sigmaos-desktop-xfce + tools + keyring .debs); release signing key
-- **Test evidence:** tests/publish-deb.sh + tests/build-keyring-deb.sh + tests/build-metapackage.sh + tests/build-suite-debs.sh + tests/overlay-pipeline.sh: dpkg-deb fixtures, dry-run plan, distributions rendering, keyring/metapackage/suite .debs, end-to-end trixie-sigmaos dry-run
+- **Test evidence:** tests/publish-deb.sh + tests/build-keyring-deb.sh + tests/build-metapackage.sh + tests/build-suite-debs.sh + tests/overlay-pipeline.sh + tests/smoke-debs.sh + tests/repo-install.sh: dpkg-deb fixtures, dry-run plan, distributions rendering, keyring/metapackage/suite .debs, end-to-end trixie-sigmaos dry-run, extracted-payload smoke, and a real `apt install sigmaos-base` resolution+install+binary-smoke pass in a trixie container
 - Declared next milestone: first signed trixie-sigmaos pool entries (sigmaos-base + sigmaos-desktop-xfce + tools + keyring .debs); release signing key
 - Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).

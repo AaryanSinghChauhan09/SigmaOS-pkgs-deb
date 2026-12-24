@@ -122,6 +122,11 @@ jobs:
       - name: Smoke test without fleet (metapackages only)
         run: bash tests/smoke-debs.sh --fleet-dir="$RUNNER_TEMP/empty-fleet"
 
+      - name: apt install sigmaos-base (trixie container)
+        # End-to-end Depends resolution: flat repo + real trixie archive,
+        # `apt-get install sigmaos-base`, then installed-binary smoke.
+        run: bash tests/repo-install.sh --fleet-dir=fleet
+
       - name: piuparts install/upgrade (component debs)
         # piuparts is not in the Ubuntu archive; run it inside a pinned
         # trixie container on the runner's docker daemon.

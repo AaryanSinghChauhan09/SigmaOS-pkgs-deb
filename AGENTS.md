@@ -12,6 +12,7 @@ bash tests/build-metapackage.sh
 bash tests/build-suite-debs.sh
 bash tests/overlay-pipeline.sh
 bash tests/smoke-debs.sh   # add --fleet-dir=DIR to include component debs
+bash tests/repo-install.sh # flat-repo apt install sigmaos-base in trixie container (needs docker)
 ```
 
 ## Rules
