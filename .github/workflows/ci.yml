@@ -47,6 +47,59 @@ jobs:
       - name: overlay pipeline
         run: bash tests/overlay-pipeline.sh
 
+  component-debs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+
+      - name: Check out deb-producing component repos
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-changelog
+          path: fleet/SigmaOS-changelog
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-doctor
+          path: fleet/SigmaOS-doctor
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-welcome
+          path: fleet/SigmaOS-welcome
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-ISO
+          path: fleet/SigmaOS-ISO
+
+      - name: Install lintian
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lintian
+
+      - name: Build component .debs
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/component-debs"
+          for comp in SigmaOS-changelog SigmaOS-doctor SigmaOS-welcome; do
+            deb="$("fleet/${comp}/scripts/build-deb.sh" --output="$RUNNER_TEMP/${comp}-dist" | tail -1)"
+            [[ -f "$deb" ]] || { echo "missing deb from $comp: $deb" >&2; exit 1; }
+            cp "$deb" "$RUNNER_TEMP/component-debs/"
+          done
+          lc_deb="$(fleet/SigmaOS-ISO/scripts/build-live-credentials-deb.sh \
+            --output "$RUNNER_TEMP/live-credentials-debs" | awk '/^built:/{print $2; exit}')"
+          [[ -f "$lc_deb" ]] || { echo "missing live-credentials deb: $lc_deb" >&2; exit 1; }
+          cp "$lc_deb" "$RUNNER_TEMP/component-debs/"
+
+      - name: Lintian (component debs)
+        run: lintian "$RUNNER_TEMP"/component-debs/*.deb
+
+      - name: Smoke test installed payloads
+        run: bash tests/smoke-debs.sh --fleet-dir=fleet
+
+      - name: Smoke test without fleet (metapackages only)
+        run: bash tests/smoke-debs.sh --fleet-dir="$RUNNER_TEMP/empty-fleet"
+
   lintian:
     runs-on: ubuntu-latest
     timeout-minutes: 15

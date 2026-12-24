@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS Debian binary overlay repository tooling: reprepro trixie-sigmaos suite layout, signed .deb publish pipeline, and dpkg-deb validation
+- **Description:** Debian binary overlay repository tooling: reprepro trixie-sigmaos suite layout, signed .deb publish pipeline, and dpkg-deb validation
 - **Category / Domain:** `packaging` (Package Management & Distro Parity)
 - **Primary Language:** `Shell` · **Source Files:** 10 (591 non-empty LOC) · **Dedicated Test Files:** 5
 - **Rust Safety Guard (`#![forbid(unsafe_code)]`):** N/A
@@ -61,10 +61,13 @@ to a Debian archive-process gate):
    `SIGMAOS_ARCHIVE_KEYRING_B64` (secret) into the image build so
    `sigmaos-debian-trixie.sources` + `sigmaos-debian-extras.service`
    activate once the keyring secret exists.
-5. **QA gates in CI** — add `lintian` (errors fail), `piuparts`
-   install/upgrade, and `autopkgtest`-style smoke (`--help`, exit codes)
-   jobs; the `lintian` job already exists in `ci.yml` — extend it to the
-   full suite set once more component debs join the pipeline.
+5. **QA gates in CI** — ~~`lintian` (errors fail) + autopkgtest-style
+   smoke (`--help`, exit codes)~~ **done 2026-12-24:** `ci.yml` gained a
+   `component-debs` job that builds all four component .debs, runs
+   lintian on them, and `tests/smoke-debs.sh` extracts every payload
+   with `dpkg-deb -x` and smoke-runs the installed binaries (including
+   a deterministic failure-path check on `sigmaos-live-password`).
+   Remaining: `piuparts` install/upgrade job.
 6. **Point-release cadence** — rebuild/retest suite debs within two
    weeks of each Debian `13.x` point release; never hold back Debian
    packages.
