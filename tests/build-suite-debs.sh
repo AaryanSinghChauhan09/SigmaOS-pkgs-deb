@@ -25,7 +25,7 @@ check_field "$BASE_DEB" "sigmaos-base" Package
 check_field "$BASE_DEB" "all" Architecture
 check_field "$BASE_DEB" "metapackages" Section
 case "$(dpkg-deb --field "$BASE_DEB" Depends)" in
-    *sigmaos-changelog*sigmaos-doctor*sigmaos-welcome*sigmaos-live-credentials*unattended-upgrades*) ;;
+    *sigmaos-changelog*sigmaos-doctor*sigmaos-welcome*sigmaos-live-credentials*sigmaos-mintupdate*sigmaos-mintsources*sigmaos-mintbackup*sigmaos-mintstick*unattended-upgrades*) ;;
     *) echo "FAIL: sigmaos-base Depends missing expected entries" >&2; exit 1 ;;
 esac
 if [ -n "$(dpkg-deb --field "$BASE_DEB" Recommends)" ]; then
