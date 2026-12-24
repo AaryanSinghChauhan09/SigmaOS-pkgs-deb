@@ -12,7 +12,7 @@ SigmaOS-pkgs-deb is a SigmaOS component. **Kind:** component · **Category:** pa
 
 **License:** GPL-3.0-or-later · **Maturity:** beta
 
-**Test evidence:** tests/publish-deb.sh + tests/build-keyring-deb.sh + tests/build-metapackage.sh + tests/build-suite-debs.sh + tests/overlay-pipeline.sh: dpkg-deb fixtures, dry-run plan, distributions rendering, keyring/metapackage/suite .debs, end-to-end trixie-sigmaos dry-run
+**Test evidence:** tests/publish-deb.sh + tests/build-keyring-deb.sh + tests/build-metapackage.sh + tests/build-suite-debs.sh + tests/overlay-pipeline.sh + tests/smoke-debs.sh: dpkg-deb fixtures, dry-run plan, distributions rendering, keyring/metapackage/suite .debs, end-to-end trixie-sigmaos dry-run, extracted-payload binary smoke checks; CI `component-debs` job adds lintian + `piuparts -d trixie` install/upgrade for all component debs
 
 ## Engineering principles
 
@@ -32,7 +32,13 @@ bash tests/build-keyring-deb.sh
 bash tests/build-metapackage.sh
 bash tests/build-suite-debs.sh
 bash tests/overlay-pipeline.sh
+bash tests/smoke-debs.sh            # optional --fleet-dir=DIR for component debs
 ```
+
+CI additionally runs `lintian` on every built .deb and a
+`piuparts -d trixie` install/upgrade pass inside a pinned
+`debian:trixie-slim` container (the `component-debs` job in
+`.github/workflows/ci.yml`).
 
 See `AGENTS.md` and `COMPONENT.toml` for the full contract and agent rules.
 
