@@ -11,6 +11,7 @@ bash tests/build-keyring-deb.sh
 bash tests/build-metapackage.sh
 bash tests/build-suite-debs.sh
 bash tests/overlay-pipeline.sh
+bash tests/smoke-debs.sh   # add --fleet-dir=DIR to include component debs
 ```
 
 ## Rules
