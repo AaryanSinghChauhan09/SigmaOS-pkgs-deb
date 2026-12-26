@@ -25,12 +25,12 @@ Use this skill whenever modifying `SigmaOS-pkgs-deb` code, tests, manifests, or 
 
 ## 2. Current Status
 
-- **Working State:** Implemented — see STATUS.md
+- **Working State:** Implemented & CI-gated (`ci.yml` + `publish-repo.yml`) — see `STATUS.md`
 - **Maturity:** beta
-- **Test Evidence:** See STATUS.md §1
-- **Next Milestone:** See STATUS.md §1
-- **CI Workflows:** see .github/workflows/
-- **Git State:** `main` @ b1b783c; clean, pushed
+- **Test Evidence:** Shellcheck, `publish-deb`, `build-keyring-deb`, `build-metapackage`, `build-suite-debs`, `smoke-debs`, `repo-install`, `lintian`, `piuparts`, and `autopkgtest` CLI smoke in pinned `trixie` container
+- **Next Milestone:** Provision offline/CI GPG signing custody for `trixie-sigmaos` `InRelease`
+- **CI Workflows:** `.github/workflows/ci.yml`, `.github/workflows/publish-repo.yml`
+- **Git State:** `main`; clean, pushed
 
 ## 3. Rules & Guidelines
 
@@ -44,8 +44,11 @@ Use this skill whenever modifying `SigmaOS-pkgs-deb` code, tests, manifests, or 
 
 ### 3.2 Component-Specific Rules
 
-### Component-Specific Rules
-<Add domain-specific rules for this component's area of operation.>
+### Debian Overlay & Engineering Principles
+- **Suite Pinning & `deb822`:** Target pinned `trixie-sigmaos` / `trixie-sigmaos-security`; never use floating `stable` or deprecated `apt-key` (always `signed-by=/usr/share/keyrings/sigmaos-archive-keyring.gpg`).
+- **Mandatory QA Gates:** Enforce `lintian` (errors fail), `piuparts` (clean install/upgrade/purge), and `autopkgtest` CLI smoke before publishing into `reprepro`.
+- **Reproducibility & Identity:** Honour `SOURCE_DATE_EPOCH`, keep `debian/` (`control`, `rules`, `changelog`, DEP-5 `copyright`) clean, and maintain SigmaOS-only identity (`GPL-3.0-or-later`).
+- **SOLID, GRASP & Systems Discipline:** Single Responsibility, Separation of Mechanism & Policy, DRY/KISS/YAGNI, Boy Scout Rule, Atomic Operations, Fail-Fast, and FIRST + AAA test discipline.
 
 
 ### 3.3 Build & Test Commands
