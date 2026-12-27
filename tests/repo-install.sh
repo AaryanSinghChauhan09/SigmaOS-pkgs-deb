@@ -81,8 +81,45 @@ cp "$DEBS"/*.deb "$POOL/"
     gzip -kf Packages
 )
 
+# Upgrade-path fixture: a second flat repo carrying sigmaos-changelog at a
+# bumped Debian revision. It is added to apt sources only AFTER the initial
+# install inside the container, so `apt-get upgrade` must pull it in —
+# the same mechanism trixie-sigmaos updates use on installed systems.
+UPD="$WORK/repo-update"
+UPD_POOL="$UPD/pool"
+mkdir -p "$UPD_POOL"
+UPGRADED_VER=""
+CHANGELOG_DEB="$(ls "$DEBS"/sigmaos-changelog_*.deb 2>/dev/null | head -1 || true)"
+if [[ -n "$CHANGELOG_DEB" ]]; then
+    CUR_VER="$(dpkg-deb -f "$CHANGELOG_DEB" Version)"
+    REV="${CUR_VER##*-}"
+    if [[ "$REV" =~ ^[0-9]+$ ]]; then
+        UPGRADED_VER="${CUR_VER%-*}-$((REV + 1))"
+    else
+        UPGRADED_VER="${CUR_VER}-1"
+    fi
+    ARCH="$(dpkg-deb -f "$CHANGELOG_DEB" Architecture)"
+    UNPACK="$WORK/changelog-upgrade"
+    mkdir -p "$UNPACK"
+    dpkg-deb -R "$CHANGELOG_DEB" "$UNPACK/root"
+    sed -i "s/^Version:.*/Version: ${UPGRADED_VER}/" "$UNPACK/root/DEBIAN/control"
+    dpkg-deb -b "$UNPACK/root" "$UPD_POOL/sigmaos-changelog_${UPGRADED_VER}_${ARCH}.deb" >/dev/null
+    (
+        cd "$UPD"
+        dpkg-scanpackages pool /dev/null > Packages 2>/dev/null
+        gzip -kf Packages
+    )
+    echo "==> upgrade fixture: sigmaos-changelog ${CUR_VER} -> ${UPGRADED_VER}"
+else
+    echo "==> upgrade fixture skipped (no sigmaos-changelog deb built)"
+fi
+
 echo "==> apt install sigmaos-base in $IMAGE"
-docker run --rm -v "$WORK/repo:/repo:ro" "$IMAGE" bash -euo pipefail -c '
+docker run --rm \
+    -e EXPECT_UPGRADE_VER="$UPGRADED_VER" \
+    -v "$WORK/repo:/repo:ro" \
+    -v "$UPD:/repo-update:ro" \
+    "$IMAGE" bash -euo pipefail -c '
     echo "deb [trusted=yes] file:///repo ./" > /etc/apt/sources.list.d/sigmaos.list
     DEBIAN_FRONTEND=noninteractive apt-get update -qq
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends sigmaos-base
@@ -102,6 +139,20 @@ docker run --rm -v "$WORK/repo:/repo:ro" "$IMAGE" bash -euo pipefail -c '
         echo "FAIL: sigmaos-live-password unexpectedly succeeded"; exit 1
     fi
     echo "    ok sigmaos-live-password (expected refusal)"
+    echo "=== upgrade path ==="
+    V1="$(dpkg-query -W -f="\${Version}" sigmaos-changelog)"
+    if [[ -n "\${EXPECT_UPGRADE_VER:-}" ]]; then
+        echo "deb [trusted=yes] file:///repo-update ./" > /etc/apt/sources.list.d/sigmaos-update.list
+        DEBIAN_FRONTEND=noninteractive apt-get update -qq
+        DEBIAN_FRONTEND=noninteractive apt-get upgrade -y
+        V2="$(dpkg-query -W -f="\${Version}" sigmaos-changelog)"
+        if [[ "$V2" != "$EXPECT_UPGRADE_VER" ]]; then
+            echo "FAIL: sigmaos-changelog ${V1} -> ${V2}, expected ${EXPECT_UPGRADE_VER}"; exit 1
+        fi
+        dpkg --audit
+        DEBIAN_FRONTEND=noninteractive apt-get check
+        echo "    ok upgrade ${V1} -> ${V2}"
+    fi
 ' 2>&1 | grep -v "^W: Target Packages"
 
-echo "repo-install: PASS — sigmaos-base resolved and installed on trixie"
+echo "repo-install: PASS — sigmaos-base resolved, installed, and upgraded on trixie"
