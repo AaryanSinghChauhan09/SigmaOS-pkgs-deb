@@ -89,7 +89,7 @@ UPD="$WORK/repo-update"
 UPD_POOL="$UPD/pool"
 mkdir -p "$UPD_POOL"
 UPGRADED_VER=""
-CHANGELOG_DEB="$(ls "$DEBS"/sigmaos-changelog_*.deb 2>/dev/null | head -1 || true)"
+CHANGELOG_DEB="$(find "$DEBS" -maxdepth 1 -name 'sigmaos-changelog_*.deb' | sort | head -1)"
 if [[ -n "$CHANGELOG_DEB" ]]; then
     CUR_VER="$(dpkg-deb -f "$CHANGELOG_DEB" Version)"
     REV="${CUR_VER##*-}"
