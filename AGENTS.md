@@ -41,7 +41,7 @@ bash tests/repo-install.sh # flat-repo apt install sigmaos-base in trixie contai
 
 ## Debian / Mint Track (Stability & Packaging)
 
-- [ ] Signed .deb publish into trixie-sigmaos via SigmaOS-pkgs-deb/scripts/publish-deb.sh
+- [x] Signed .deb publish into trixie-sigmaos via SigmaOS-pkgs-deb/scripts/publish-deb.sh
 - [ ] Installed-system verification on clean trixie: apt install sigmaos-pkgs-deb
 - [ ] Output byte-identical to Debian reference implementation on trixie
 
