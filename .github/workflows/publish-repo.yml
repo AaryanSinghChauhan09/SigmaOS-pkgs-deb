@@ -143,7 +143,17 @@ jobs:
           debs=("$RUNNER_TEMP"/debs/*.deb)
           [[ -e "${debs[0]}" ]] || { echo "no .deb files produced" >&2; exit 1; }
           bash scripts/publish-deb.sh --repo=repo "${debs[@]}"
+          # The ISO ships a deb822 source listing trixie-sigmaos-security;
+          # reprepro emits no Release file for an empty suite, which breaks
+          # `apt-get update` on installed systems. Publish the archive
+          # keyring there too — it is the trust root and belongs on the
+          # security channel.
+          keyring_deb="$(find "$RUNNER_TEMP/debs" -maxdepth 1 -name 'sigmaos-archive-keyring_*.deb' | sort | head -1)"
+          if [[ -n "$keyring_deb" ]]; then
+            bash scripts/publish-deb.sh --repo=repo --suite=trixie-sigmaos-security "$keyring_deb"
+          fi
           reprepro -b repo list trixie-sigmaos | tee "$RUNNER_TEMP/pool.txt"
+          reprepro -b repo list trixie-sigmaos-security | tee -a "$RUNNER_TEMP/pool.txt" || true
           touch repo/.nojekyll
 
       - name: Upload Pages artifact
