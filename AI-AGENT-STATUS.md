@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** 12 shell script(s), ~1030 LOC
 - **Language:** shell · **Maturity:** Beta
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** skills: add 10-distro parity benchmarks (2026-12-24)
-- **Working tree:** clean
+- **Last commit:** ci: allow manual dispatch of CI workflow (2026-12-27)
+- **Working tree:** 2 uncommitted change(s)
 
 ## Connection status
 
@@ -26,9 +26,9 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## What's next
 
 - **Declared maturity:** `Beta`
-- **Next milestone:** first signed trixie-sigmaos pool entries (sigmaos-base + sigmaos-desktop-xfce + tools + keyring .debs); release signing key
-- **Test evidence:** tests/publish-deb.sh + tests/build-keyring-deb.sh + tests/build-metapackage.sh + tests/build-suite-debs.sh + tests/overlay-pipeline.sh + tests/smoke-debs.sh: dpkg-deb fixtures, dry-run plan, distributions rendering, keyring/metapackage/suite .debs, end-to-end trixie-sigmaos dry-run, extracted-payload binary smoke checks
-- Declared next milestone: first signed trixie-sigmaos pool entries (sigmaos-base + sigmaos-desktop-xfce + tools + keyring .debs); release signing key
+- **Next milestone:** ISO rebuild embedding sigmaos-archive-keyring + trixie-sigmaos sources so first-boot sigmaos-debian-extras.service installs sigmaos-base; then upgrade-path and point-release cadence verification
+- **Test evidence:** tests/publish-deb.sh + tests/build-keyring-deb.sh + tests/build-metapackage.sh + tests/build-suite-debs.sh + tests/overlay-pipeline.sh + tests/smoke-debs.sh: dpkg-deb fixtures, dry-run plan, distributions rendering, keyring/metapackage/suite .debs, end-to-end trixie-sigmaos dry-run, extracted-payload binary smoke checks; CI component-debs job: lintian + piuparts trixie install/upgrade + repo-install apt resolution; signed publish verified end-to-end 2026-12-27 (run 52115057146): InRelease gpg --verify Good signature, apt-get update accepts signed-by keyring in clean debian:trixie, sigmaos-base 0.1.0-1 resolves
+- Declared next milestone: ISO rebuild embedding sigmaos-archive-keyring + trixie-sigmaos sources so first-boot sigmaos-debian-extras.service installs sigmaos-base; then upgrade-path and point-release cadence verification
 - Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
