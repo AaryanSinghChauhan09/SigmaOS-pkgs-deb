@@ -42,8 +42,18 @@ Apply this skill before finalizing any code, config, or script change in `SigmaO
 
 ## 5. Mandatory Verification Gate
 
-Run on the final tree before committing or reporting pass:
+Run on the final tree before committing or reporting pass (see `AGENTS.md` for the canonical list):
 
 ```sh
-bash -n *.sh 2>/dev/null || true
+bash -n scripts/*.sh tests/*.sh
+bash tests/publish-deb.sh          # --dry-run paths only; real reprepro is maintainer/CI
+bash tests/build-keyring-deb.sh
+bash tests/build-metapackage.sh
+bash tests/build-suite-debs.sh
+bash tests/overlay-pipeline.sh
+bash tests/smoke-debs.sh --fleet-dir=..   # 50 debs: build + extract + binary smoke
+bash tests/repo-install.sh         # flat-repo apt install sigmaos-base (docker)
+bash tests/repo-install-all.sh     # flat-repo apt install ALL sigmaos-* (docker)
+# lintian: debian:trixie-slim container; E: tags fail publish-repo.yml
+# piuparts -d trixie <deb>: install/purge lifecycle per component deb
 ```
