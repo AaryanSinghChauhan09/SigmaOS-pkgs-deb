@@ -15,6 +15,7 @@ bash tests/check-ci-sync.sh  # components.list <-> publish-repo.yml drift guard
 bash tests/smoke-debs.sh   # add --fleet-dir=DIR to include component debs
 bash tests/repo-install.sh # flat-repo apt install sigmaos-base in trixie container (needs docker)
 bash tests/repo-install-all.sh # flat-repo apt install ALL sigmaos-* pkgs in trixie container
+#   SIGMAOS_TRIXIE_SNAPSHOT=YYYYMMDDTHHMMSSZ pins the archive to a snapshot.debian.org timestamp (point-release regression)
 ```
 
 ## Rules

@@ -54,6 +54,7 @@ bash tests/overlay-pipeline.sh
 bash tests/smoke-debs.sh --fleet-dir=..   # 50 debs: build + extract + binary smoke
 bash tests/repo-install.sh         # flat-repo apt install sigmaos-base (docker)
 bash tests/repo-install-all.sh     # flat-repo apt install ALL sigmaos-* (docker)
+#   SIGMAOS_TRIXIE_SNAPSHOT=YYYYMMDDTHHMMSSZ pins trixie to a snapshot.debian.org timestamp
 # lintian: debian:trixie-slim container; E: tags fail publish-repo.yml
 # piuparts -d trixie <deb>: install/purge lifecycle per component deb
 ```
