@@ -171,6 +171,31 @@ jobs:
 
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
+          repository: AaryanSinghChauhan09/SigmaOS-chmem
+          path: fleet/SigmaOS-chmem
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-ipcmk
+          path: fleet/SigmaOS-ipcmk
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-rtcwake
+          path: fleet/SigmaOS-rtcwake
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-switch_root
+          path: fleet/SigmaOS-switch_root
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-wdctl
+          path: fleet/SigmaOS-wdctl
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
           repository: AaryanSinghChauhan09/SigmaOS-cloud-init
           path: fleet/SigmaOS-cloud-init
 
@@ -295,8 +320,9 @@ jobs:
                       SigmaOS-tor SigmaOS-macchanger SigmaOS-live-build \
                       SigmaOS-debian-installer SigmaOS-calamares SigmaOS-mx-tools \
                       SigmaOS-pve-manager SigmaOS-lxc SigmaOS-mintinstall \
-                      SigmaOS-devscripts SigmaOS-chcpu SigmaOS-flock \
-                      SigmaOS-fstrim SigmaOS-ipcrm SigmaOS-ipcs SigmaOS-ldattach \
+                      SigmaOS-devscripts SigmaOS-chcpu SigmaOS-chmem SigmaOS-flock \
+                      SigmaOS-fstrim SigmaOS-ipcmk SigmaOS-ipcrm SigmaOS-ipcs SigmaOS-ldattach \
+                      SigmaOS-rtcwake SigmaOS-switch_root SigmaOS-wdctl \
                       SigmaOS-cloud-init SigmaOS-nvidia-settings SigmaOS-system76-power \
                       SigmaOS-unattended-upgrades SigmaOS-needrestart SigmaOS-ufw SigmaOS-apparmor SigmaOS-timeshift SigmaOS-seatd SigmaOS-mandoc SigmaOS-popsicle SigmaOS-repoman SigmaOS-hidpi-daemon SigmaOS-elogind SigmaOS-sbuild SigmaOS-piuparts SigmaOS-autopkgtest SigmaOS-dkms SigmaOS-fwupd SigmaOS-firmware-manager SigmaOS-debootstrap SigmaOS-mmdebstrap; do
             deb="$("fleet/${comp}/scripts/build-deb.sh" --output="$RUNNER_TEMP/${comp}-dist" | tail -1)"
