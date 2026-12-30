@@ -77,7 +77,7 @@ cp "$DEBS"/*.deb "$POOL/"
     dpkg-scanpackages pool /dev/null > Packages 2>/dev/null
     gzip -kf Packages
 )
-EXPECTED="$(ls "$DEBS"/*.deb | wc -l)"
+EXPECTED="$(find "$DEBS" -maxdepth 1 -name '*.deb' -type f | wc -l)"
 echo "==> apt install all ${EXPECTED} sigmaos packages in $IMAGE"
 
 docker run --rm \
