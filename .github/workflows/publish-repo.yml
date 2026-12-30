@@ -313,7 +313,10 @@ jobs:
           # sigmaos-cloud-init vendors libyaml through serde_yaml
           # (unsafe-libyaml); embedded-library is suppressed for the
           # overlay gate — revisit if components move to system libs.
-          printf 'embedded-library\n' > "$RUNNER_TEMP/lintian-suppress"
+          # sigmaos-archive-keyring exists precisely to register the
+          # trixie-sigmaos apt source — package-installs-apt-sources is
+          # its function, not a defect.
+          printf 'embedded-library\npackage-installs-apt-sources\n' > "$RUNNER_TEMP/lintian-suppress"
           lintian --suppress-tags-from-file "$RUNNER_TEMP/lintian-suppress" \
             "$RUNNER_TEMP"/debs/*.deb
 

@@ -91,6 +91,17 @@ Copyright: 2026 SigmaOS Contributors
 License: GPL-3.0-or-later
 EOF
 
+# The sources entry is administrator-editable configuration.
+echo "/etc/apt/sources.list.d/sigmaos-debian.sources" > "${STAGE}/DEBIAN/conffiles"
+
+# changelog.Debian.gz — Debian policy changelog for the overlay package.
+{
+    printf '%s (%s) trixie-sigmaos; urgency=medium\n\n' "sigmaos-archive-keyring" "$VERSION"
+    printf '  * Initial SigmaOS overlay packaging.\n\n'
+    printf ' -- SigmaOS Contributors <sigmaos@users.noreply.github.com>  %s\n' \
+        "$(date -u '+%a, %d %b %Y %H:%M:%S %z')"
+} | gzip -9n > "${STAGE}/usr/share/doc/sigmaos-archive-keyring/changelog.Debian.gz"
+
 cat > "${STAGE}/DEBIAN/control" <<EOF
 Package: sigmaos-archive-keyring
 Version: ${VERSION}
