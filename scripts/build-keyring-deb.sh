@@ -105,5 +105,5 @@ EOF
 
 mkdir -p "$OUT"
 DEB="${OUT}/sigmaos-archive-keyring_${VERSION}_${ARCH}.deb"
-dpkg-deb --build --root-owner-group "$STAGE" "$DEB" >/dev/null
+dpkg-deb --build -Zxz --root-owner-group "$STAGE" "$DEB" >/dev/null
 echo "$DEB"
