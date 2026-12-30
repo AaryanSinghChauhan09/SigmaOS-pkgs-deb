@@ -56,57 +56,13 @@ echo "==> Building suite metapackages"
 "${ROOT}/scripts/build-suite-debs.sh" --output "$DEBS" >/dev/null
 
 # Component debs: name|builder-relative-path. Builders live in the
-# component repos (or SigmaOS-ISO for live-credentials).
-COMPONENTS=(
-    "sigmaos-changelog|SigmaOS-changelog/scripts/build-deb.sh"
-    "sigmaos-doctor|SigmaOS-doctor/scripts/build-deb.sh"
-    "sigmaos-welcome|SigmaOS-welcome/scripts/build-deb.sh"
-    "sigmaos-mintupdate|SigmaOS-mintupdate/scripts/build-deb.sh"
-    "sigmaos-mintsources|SigmaOS-mintsources/scripts/build-deb.sh"
-    "sigmaos-mintbackup|SigmaOS-mintbackup/scripts/build-deb.sh"
-    "sigmaos-mintstick|SigmaOS-mintstick/scripts/build-deb.sh"
-    "sigmaos-live-credentials|SigmaOS-ISO/scripts/build-live-credentials-deb.sh"
-    "sigmaos-firejail|SigmaOS-firejail/scripts/build-deb.sh"
-    "sigmaos-bubblewrap|SigmaOS-bubblewrap/scripts/build-deb.sh"
-    "sigmaos-tor|SigmaOS-tor/scripts/build-deb.sh"
-    "sigmaos-macchanger|SigmaOS-macchanger/scripts/build-deb.sh"
-    "sigmaos-chcpu|SigmaOS-chcpu/scripts/build-deb.sh"
-    "sigmaos-flock|SigmaOS-flock/scripts/build-deb.sh"
-    "sigmaos-fstrim|SigmaOS-fstrim/scripts/build-deb.sh"
-    "sigmaos-ipcrm|SigmaOS-ipcrm/scripts/build-deb.sh"
-    "sigmaos-ipcs|SigmaOS-ipcs/scripts/build-deb.sh"
-    "sigmaos-ldattach|SigmaOS-ldattach/scripts/build-deb.sh"
-    "sigmaos-live-build|SigmaOS-live-build/scripts/build-deb.sh"
-    "sigmaos-debian-installer|SigmaOS-debian-installer/scripts/build-deb.sh"
-    "sigmaos-calamares|SigmaOS-calamares/scripts/build-deb.sh"
-    "sigmaos-mx-tools|SigmaOS-mx-tools/scripts/build-deb.sh"
-    "sigmaos-pve-manager|SigmaOS-pve-manager/scripts/build-deb.sh"
-    "sigmaos-lxc|SigmaOS-lxc/scripts/build-deb.sh"
-    "sigmaos-mintinstall|SigmaOS-mintinstall/scripts/build-deb.sh"
-    "sigmaos-devscripts|SigmaOS-devscripts/scripts/build-deb.sh"
-    "sigmaos-nvidia-settings|SigmaOS-nvidia-settings/scripts/build-deb.sh"
-    "sigmaos-system76-power|SigmaOS-system76-power/scripts/build-deb.sh"
-    "sigmaos-cloud-init|SigmaOS-cloud-init/scripts/build-deb.sh"
-    "sigmaos-unattended-upgrades|SigmaOS-unattended-upgrades/scripts/build-deb.sh"
-    "sigmaos-needrestart|SigmaOS-needrestart/scripts/build-deb.sh"
-    "sigmaos-ufw|SigmaOS-ufw/scripts/build-deb.sh"
-    "sigmaos-apparmor|SigmaOS-apparmor/scripts/build-deb.sh"
-    "sigmaos-timeshift|SigmaOS-timeshift/scripts/build-deb.sh"
-    "sigmaos-seatd|SigmaOS-seatd/scripts/build-deb.sh"
-    "sigmaos-mandoc|SigmaOS-mandoc/scripts/build-deb.sh"
-    "sigmaos-popsicle|SigmaOS-popsicle/scripts/build-deb.sh"
-    "sigmaos-repoman|SigmaOS-repoman/scripts/build-deb.sh"
-    "sigmaos-hidpi-daemon|SigmaOS-hidpi-daemon/scripts/build-deb.sh"
-    "sigmaos-elogind|SigmaOS-elogind/scripts/build-deb.sh"
-    "sigmaos-sbuild|SigmaOS-sbuild/scripts/build-deb.sh"
-    "sigmaos-piuparts|SigmaOS-piuparts/scripts/build-deb.sh"
-    "sigmaos-autopkgtest|SigmaOS-autopkgtest/scripts/build-deb.sh"
-    "sigmaos-dkms|SigmaOS-dkms/scripts/build-deb.sh"
-    "sigmaos-fwupd|SigmaOS-fwupd/scripts/build-deb.sh"
-    "sigmaos-firmware-manager|SigmaOS-firmware-manager/scripts/build-deb.sh"
-    "sigmaos-debootstrap|SigmaOS-debootstrap/scripts/build-deb.sh"
-    "sigmaos-mmdebstrap|SigmaOS-mmdebstrap/scripts/build-deb.sh"
-)
+# component repos (or SigmaOS-ISO for live-credentials). The canonical
+# list lives in tests/components.list and is shared with
+# repo-install-all.sh.
+COMPONENTS=()
+while IFS= read -r _entry; do
+    [[ -n "$_entry" && "$_entry" != "#"* ]] && COMPONENTS+=("$_entry")
+done < "${ROOT}/tests/components.list"
 
 echo "==> Building component .debs (fleet-dir: $FLEET_DIR)"
 for entry in "${COMPONENTS[@]}"; do

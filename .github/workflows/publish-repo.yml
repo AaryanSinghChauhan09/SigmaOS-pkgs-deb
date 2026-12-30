@@ -369,6 +369,30 @@ jobs:
           reprepro -b repo list trixie-sigmaos-security | tee -a "$RUNNER_TEMP/pool.txt" || true
           touch repo/.nojekyll
 
+      - name: apt install every sigmaos package (trixie container)
+        # Fleet-wide installed-system check: assemble a flat repo from the
+        # just-built debs and `apt-get install` ALL sigmaos-* packages in
+        # one shot — catches file conflicts and unresolvable Depends that
+        # per-package smoke tests miss. Mirrors tests/repo-install-all.sh.
+        run: |
+          docker run --rm \
+            -v "$RUNNER_TEMP/debs:/debs:ro" \
+            debian:trixie-slim@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747 \
+            bash -euo pipefail -c '
+            DEBIAN_FRONTEND=noninteractive apt-get update -qq
+            DEBIAN_FRONTEND=noninteractive apt-get install -y -qq dpkg-dev
+            mkdir -p /repo/pool
+            cp /debs/*.deb /repo/pool/
+            (cd /repo && dpkg-scanpackages pool /dev/null > Packages && gzip -kf Packages)
+            echo "deb [trusted=yes] file:///repo ./" > /etc/apt/sources.list.d/sigmaos.list
+            DEBIAN_FRONTEND=noninteractive apt-get update -qq
+            mapfile -t pkgs < <(apt-cache pkgnames | grep "^sigmaos-")
+            echo "installing ${#pkgs[@]} sigmaos packages"
+            DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "${pkgs[@]}"
+            dpkg --audit
+            DEBIAN_FRONTEND=noninteractive apt-get check
+          ' 2>&1 | grep -v "^W: Target Packages"
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
