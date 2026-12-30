@@ -86,7 +86,7 @@ Upstream-Contact: SigmaOS Contributors <sigmaos@users.noreply.github.com>
 Source: https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb
 
 Files: *
-Copyright: SigmaOS Contributors
+Copyright: 2026 SigmaOS Contributors
 License: GPL-3.0-or-later
  /usr/share/common-licenses/GPL-3
 EOF
