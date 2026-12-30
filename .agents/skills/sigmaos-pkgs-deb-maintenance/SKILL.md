@@ -55,7 +55,7 @@ Use this skill whenever modifying `SigmaOS-pkgs-deb` code, tests, manifests, or 
 Adding a component to the binary overlay is a four-point wiring job — do all four or none:
 
 1. **Builder:** the component repo ships `scripts/build-deb.sh` accepting `--output=DIR` (and `--debug`). Convention (see `SigmaOS-changelog/scripts/build-deb.sh`): `cargo build --locked`, version parsed from the first stanza of `debian/changelog`, payload staged under `/usr/bin` + `/usr/share/doc/<pkg>/`, ELF payloads stripped, `DEBIAN/control` written with `Section: utils`, `Architecture` from `dpkg --print-architecture`. Requires `debian/changelog` + `debian/copyright` in the component repo.
-2. **Smoke registry:** add `"sigmaos-<name>|SigmaOS-<Name>/scripts/build-deb.sh"` to the component list in `tests/smoke-debs.sh` so `smoke-debs.sh` builds, extracts, and runs the binary from the payload.
+2. **Smoke registry:** add `"sigmaos-<name>|SigmaOS-<Name>/scripts/build-deb.sh"` to the component list in `tests/smoke-debs.sh` so `smoke-debs.sh` builds, extracts, and runs the binary from the payload. The same component must also be added to `.github/workflows/publish-repo.yml` — a `fleet/` checkout step AND the `for comp in ...` build loop — or `workflow_dispatch` publishes will silently omit it.
 3. **Suite membership (optional):** add the package name to a `packages/*.env` `DEPENDS`/`RECOMMENDS` list (`sigmaos-base`, `sigmaos-desktop-xfce`) only if it belongs in the metapackage; dev/QA tools belong in smoke coverage, not in `sigmaos-base`.
 4. **Publish:** `scripts/publish-deb.sh --dry-run` for tests; real `reprepro` publish is maintainer/CI-only and needs `SIGMAOS_DEB_SIGN_KEY`.
 
