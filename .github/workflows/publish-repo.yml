@@ -169,6 +169,21 @@ jobs:
           repository: AaryanSinghChauhan09/SigmaOS-ldattach
           path: fleet/SigmaOS-ldattach
 
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-cloud-init
+          path: fleet/SigmaOS-cloud-init
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-nvidia-settings
+          path: fleet/SigmaOS-nvidia-settings
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-system76-power
+          path: fleet/SigmaOS-system76-power
+
       - name: Install reprepro and lintian
         run: sudo apt-get update -qq && sudo apt-get install -y -qq reprepro lintian
 
@@ -186,7 +201,8 @@ jobs:
                       SigmaOS-debian-installer SigmaOS-calamares SigmaOS-mx-tools \
                       SigmaOS-pve-manager SigmaOS-lxc SigmaOS-mintinstall \
                       SigmaOS-devscripts SigmaOS-chcpu SigmaOS-flock \
-                      SigmaOS-fstrim SigmaOS-ipcrm SigmaOS-ipcs SigmaOS-ldattach; do
+                      SigmaOS-fstrim SigmaOS-ipcrm SigmaOS-ipcs SigmaOS-ldattach \
+                      SigmaOS-cloud-init SigmaOS-nvidia-settings SigmaOS-system76-power; do
             deb="$("fleet/${comp}/scripts/build-deb.sh" --output="$RUNNER_TEMP/${comp}-dist" | tail -1)"
             [[ -f "$deb" ]] || { echo "missing deb from $comp: $deb" >&2; exit 1; }
             cp "$deb" "$RUNNER_TEMP/debs/"
