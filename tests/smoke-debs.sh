@@ -70,6 +70,12 @@ COMPONENTS=(
     "sigmaos-bubblewrap|SigmaOS-bubblewrap/scripts/build-deb.sh"
     "sigmaos-tor|SigmaOS-tor/scripts/build-deb.sh"
     "sigmaos-macchanger|SigmaOS-macchanger/scripts/build-deb.sh"
+    "sigmaos-chcpu|SigmaOS-chcpu/scripts/build-deb.sh"
+    "sigmaos-flock|SigmaOS-flock/scripts/build-deb.sh"
+    "sigmaos-fstrim|SigmaOS-fstrim/scripts/build-deb.sh"
+    "sigmaos-ipcrm|SigmaOS-ipcrm/scripts/build-deb.sh"
+    "sigmaos-ipcs|SigmaOS-ipcs/scripts/build-deb.sh"
+    "sigmaos-ldattach|SigmaOS-ldattach/scripts/build-deb.sh"
 )
 
 echo "==> Building component .debs (fleet-dir: $FLEET_DIR)"
