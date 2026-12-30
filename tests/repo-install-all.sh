@@ -16,6 +16,10 @@
 #   --fleet-dir  sibling checkout root containing the component repos
 #                (default: parent of this repo)
 #   --keep       keep the temporary work dir
+#
+# Env: SIGMAOS_TRIXIE_SNAPSHOT=YYYYMMDDTHHMMSSZ pins the in-container
+# Debian archive to that snapshot.debian.org timestamp (point-release
+# regression checks); unset/"off" uses the live trixie mirrors.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -30,6 +34,13 @@ for arg in "$@"; do
         *) echo "repo-install-all: unknown arg '$arg'" >&2; exit 2 ;;
     esac
 done
+
+SNAPSHOT="${SIGMAOS_TRIXIE_SNAPSHOT:-off}"
+case "$SNAPSHOT" in
+    off|"") SNAPSHOT=off ;;
+    [0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]T[0-9][0-9][0-9][0-9][0-9][0-9]Z) ;;
+    *) echo "repo-install-all: invalid SIGMAOS_TRIXIE_SNAPSHOT='$SNAPSHOT'" >&2; exit 2 ;;
+esac
 
 for tool in dpkg-deb dpkg-scanpackages docker; do
     command -v "$tool" >/dev/null || { echo "repo-install-all: $tool not installed" >&2; exit 1; }
@@ -82,10 +93,19 @@ echo "==> apt install all ${EXPECTED} sigmaos packages in $IMAGE"
 
 docker run --rm \
     -e EXPECTED="$EXPECTED" \
+    -e SIGMAOS_TRIXIE_SNAPSHOT="$SNAPSHOT" \
     -v "$WORK/repo:/repo:ro" \
     "$IMAGE" bash -euo pipefail -c '
+    if [[ "${SIGMAOS_TRIXIE_SNAPSHOT:-off}" != "off" ]]; then
+        ts="$SIGMAOS_TRIXIE_SNAPSHOT"
+        sed -i \
+            -e "s|URIs: http://deb.debian.org/debian$|URIs: http://snapshot.debian.org/archive/debian/$ts|" \
+            -e "s|URIs: http://deb.debian.org/debian-security$|URIs: http://snapshot.debian.org/archive/debian-security/$ts|" \
+            /etc/apt/sources.list.d/debian.sources
+        echo "=== trixie archive pinned to snapshot $ts ==="
+    fi
     echo "deb [trusted=yes] file:///repo ./" > /etc/apt/sources.list.d/sigmaos.list
-    DEBIAN_FRONTEND=noninteractive apt-get update -qq
+    DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Check-Valid-Until=false update -qq
     mapfile -t pkgs < <(apt-cache pkgnames | grep "^sigmaos-")
     echo "=== installing ${#pkgs[@]} sigmaos packages ==="
     printf "%s\n" "${pkgs[@]}"
