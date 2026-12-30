@@ -25,12 +25,12 @@ Use this skill whenever modifying `SigmaOS-pkgs-deb` code, tests, manifests, or 
 
 ## 2. Current Status
 
-- **Working State:** Implemented — see STATUS.md
+- **Working State:** Implemented & CI-gated (`ci.yml` + `publish-repo.yml`) — see `STATUS.md`
 - **Maturity:** beta
-- **Test Evidence:** See STATUS.md §1
-- **Next Milestone:** See STATUS.md §1
-- **CI Workflows:** see .github/workflows/
-- **Git State:** `main` @ b1b783c; clean, pushed
+- **Test Evidence:** Shellcheck, `publish-deb`, `build-keyring-deb`, `build-metapackage`, `build-suite-debs`, `smoke-debs`, `repo-install`, `lintian`, `piuparts`, and `autopkgtest` CLI smoke in pinned `trixie` container
+- **Next Milestone:** Provision offline/CI GPG signing custody for `trixie-sigmaos` `InRelease`
+- **CI Workflows:** `.github/workflows/ci.yml`, `.github/workflows/publish-repo.yml`
+- **Git State:** `main`; clean, pushed
 
 ## 3. Rules & Guidelines
 
@@ -44,9 +44,24 @@ Use this skill whenever modifying `SigmaOS-pkgs-deb` code, tests, manifests, or 
 
 ### 3.2 Component-Specific Rules
 
-### Component-Specific Rules
-<Add domain-specific rules for this component's area of operation.>
+### Debian Overlay & Engineering Principles
+- **Suite Pinning & `deb822`:** Target pinned `trixie-sigmaos` / `trixie-sigmaos-security`; never use floating `stable` or deprecated `apt-key` (always `signed-by=/usr/share/keyrings/sigmaos-archive-keyring.gpg`).
+- **Mandatory QA Gates:** Enforce `lintian` (errors fail), `piuparts` (clean install/upgrade/purge), and `autopkgtest` CLI smoke before publishing into `reprepro`.
+- **Reproducibility & Identity:** Honour `SOURCE_DATE_EPOCH`, keep `debian/` (`control`, `rules`, `changelog`, DEP-5 `copyright`) clean, and maintain SigmaOS-only identity (`GPL-3.0-or-later`).
+- **SOLID, GRASP & Systems Discipline:** Single Responsibility, Separation of Mechanism & Policy, DRY/KISS/YAGNI, Boy Scout Rule, Atomic Operations, Fail-Fast, and FIRST + AAA test discipline.
 
+### Overlay .deb Component Contract (how a SigmaOS-* repo joins trixie-sigmaos)
+
+Adding a component to the binary overlay is a four-point wiring job — do all four or none:
+
+1. **Builder:** the component repo ships `scripts/build-deb.sh` accepting `--output=DIR` (and `--debug`). Convention (see `SigmaOS-changelog/scripts/build-deb.sh`): `cargo build --locked`, version parsed from the first stanza of `debian/changelog`, payload staged under `/usr/bin` + `/usr/share/doc/<pkg>/`, ELF payloads stripped, `DEBIAN/control` written with `Section: utils`, `Architecture` from `dpkg --print-architecture`. Requires `debian/changelog` + `debian/copyright` in the component repo.
+2. **Smoke registry:** add `"sigmaos-<name>|SigmaOS-<Name>/scripts/build-deb.sh"` to the component list in `tests/smoke-debs.sh` so `smoke-debs.sh` builds, extracts, and runs the binary from the payload.
+3. **Suite membership (optional):** add the package name to a `packages/*.env` `DEPENDS`/`RECOMMENDS` list (`sigmaos-base`, `sigmaos-desktop-xfce`) only if it belongs in the metapackage; dev/QA tools belong in smoke coverage, not in `sigmaos-base`.
+4. **Publish:** `scripts/publish-deb.sh --dry-run` for tests; real `reprepro` publish is maintainer/CI-only and needs `SIGMAOS_DEB_SIGN_KEY`.
+
+**Payload naming rule (collision safety):** anything installed to `/usr/bin`, `/usr/sbin`, or `/bin` MUST carry a `sigmaos-`-prefixed name. The overlay installs alongside real Debian packages — a port that ships the upstream tool name (e.g. `dpkg-depcheck`, `dpkg-genbuilddeps`) collides file-for-file with the Debian package providing it, producing `file-overwrite` lintian errors and broken co-installation. Known case: `SigmaOS-devscripts` ports `dpkg-depcheck`/`dpkg-genbuilddeps` under upstream names — it has no `scripts/build-deb.sh` yet, and adding one requires either `[[bin]]` renames to `sigmaos-*` or installing outside `/usr/bin`; do not wire it into `smoke-debs.sh` until resolved.
+
+**Gap status (2026-12-29 audit):** only the seven suite members (`sigmaos-changelog`, `sigmaos-doctor`, `sigmaos-welcome`, `sigmaos-mintupdate`, `sigmaos-mintsources`, `sigmaos-mintbackup`, `sigmaos-mintstick`) plus `sigmaos-live-credentials` (builder in `SigmaOS-ISO`) ship `build-deb.sh`. Derivative-inspired components (`SigmaOS-live-build`, `SigmaOS-debian-installer`, `SigmaOS-calamares`, `SigmaOS-mx-tools`, `SigmaOS-tor`, `SigmaOS-firejail`, `SigmaOS-bubblewrap`, `SigmaOS-macchanger`, `SigmaOS-pve-manager`, `SigmaOS-lxc`, `SigmaOS-mintinstall`) have none — they are source-available but not yet overlay-installable.
 
 ### 3.3 Build & Test Commands
 
