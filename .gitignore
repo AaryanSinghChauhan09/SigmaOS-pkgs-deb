@@ -2,3 +2,6 @@
 repo/dists/
 repo/pool/
 repo/conf/distributions
+
+# Local deb build cache (tests/repo-install-all.sh uses mktemp instead)
+/out/
