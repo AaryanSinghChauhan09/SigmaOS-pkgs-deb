@@ -1,0 +1,78 @@
+name: Point-release regression
+
+# Weekly fleet-wide apt install check against a pinned snapshot.debian.org
+# timestamp: builds every component .deb, assembles a flat repo, and runs
+# `apt-get install` for ALL sigmaos-* packages inside a digest-pinned
+# debian:trixie-slim container. "latest" resolves the newest snapshot
+# timestamp at run time so the job never goes stale; pass an explicit
+# YYYYMMDDTHHMMSSZ via workflow_dispatch to reproduce a specific
+# point-release state, or "off" for the live trixie mirrors.
+
+on:
+  schedule:
+    - cron: '0 6 * * 0'   # Sundays 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      snapshot:
+        description: 'snapshot timestamp YYYYMMDDTHHMMSSZ, "latest", or "off" for live trixie'
+        required: false
+        type: string
+        default: 'latest'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  repo-install-all:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
+
+      - name: Check out component repos
+        run: |
+          set -euo pipefail
+          mkdir -p fleet
+          # components.list builder paths name the fleet checkout dirs;
+          # shallow-clone each unique repo (all public).
+          cut -d'|' -f2 tests/components.list \
+            | cut -d/ -f1 | sort -u > "$RUNNER_TEMP/repos.txt"
+          while IFS= read -r repo; do
+            [[ -n "$repo" ]] || continue
+            git clone --depth 1 --quiet \
+              "https://github.com/AaryanSinghChauhan09/${repo}.git" \
+              "fleet/${repo}"
+          done < "$RUNNER_TEMP/repos.txt"
+          echo "checked out $(wc -l < "$RUNNER_TEMP/repos.txt") component repos"
+
+      - name: Install dpkg-dev (dpkg-scanpackages)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq dpkg-dev
+
+      - name: Resolve snapshot timestamp
+        id: snap
+        env:
+          SNAP_IN: ${{ inputs.snapshot || 'latest' }}
+        run: |
+          set -euo pipefail
+          case "$SNAP_IN" in
+            off|"") echo "ts=off" >> "$GITHUB_OUTPUT" ;;
+            latest)
+              ts="$(curl -fsSL https://snapshot.debian.org/mr/timestamp/ \
+                | python3 -c 'import json,sys; print(json.load(sys.stdin)["result"]["debian"][-1])')"
+              [[ "$ts" =~ ^[0-9]{8}T[0-9]{6}Z$ ]] || { echo "bad snapshot ts: $ts" >&2; exit 1; }
+              echo "ts=$ts" >> "$GITHUB_OUTPUT" ;;
+            *)
+              [[ "$SNAP_IN" =~ ^[0-9]{8}T[0-9]{6}Z$ ]] || {
+                echo "invalid snapshot '$SNAP_IN' (want YYYYMMDDTHHMMSSZ, latest, or off)" >&2; exit 1; }
+              echo "ts=$SNAP_IN" >> "$GITHUB_OUTPUT" ;;
+          esac
+          echo "snapshot: $(cat "$GITHUB_OUTPUT" | grep '^ts=')"
+
+      - name: Install every sigmaos-* package in trixie container
+        env:
+          SIGMAOS_TRIXIE_SNAPSHOT: ${{ steps.snap.outputs.ts }}
+        run: bash tests/repo-install-all.sh --fleet-dir=fleet
