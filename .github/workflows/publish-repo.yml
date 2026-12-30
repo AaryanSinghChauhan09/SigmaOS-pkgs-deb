@@ -184,6 +184,101 @@ jobs:
           repository: AaryanSinghChauhan09/SigmaOS-system76-power
           path: fleet/SigmaOS-system76-power
 
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-unattended-upgrades
+          path: fleet/SigmaOS-unattended-upgrades
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-needrestart
+          path: fleet/SigmaOS-needrestart
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-ufw
+          path: fleet/SigmaOS-ufw
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-apparmor
+          path: fleet/SigmaOS-apparmor
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-timeshift
+          path: fleet/SigmaOS-timeshift
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-seatd
+          path: fleet/SigmaOS-seatd
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-mandoc
+          path: fleet/SigmaOS-mandoc
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-popsicle
+          path: fleet/SigmaOS-popsicle
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-repoman
+          path: fleet/SigmaOS-repoman
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-hidpi-daemon
+          path: fleet/SigmaOS-hidpi-daemon
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-elogind
+          path: fleet/SigmaOS-elogind
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-sbuild
+          path: fleet/SigmaOS-sbuild
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-piuparts
+          path: fleet/SigmaOS-piuparts
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-autopkgtest
+          path: fleet/SigmaOS-autopkgtest
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dkms
+          path: fleet/SigmaOS-dkms
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-fwupd
+          path: fleet/SigmaOS-fwupd
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-firmware-manager
+          path: fleet/SigmaOS-firmware-manager
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-debootstrap
+          path: fleet/SigmaOS-debootstrap
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-mmdebstrap
+          path: fleet/SigmaOS-mmdebstrap
+
       - name: Install reprepro and lintian
         run: sudo apt-get update -qq && sudo apt-get install -y -qq reprepro lintian
 
@@ -202,7 +297,8 @@ jobs:
                       SigmaOS-pve-manager SigmaOS-lxc SigmaOS-mintinstall \
                       SigmaOS-devscripts SigmaOS-chcpu SigmaOS-flock \
                       SigmaOS-fstrim SigmaOS-ipcrm SigmaOS-ipcs SigmaOS-ldattach \
-                      SigmaOS-cloud-init SigmaOS-nvidia-settings SigmaOS-system76-power; do
+                      SigmaOS-cloud-init SigmaOS-nvidia-settings SigmaOS-system76-power \
+                      SigmaOS-unattended-upgrades SigmaOS-needrestart SigmaOS-ufw SigmaOS-apparmor SigmaOS-timeshift SigmaOS-seatd SigmaOS-mandoc SigmaOS-popsicle SigmaOS-repoman SigmaOS-hidpi-daemon SigmaOS-elogind SigmaOS-sbuild SigmaOS-piuparts SigmaOS-autopkgtest SigmaOS-dkms SigmaOS-fwupd SigmaOS-firmware-manager SigmaOS-debootstrap SigmaOS-mmdebstrap; do
             deb="$("fleet/${comp}/scripts/build-deb.sh" --output="$RUNNER_TEMP/${comp}-dist" | tail -1)"
             [[ -f "$deb" ]] || { echo "missing deb from $comp: $deb" >&2; exit 1; }
             cp "$deb" "$RUNNER_TEMP/debs/"
