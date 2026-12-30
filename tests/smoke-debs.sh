@@ -84,6 +84,9 @@ COMPONENTS=(
     "sigmaos-lxc|SigmaOS-lxc/scripts/build-deb.sh"
     "sigmaos-mintinstall|SigmaOS-mintinstall/scripts/build-deb.sh"
     "sigmaos-devscripts|SigmaOS-devscripts/scripts/build-deb.sh"
+    "sigmaos-nvidia-settings|SigmaOS-nvidia-settings/scripts/build-deb.sh"
+    "sigmaos-system76-power|SigmaOS-system76-power/scripts/build-deb.sh"
+    "sigmaos-cloud-init|SigmaOS-cloud-init/scripts/build-deb.sh"
 )
 
 echo "==> Building component .debs (fleet-dir: $FLEET_DIR)"
