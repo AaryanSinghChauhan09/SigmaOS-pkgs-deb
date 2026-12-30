@@ -309,7 +309,13 @@ jobs:
           cp "$lc_deb" "$RUNNER_TEMP/debs/"
 
       - name: Lintian QA gate before repository publish
-        run: lintian "$RUNNER_TEMP"/debs/*.deb
+        run: |
+          # Component-vendored libraries are justified per-package via
+          # lintian-overrides/ in this repo (e.g. sigmaos-cloud-init
+          # vendors libyaml through serde_yaml).
+          sudo mkdir -p /usr/share/lintian/overrides
+          sudo cp lintian-overrides/* /usr/share/lintian/overrides/ 2>/dev/null || true
+          lintian "$RUNNER_TEMP"/debs/*.deb
 
       - name: Build archive keyring .deb (when pubkey secret is set)
         env:
