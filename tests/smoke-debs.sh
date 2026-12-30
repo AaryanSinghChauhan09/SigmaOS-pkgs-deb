@@ -67,6 +67,9 @@ COMPONENTS=(
     "sigmaos-mintstick|SigmaOS-mintstick/scripts/build-deb.sh"
     "sigmaos-live-credentials|SigmaOS-ISO/scripts/build-live-credentials-deb.sh"
     "sigmaos-firejail|SigmaOS-firejail/scripts/build-deb.sh"
+    "sigmaos-bubblewrap|SigmaOS-bubblewrap/scripts/build-deb.sh"
+    "sigmaos-tor|SigmaOS-tor/scripts/build-deb.sh"
+    "sigmaos-macchanger|SigmaOS-macchanger/scripts/build-deb.sh"
 )
 
 echo "==> Building component .debs (fleet-dir: $FLEET_DIR)"
