@@ -76,6 +76,13 @@ COMPONENTS=(
     "sigmaos-ipcrm|SigmaOS-ipcrm/scripts/build-deb.sh"
     "sigmaos-ipcs|SigmaOS-ipcs/scripts/build-deb.sh"
     "sigmaos-ldattach|SigmaOS-ldattach/scripts/build-deb.sh"
+    "sigmaos-live-build|SigmaOS-live-build/scripts/build-deb.sh"
+    "sigmaos-debian-installer|SigmaOS-debian-installer/scripts/build-deb.sh"
+    "sigmaos-calamares|SigmaOS-calamares/scripts/build-deb.sh"
+    "sigmaos-mx-tools|SigmaOS-mx-tools/scripts/build-deb.sh"
+    "sigmaos-pve-manager|SigmaOS-pve-manager/scripts/build-deb.sh"
+    "sigmaos-lxc|SigmaOS-lxc/scripts/build-deb.sh"
+    "sigmaos-mintinstall|SigmaOS-mintinstall/scripts/build-deb.sh"
 )
 
 echo "==> Building component .debs (fleet-dir: $FLEET_DIR)"
