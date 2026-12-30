@@ -124,5 +124,8 @@ EOF
 
 mkdir -p "$OUT"
 DEB="${OUT}/${PACKAGE}_${VERSION}_${ARCH}.deb"
+# Normalize permissions for lintian (non-standard-dir/file-perm warnings).
+find "$STAGE" -type d -exec chmod 0755 {} +
+find "$STAGE" -type f -exec chmod 0644 {} +
 dpkg-deb --build -Zxz --root-owner-group "$STAGE" "$DEB" >/dev/null
 echo "$DEB"
