@@ -83,6 +83,7 @@ COMPONENTS=(
     "sigmaos-pve-manager|SigmaOS-pve-manager/scripts/build-deb.sh"
     "sigmaos-lxc|SigmaOS-lxc/scripts/build-deb.sh"
     "sigmaos-mintinstall|SigmaOS-mintinstall/scripts/build-deb.sh"
+    "sigmaos-devscripts|SigmaOS-devscripts/scripts/build-deb.sh"
 )
 
 echo "==> Building component .debs (fleet-dir: $FLEET_DIR)"
