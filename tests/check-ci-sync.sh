@@ -28,7 +28,7 @@ while IFS='|' read -r _pkg builder _rest; do
             echo "FAIL: $repo missing fleet/ checkout in publish-repo.yml"; fail=1; }
         # the build loop names bare repo dirs; extract the for-comp list
         loop_repos="$(sed -n '/for comp in/,/; do/p' "$WF" \
-            | tr ' \\;' '\n\n\n' | grep '^SigmaOS-')"
+            | sed 's/[ \\;]/\n/g' | grep '^SigmaOS-')"
         grep -qx "$repo" <<< "$loop_repos" || {
             echo "FAIL: $repo missing from build loop in publish-repo.yml"; fail=1; }
     fi
