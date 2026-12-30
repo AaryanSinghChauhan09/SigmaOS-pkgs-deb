@@ -79,6 +79,96 @@ jobs:
           repository: AaryanSinghChauhan09/SigmaOS-ISO
           path: fleet/SigmaOS-ISO
 
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-firejail
+          path: fleet/SigmaOS-firejail
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-bubblewrap
+          path: fleet/SigmaOS-bubblewrap
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-tor
+          path: fleet/SigmaOS-tor
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-macchanger
+          path: fleet/SigmaOS-macchanger
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-live-build
+          path: fleet/SigmaOS-live-build
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-debian-installer
+          path: fleet/SigmaOS-debian-installer
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-calamares
+          path: fleet/SigmaOS-calamares
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-mx-tools
+          path: fleet/SigmaOS-mx-tools
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-pve-manager
+          path: fleet/SigmaOS-pve-manager
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-lxc
+          path: fleet/SigmaOS-lxc
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-mintinstall
+          path: fleet/SigmaOS-mintinstall
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-devscripts
+          path: fleet/SigmaOS-devscripts
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-chcpu
+          path: fleet/SigmaOS-chcpu
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-flock
+          path: fleet/SigmaOS-flock
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-fstrim
+          path: fleet/SigmaOS-fstrim
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-ipcrm
+          path: fleet/SigmaOS-ipcrm
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-ipcs
+          path: fleet/SigmaOS-ipcs
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-ldattach
+          path: fleet/SigmaOS-ldattach
+
       - name: Install reprepro and lintian
         run: sudo apt-get update -qq && sudo apt-get install -y -qq reprepro lintian
 
@@ -91,7 +181,12 @@ jobs:
           mkdir -p "$RUNNER_TEMP/debs"
           for comp in SigmaOS-changelog SigmaOS-doctor SigmaOS-welcome \
                       SigmaOS-mintupdate SigmaOS-mintsources SigmaOS-mintbackup \
-                      SigmaOS-mintstick; do
+                      SigmaOS-mintstick SigmaOS-firejail SigmaOS-bubblewrap \
+                      SigmaOS-tor SigmaOS-macchanger SigmaOS-live-build \
+                      SigmaOS-debian-installer SigmaOS-calamares SigmaOS-mx-tools \
+                      SigmaOS-pve-manager SigmaOS-lxc SigmaOS-mintinstall \
+                      SigmaOS-devscripts SigmaOS-chcpu SigmaOS-flock \
+                      SigmaOS-fstrim SigmaOS-ipcrm SigmaOS-ipcs SigmaOS-ldattach; do
             deb="$("fleet/${comp}/scripts/build-deb.sh" --output="$RUNNER_TEMP/${comp}-dist" | tail -1)"
             [[ -f "$deb" ]] || { echo "missing deb from $comp: $deb" >&2; exit 1; }
             cp "$deb" "$RUNNER_TEMP/debs/"
