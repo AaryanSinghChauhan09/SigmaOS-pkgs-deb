@@ -48,6 +48,9 @@ jobs:
       - name: overlay pipeline
         run: bash tests/overlay-pipeline.sh
 
+      - name: components.list ↔ publish-repo.yml sync
+        run: bash tests/check-ci-sync.sh
+
   component-debs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
