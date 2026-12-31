@@ -125,6 +125,9 @@ docker run --rm \
         [ -x "$f" ] || continue
         case "$(basename "$f")" in
             sigmaos-live-password) continue ;;  # refuses outside live session by design
+            # debconf/dpkg protocol helpers reject --help/--version upstream
+            # too (verified rc=1 parity vs Debian debconf/dpkg) — not a defect.
+            sigmaos-debconf-show|sigmaos-dpkg-preconfigure|sigmaos-dpkg-reconfigure) continue ;;
         esac
         if ! "$f" --help >/dev/null 2>&1 && ! "$f" --version >/dev/null 2>&1; then
             echo "WARN: $(basename "$f") --help/--version both failed"
