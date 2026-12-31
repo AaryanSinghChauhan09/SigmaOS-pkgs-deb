@@ -11,16 +11,22 @@ does not maintain a CLI-flag differential suite.
 | Full overlay build and install | [`publish-repo.yml`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/blob/main/.github/workflows/publish-repo.yml) | Builds the registered component set, applies the lintian gate, assembles a flat apt repo, installs every built `sigmaos-*` package, and checks `dpkg --audit` and `apt-get check` before deployment. Signing and keyring steps depend on configured secrets. |
 | Point-release install regression | [`point-release.yml`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/blob/main/.github/workflows/point-release.yml), [`repo-install-all.sh`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/blob/main/tests/repo-install-all.sh) | Runs weekly or by dispatch; builds packages listed in `tests/components.list` and installs the resulting set in a pinned or current Debian snapshot container. It checks package installation and co-installation, not Debian command output parity. |
 
-The current inventory file contains 98 component builder entries. That count
-describes registered build inputs; it does not by itself prove that 98 packages
-were included in a published archive. The last documented successful signature
-verification (`52115057146`) predates this inventory expansion. Publish run
-`52801989403` passed the workflow's all-package install before deployment for
-the earlier 55-package, 53-component set. Commit `2d9635c` subsequently added
-45 builder entries; no later successful publish run for the 98-entry inventory
-is documented in current local evidence. The 2026-12-31 gap-analysis update
-reports `InRelease` and `Release.gpg` served from Pages but does not link a
-signature check for the expanded inventory.
+The current inventory file contains 98 component builder entries. Publish run
+[`53015641196`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/53015641196)
+(2026-12-31) built and deployed the full set — 101 binary packages — to
+`trixie-sigmaos` on Pages; the workflow's all-package apt install passed
+before deployment, and the served `InRelease`/`Release.gpg` were verified
+locally with `gpg --verify` against the `sigmaos-archive-keyring` deb shipped
+in the same archive (key fingerprint `5D84 C58B A312 2A43 7E37 D03A 88FE 92B1
+F887 1302`).
+
+**Known gap — arm64 content:** the archive indexes `Architectures: amd64
+arm64`, but only the five `Architecture: all` packages (metapackages and pure
+payloads) have arm64 entries; the ~94 compiled payloads are amd64-only.
+`sigmaos-base` is therefore uninstallable on arm64 — its `Depends` names
+amd64-only component packages absent from the arm64 index. Closing this
+requires arm64 deb builds (cross or native) or per-arch metapackage variants;
+until then treat arm64 as index-complete but content-stub.
 
 ## See Also
 
