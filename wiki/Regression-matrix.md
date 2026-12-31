@@ -1,37 +1,23 @@
-# SigmaOS-SigmaOS-pkgs-deb — Regression Matrix
+# SigmaOS-pkgs-deb Regression Matrix
 
-Regression watch results for Debian point-release compatibility testing.
+This matrix describes the repository's actual package and archive checks. It
+does not claim byte-for-byte compatibility with Debian tools; this repository
+does not maintain a CLI-flag differential suite.
 
-## Purpose
-
-Track SigmaOS-SigmaOS-pkgs-deb output compatibility with Debian reference implementation across Debian point releases. Results are recorded here after each CI run.
-
-## Test Matrix
-
-| Debian Point Release | Flags Tested | Byte-Identical | Status | CI Run |
-|---|---|---|---|---|
-| trixie 13.1 | default options | pending | — | — |
-| trixie 13.2 | common options | pending | — | — |
-| trixie 13.3 | edge cases | pending | — | — |
-
-## Validation Categories
-
-| Category | Description | Example Flag |
+| Gate | Workflow or script | Coverage and limits |
 |---|---|---|
-| basic | Default behavior | (no flags) |
-| common | Commonly used options | -h, --help |
+| CI wiring | [`ci.yml`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/blob/main/.github/workflows/ci.yml), [`check-ci-sync.sh`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/blob/main/tests/check-ci-sync.sh) | Checks that `tests/components.list` stays synchronized with the publish workflow's checkout and build lists. |
+| Core package quality | [`ci.yml`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/blob/main/.github/workflows/ci.yml) | Builds the core component package subset; runs payload smoke, lintian, piuparts install/upgrade, CLI smoke, and a `sigmaos-base` apt install/upgrade check. This job is not the full 98-package fleet sweep. |
+| Full overlay build and install | [`publish-repo.yml`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/blob/main/.github/workflows/publish-repo.yml) | Builds the registered component set, applies the lintian gate, assembles a flat apt repo, installs every built `sigmaos-*` package, and checks `dpkg --audit` and `apt-get check` before deployment. Signing and keyring steps depend on configured secrets. |
+| Point-release install regression | [`point-release.yml`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/blob/main/.github/workflows/point-release.yml), [`repo-install-all.sh`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/blob/main/tests/repo-install-all.sh) | Runs weekly or by dispatch; builds packages listed in `tests/components.list` and installs the resulting set in a pinned or current Debian snapshot container. It checks package installation and co-installation, not Debian command output parity. |
 
-## How to Record Results
-
-After each CI run against a Debian point release:
-
-1. Run cargo test to verify differential behavior
-2. Run SigmaOS-SigmaOS-pkgs-deb against Debian reference implementation and compare output byte-by-byte
-3. Add a row to the Test Matrix above
-4. Commit and push to main
+The current inventory file contains 98 component builder entries. That count
+describes registered build inputs; it does not by itself prove that 98 packages
+were included in the last published signed archive. The most recent signed
+publish recorded in [Home](Home.md) predates this inventory expansion.
 
 ## See Also
 
-- [Home](Home.md) — component overview
-- [AGENTS.md](../AGENTS.md) — engineering rules
-- [STATUS.md](../STATUS.md) — current state dashboard
+- [Home](Home.md) — component overview and dated publication evidence
+- [AGENTS.md](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/blob/main/AGENTS.md) — engineering rules
+- [STATUS.md](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/blob/main/STATUS.md) — current state dashboard

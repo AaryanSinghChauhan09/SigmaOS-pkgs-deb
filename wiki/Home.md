@@ -71,26 +71,35 @@ bash tests/build-keyring-deb.sh
 bash tests/build-metapackage.sh
 bash tests/build-suite-debs.sh
 bash tests/overlay-pipeline.sh     # end-to-end: build → publish → apt
+bash tests/check-ci-sync.sh        # components.list ↔ CI publish list
+bash tests/smoke-debs.sh --fleet-dir=..     # build and smoke registered payloads
+bash tests/repo-install.sh --fleet-dir=..      # sigmaos-base dependency closure
+bash tests/repo-install-all.sh --fleet-dir=..  # co-install registered packages
 ```
 
 ## Debian-track readiness (release gates)
 
-This repo owns gates 2–3 of the fleet Debian release checklist
-(see `STATUS.md` §4 and the fleet wiki):
+The package inventory contains 98 component builder entries in
+[`tests/components.list`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/blob/main/tests/components.list).
+`ci.yml` covers the core package subset with payload smoke, lintian,
+piuparts, and CLI smoke checks. `publish-repo.yml` builds the registered
+fleet set, runs lintian and an all-package apt co-install check, then
+deploys the generated archive. The weekly `point-release.yml` job repeats
+the all-package install against a pinned or current Debian snapshot. These
+checks establish package construction and installation behavior; they do
+not establish byte-for-byte compatibility with Debian tools.
 
-1. **Repo hosting** — `trixie-sigmaos` must be served over HTTPS and
-   referenced by `SIGMAOS_DEB_REPO_URL` in the ISO build.
-2. **Signing key custody** — offline master key + CI signing subkey;
-   `SIGMAOS_DEB_SIGN_KEY` from Actions secrets only.
-3. **First real publish** — run `publish-deb.sh` for real once the key
-   exists; verify `apt-get update` accepts the signed `InRelease`.
-4. **Installed-system verification** — `apt install sigmaos-base` /
-   `sigmaos-desktop-xfce` on a clean trixie system; piuparts/autopkgtest
-   smoke still TODO.
-5. **Archive tooling parity** — `SigmaOS-reprepro` provides the
-   reprepro-compatible engine (`includedeb`/`includedsc`/`includechanges`/
-   `update`/`sign`, by-hash, pdiffs, Contents); migrate `publish-deb.sh`
-   onto it once its GPG `VerifyRelease` path lands.
+The last documented signed publish is
+[`52115057146`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/52115057146)
+(2026-12-27): `InRelease` verified and a clean trixie container accepted
+the `signed-by` source. That run predates the current 98-entry component
+set; publishing the expanded set to the signed Pages archive remains a
+maintainer/CI operation. See `STATUS.md` for the dated evidence and limits.
+
+Remaining engineering work includes archive-tooling parity. `SigmaOS-reprepro`
+provides a reprepro-compatible engine (`includedeb`/`includedsc`/
+`includechanges`/`update`/`sign`, by-hash, pdiffs, Contents); migrate
+`publish-deb.sh` once its GPG `VerifyRelease` path lands.
 
 ## For AI agents
 
