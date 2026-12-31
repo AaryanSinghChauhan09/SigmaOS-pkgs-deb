@@ -83,11 +83,13 @@ timeout raised to 60min. The signed Pages repo is live
 `workflow_dispatch` on `publish-repo.yml`. Publish run `53015641196`
 (2026-12-31) deployed the full 98-builder inventory — 101 binary packages,
 `InRelease`/`Release.gpg` gpg-verified against the shipped
-`sigmaos-archive-keyring` (fp `5D84…F887 1302`). **arm64 caveat:** the index
-lists `Architectures: amd64 arm64` but only the five `Architecture: all`
-packages resolve there; ~94 compiled payloads are amd64-only, so
-`sigmaos-base` is uninstallable on arm64 until arm64 deb builds exist — see
-`wiki/Regression-matrix.md`.
+`sigmaos-archive-keyring` (fp `5D84…F887 1302`). **arm64:** publish run
+`53030437441` added a `SIGMAOS_DEB_ARCH=arm64` cross-build pass over
+`tests/components.list` (aarch64-linux-gnu gcc + rustup target) feeding
+the same lintian/reprepro path — the live `binary-arm64` index now
+carries all 101 packages incl. `sigmaos-base`; keyring is `Architecture:
+all` so arm64 can bootstrap trust. Cross failures are non-fatal and
+listed in the job summary; see `wiki/Regression-matrix.md`.
 
 ### 3.3 Build & Test Commands
 

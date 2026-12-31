@@ -20,13 +20,17 @@ locally with `gpg --verify` against the `sigmaos-archive-keyring` deb shipped
 in the same archive (key fingerprint `5D84 C58B A312 2A43 7E37 D03A 88FE 92B1
 F887 1302`).
 
-**Known gap — arm64 content:** the archive indexes `Architectures: amd64
-arm64`, but only the five `Architecture: all` packages (metapackages and pure
-payloads) have arm64 entries; the ~94 compiled payloads are amd64-only.
-`sigmaos-base` is therefore uninstallable on arm64 — its `Depends` names
-amd64-only component packages absent from the arm64 index. Closing this
-requires arm64 deb builds (cross or native) or per-arch metapackage variants;
-until then treat arm64 as index-complete but content-stub.
+**arm64 content — resolved (2026-12-31):** `publish-repo.yml` now
+cross-compiles every Rust component with `SIGMAOS_DEB_ARCH=arm64`
+(`aarch64-linux-gnu` toolchain + rustup target) and feeds the results
+through the same lintian gate and reprepro publish; the suite already
+declared `Architectures: amd64 arm64`. Publish run `53030437441`
+deployed **101 arm64 packages** (95 `Architecture: arm64` + 6 `all`),
+including `sigmaos-base` — verified in the live `binary-arm64/Packages`
+index and by ELF inspection (`e_machine=AArch64`). `sigmaos-archive-keyring`
+is now `Architecture: all` so arm64 systems can install the trust root.
+Per-component cross failures are reported in the job summary without
+blocking the amd64 release gate.
 
 ## See Also
 
