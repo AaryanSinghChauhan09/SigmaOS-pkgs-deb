@@ -13,8 +13,14 @@ does not maintain a CLI-flag differential suite.
 
 The current inventory file contains 98 component builder entries. That count
 describes registered build inputs; it does not by itself prove that 98 packages
-were included in the last published signed archive. The most recent signed
-publish recorded in [Home](Home.md) predates this inventory expansion.
+were included in a published archive. The last documented successful signature
+verification (`52115057146`) predates this inventory expansion. Publish run
+`52801989403` passed the workflow's all-package install before deployment for
+the earlier 55-package, 53-component set. Commit `2d9635c` subsequently added
+45 builder entries; no later successful publish run for the 98-entry inventory
+is documented in current local evidence. The 2026-12-31 gap-analysis update
+reports `InRelease` and `Release.gpg` served from Pages but does not link a
+signature check for the expanded inventory.
 
 ## See Also
 

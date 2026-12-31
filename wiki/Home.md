@@ -89,12 +89,19 @@ the all-package install against a pinned or current Debian snapshot. These
 checks establish package construction and installation behavior; they do
 not establish byte-for-byte compatibility with Debian tools.
 
-The last documented signed publish is
+The last documented successful signature verification is
 [`52115057146`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/52115057146)
 (2026-12-27): `InRelease` verified and a clean trixie container accepted
-the `signed-by` source. That run predates the current 98-entry component
-set; publishing the expanded set to the signed Pages archive remains a
-maintainer/CI operation. See `STATUS.md` for the dated evidence and limits.
+the `signed-by` source. The later publish run
+[`52801989403`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/52801989403)
+(2026-12-30) built, lintian-checked, apt-installed, and deployed 55 packages
+from 53 component repos. On 2026-12-31, commit
+[`2d9635c`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/commit/2d9635c)
+registered 45 additional builder entries, bringing `tests/components.list`
+to 98; no successful publish run for that inventory is documented in the
+current local evidence. A later gap-analysis update reports `InRelease` and
+`Release.gpg` served from Pages but links no run or signature check for the
+expanded inventory. See `STATUS.md` for the dated evidence and limits.
 
 Remaining engineering work includes archive-tooling parity. `SigmaOS-reprepro`
 provides a reprepro-compatible engine (`includedeb`/`includedsc`/
