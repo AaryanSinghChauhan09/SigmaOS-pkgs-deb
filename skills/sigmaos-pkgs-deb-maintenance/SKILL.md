@@ -80,7 +80,14 @@ audit of the family: debconf→`apt-utils`, reprepro→`curl`,
 dpkg-source→`patch`+`Recommends: git`, debdiff→`wdiff`. Publish job
 timeout raised to 60min. The signed Pages repo is live
 (`aaryansinghchauhan09.github.io/SigmaOS-pkgs-deb`) — publish runs are
-`workflow_dispatch` on `publish-repo.yml`.
+`workflow_dispatch` on `publish-repo.yml`. Publish run `53015641196`
+(2026-12-31) deployed the full 98-builder inventory — 101 binary packages,
+`InRelease`/`Release.gpg` gpg-verified against the shipped
+`sigmaos-archive-keyring` (fp `5D84…F887 1302`). **arm64 caveat:** the index
+lists `Architectures: amd64 arm64` but only the five `Architecture: all`
+packages resolve there; ~94 compiled payloads are amd64-only, so
+`sigmaos-base` is uninstallable on arm64 until arm64 deb builds exist — see
+`wiki/Regression-matrix.md`.
 
 ### 3.3 Build & Test Commands
 
