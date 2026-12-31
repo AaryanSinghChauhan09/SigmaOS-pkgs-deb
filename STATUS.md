@@ -30,8 +30,8 @@ to a Debian archive-process gate):
 
 1. ~~**Host the repo on GitHub**~~ — **done 2026-12-21:** repo created and
    `main` pushed; CI runs on every push.
-2. **Signing key custody** — **signed publish verified 2026-12-27; offline
-   primary-key custody still needs an audit.** The fleet signing
+2. **Signing key custody** — **expanded signed publish verified 2026-12-31; offline
+   primary-key custody still needs a separate audit.** The fleet signing
    identity `SigmaOS Repo Signing Key
    <sigmaos@sigmaos.local>` (RSA-4096, fingerprint
    `5D84C58BA3122A437E37D03A88FE92B1F8871302`, already the Arch-track
@@ -43,7 +43,10 @@ to a Debian archive-process gate):
    `debian:trixie` container's `apt-get update` with
    `deb [signed-by=…]` accepts the repo and resolves
    `sigmaos-base 0.1.0-1`; the `sigmaos-archive-keyring` deb shipped
-   in the same publish. A previous Wiki runbook version used
+   in the same publish. Expanded publish run `53015641196` deployed 101
+   binary packages across amd64 and arm64; the served `InRelease` and
+   `Release.gpg` verified with `gpg --verify` against the archive keyring.
+   A previous Wiki runbook version used
    `gpg --export-secret-keys` for CI secrets, which can export the primary
    secret as well as subkeys. Audit the configured payloads offline and
    rotate CI secrets to `gpg --export-secret-subkeys` if the primary secret
@@ -71,8 +74,8 @@ to a Debian archive-process gate):
    `SigmaOS-ISO`'s `debian-live-build.yml` already forwards
    `SIGMAOS_DEB_REPO_URL` (repo variable, currently the Pages URL) and
    `SIGMAOS_ARCHIVE_KEYRING_B64` (secret) into the image build so
-   `sigmaos-debian-trixie.sources` + `sigmaos-debian-extras.service`
-   activate once the keyring secret exists.
+   `sigmaos-debian-trixie.sources` + `sigmaos-debian-extras.service`; the
+   installed-system e2e confirmed first-boot package installation.
 5. **QA gates in CI** — **done 2026-12-24:** `ci.yml` gained a
    `component-debs` job that builds all component .debs (changelog,
    doctor, welcome, live-credentials, plus the Mint-parity tools
@@ -104,8 +107,8 @@ to a Debian archive-process gate):
 ## What's next
 
 - **Declared maturity:** `Beta`
-- **Next milestone:** publish the current 98-entry builder inventory, verify its archive signature, and run the complete set against a pinned Debian snapshot. The 55-package publish and first-boot install are verified; the later 45 builder entries are not covered by a documented publish run.
-- **Test evidence:** tests/publish-deb.sh + tests/build-keyring-deb.sh + tests/build-metapackage.sh + tests/build-suite-debs.sh + tests/overlay-pipeline.sh + tests/smoke-debs.sh: dpkg-deb fixtures, dry-run plan, distributions rendering, keyring/metapackage/suite .debs, end-to-end trixie-sigmaos dry-run, extracted-payload binary smoke checks; CI component-debs job: lintian + piuparts trixie install/upgrade + repo-install apt install+upgrade resolution (sigmaos-changelog 0.1.0-1 -> 0.1.0-2 via post-install repo update); signed publish verified end-to-end 2026-12-27 (run 52115057146): InRelease gpg --verify Good signature, apt-get update accepts signed-by keyring in clean debian:trixie, sigmaos-base 0.1.0-1 resolves
+- **Next milestone:** run the 101-package published archive against a pinned Debian snapshot. The 98-entry builder inventory was published and its archive signature verified in run `53015641196`; offline primary-key custody still needs a separate audit.
+- **Test evidence:** tests/publish-deb.sh + tests/build-keyring-deb.sh + tests/build-metapackage.sh + tests/build-suite-debs.sh + tests/overlay-pipeline.sh + tests/smoke-debs.sh: dpkg-deb fixtures, dry-run plan, distributions rendering, keyring/metapackage/suite .debs, end-to-end trixie-sigmaos dry-run, extracted-payload binary smoke checks; CI component-debs job: lintian + piuparts trixie install/upgrade + repo-install apt install+upgrade resolution (sigmaos-changelog 0.1.0-1 -> 0.1.0-2 via post-install repo update); signed publish verified end-to-end 2026-12-27 (run 52115057146): `InRelease` gpg --verify Good signature, apt-get update accepts `signed-by` keyring in clean debian:trixie, sigmaos-base 0.1.0-1 resolves; expanded archive signature verified 2026-12-31 in run 53015641196, 101 binary packages across amd64+arm64
 - Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 

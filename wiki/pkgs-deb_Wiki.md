@@ -83,17 +83,22 @@ gpg --export-secret-subkeys --armor <MASTER_FPR> | base64 -w0
 `SIGMAOS_DEB_SIGN_KEY` accepts a GPG key ID or fingerprint; `SUBKEY_ID`
 above is the signing subkey's key ID. The secret values are configured in
 Actions according to `STATUS.md`. For routine publishing, use the workflow
-with the existing key and verify the resulting `InRelease`. The latest linked
-signature check is still run `52115057146`; the later 55-package run
-`52801989403` has no linked signature check, and the 98-entry builder
-inventory added afterward has no documented publish run.
+with the existing key and verify the resulting `InRelease`. Expanded publish
+run [`53015641196`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/53015641196)
+(2026-12-31) deployed 101 binary packages across amd64 and arm64 from the
+98-entry builder inventory. The workflow apt-installed every built package
+before deployment; the served `InRelease` and `Release.gpg` verified with
+`gpg --verify` against `sigmaos-archive-keyring`. A pinned-snapshot co-install
+of the full published set remains open. Signature verification does not
+establish that CI lacks the offline primary secret; audit existing secret
+payloads separately before claiming key separation.
 
 ## Roadmap
 
-**Next milestone:** publish the current 98-entry builder inventory, verify
-the resulting archive signature, and run the full set against a pinned Debian
-snapshot. The first signed publish and key setup are recorded as completed;
-the expanded inventory is not covered by those results.
+**Next milestone:** run the 101-package published archive against a pinned
+Debian snapshot. The 98-entry builder inventory was published and its archive
+signature verified in run `53015641196`; offline primary-key custody still
+needs a separate audit.
 
 ## See Also
 
