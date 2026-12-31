@@ -30,7 +30,10 @@ including `sigmaos-base` — verified in the live `binary-arm64/Packages`
 index and by ELF inspection (`e_machine=AArch64`). `sigmaos-archive-keyring`
 is now `Architecture: all` so arm64 systems can install the trust root.
 Per-component cross failures are reported in the job summary without
-blocking the amd64 release gate.
+blocking the amd64 release gate. **Installed-system verification:**
+`debian:trixie-slim` arm64 container (qemu) — `dpkg -i` keyring deb,
+`signed-by` `apt-get update`, `apt-get install sigmaos-base` → 10
+sigmaos packages installed, `apt-get check` clean (`ARM64_INSTALL_OK`).
 
 ## See Also
 
