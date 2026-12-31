@@ -80,7 +80,13 @@ bash tests/repo-install-all.sh --fleet-dir=..  # co-install registered packages
 ## Debian-track readiness (release gates)
 
 The package inventory contains 98 component builder entries in
-[`tests/components.list`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/blob/main/tests/components.list).
+[`tests/components.list`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/blob/main/tests/components.list). Publish run
+[`53015641196`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/53015641196)
+(2026-12-31) deployed 101 binary package outputs and verified the served
+archive signature. The archive declares amd64/arm64, but only five
+`Architecture: all` packages have arm64 entries; compiled payload packages
+are amd64-only, so `sigmaos-base` cannot install on arm64. A pinned-snapshot
+co-install of the full published set remains open.
 `ci.yml` covers the core package subset with payload smoke, lintian,
 piuparts, and CLI smoke checks. `publish-repo.yml` builds the registered
 fleet set, runs lintian and an all-package apt co-install check, then
@@ -89,19 +95,13 @@ the all-package install against a pinned or current Debian snapshot. These
 checks establish package construction and installation behavior; they do
 not establish byte-for-byte compatibility with Debian tools.
 
-The last documented successful signature verification is
-[`52115057146`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/52115057146)
-(2026-12-27): `InRelease` verified and a clean trixie container accepted
-the `signed-by` source. The later publish run
-[`52801989403`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/52801989403)
-(2026-12-30) built, lintian-checked, apt-installed, and deployed 55 packages
-from 53 component repos. On 2026-12-31, commit
-[`2d9635c`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/commit/2d9635c)
-registered 45 additional builder entries, bringing `tests/components.list`
-to 98; no successful publish run for that inventory is documented in the
-current local evidence. A later gap-analysis update reports `InRelease` and
-`Release.gpg` served from Pages but links no run or signature check for the
-expanded inventory. See `STATUS.md` for the dated evidence and limits.
+The earlier signed publish [`52115057146`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/52115057146)
+(2026-12-27) verified `InRelease` and `signed-by` apt consumption. The
+expanded publish `53015641196` verified the served `InRelease` and
+`Release.gpg` against `sigmaos-archive-keyring` after deployment. These
+signature checks do not establish offline primary-key custody; see `STATUS.md`
+and the signing runbook. The pinned-snapshot install gate for the full current
+set also remains open.
 
 Remaining engineering work includes archive-tooling parity. `SigmaOS-reprepro`
 provides a reprepro-compatible engine (`includedeb`/`includedsc`/

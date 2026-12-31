@@ -43,8 +43,10 @@ to a Debian archive-process gate):
    `debian:trixie` container's `apt-get update` with
    `deb [signed-by=…]` accepts the repo and resolves
    `sigmaos-base 0.1.0-1`; the `sigmaos-archive-keyring` deb shipped
-   in the same publish. Expanded publish run `53015641196` deployed 101
-   binary packages across amd64 and arm64; the served `InRelease` and
+   in the same publish. Expanded publish run `53015641196` deployed 101 binary package outputs; the
+   archive declares amd64/arm64, but only five `Architecture: all` packages
+   have arm64 entries. Compiled payload packages are amd64-only, so
+   `sigmaos-base` cannot install on arm64. The served `InRelease` and
    `Release.gpg` verified with `gpg --verify` against the archive keyring.
    A previous Wiki runbook version used
    `gpg --export-secret-keys` for CI secrets, which can export the primary
@@ -107,8 +109,8 @@ to a Debian archive-process gate):
 ## What's next
 
 - **Declared maturity:** `Beta`
-- **Next milestone:** run the 101-package published archive against a pinned Debian snapshot. The 98-entry builder inventory was published and its archive signature verified in run `53015641196`; offline primary-key custody still needs a separate audit.
-- **Test evidence:** tests/publish-deb.sh + tests/build-keyring-deb.sh + tests/build-metapackage.sh + tests/build-suite-debs.sh + tests/overlay-pipeline.sh + tests/smoke-debs.sh: dpkg-deb fixtures, dry-run plan, distributions rendering, keyring/metapackage/suite .debs, end-to-end trixie-sigmaos dry-run, extracted-payload binary smoke checks; CI component-debs job: lintian + piuparts trixie install/upgrade + repo-install apt install+upgrade resolution (sigmaos-changelog 0.1.0-1 -> 0.1.0-2 via post-install repo update); signed publish verified end-to-end 2026-12-27 (run 52115057146): `InRelease` gpg --verify Good signature, apt-get update accepts `signed-by` keyring in clean debian:trixie, sigmaos-base 0.1.0-1 resolves; expanded archive signature verified 2026-12-31 in run 53015641196, 101 binary packages across amd64+arm64
+- **Next milestone:** build and publish compiled packages for arm64, then run the full published set against a pinned Debian snapshot. The 98-entry builder inventory was published and its archive signature verified in run `53015641196`; offline primary-key custody still needs a separate audit.
+- **Test evidence:** tests/publish-deb.sh + tests/build-keyring-deb.sh + tests/build-metapackage.sh + tests/build-suite-debs.sh + tests/overlay-pipeline.sh + tests/smoke-debs.sh: dpkg-deb fixtures, dry-run plan, distributions rendering, keyring/metapackage/suite .debs, end-to-end trixie-sigmaos dry-run, extracted-payload binary smoke checks; CI component-debs job: lintian + piuparts trixie install/upgrade + repo-install apt install+upgrade resolution (sigmaos-changelog 0.1.0-1 -> 0.1.0-2 via post-install repo update); signed publish verified end-to-end 2026-12-27 (run 52115057146): `InRelease` gpg --verify Good signature, apt-get update accepts `signed-by` keyring in clean debian:trixie, sigmaos-base 0.1.0-1 resolves; expanded archive signature verified 2026-12-31 in run 53015641196, 101 binary package outputs; compiled payloads are amd64-only and only five architecture-independent packages have arm64 entries
 - Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 

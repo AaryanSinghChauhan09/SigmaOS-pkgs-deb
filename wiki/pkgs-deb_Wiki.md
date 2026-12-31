@@ -85,20 +85,22 @@ above is the signing subkey's key ID. The secret values are configured in
 Actions according to `STATUS.md`. For routine publishing, use the workflow
 with the existing key and verify the resulting `InRelease`. Expanded publish
 run [`53015641196`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/53015641196)
-(2026-12-31) deployed 101 binary packages across amd64 and arm64 from the
-98-entry builder inventory. The workflow apt-installed every built package
-before deployment; the served `InRelease` and `Release.gpg` verified with
-`gpg --verify` against `sigmaos-archive-keyring`. A pinned-snapshot co-install
-of the full published set remains open. Signature verification does not
+(2026-12-31) deployed 101 binary package outputs from the 98-entry builder
+inventory. The archive declares amd64/arm64, but only five `Architecture: all`
+packages have arm64 entries; compiled payload packages are amd64-only, so
+`sigmaos-base` cannot install on arm64. The workflow apt-installed every built
+package before deployment; the served `InRelease` and `Release.gpg` verified
+with `gpg --verify` against `sigmaos-archive-keyring`. A pinned-snapshot
+co-install of the full published set remains open. Signature verification does not
 establish that CI lacks the offline primary secret; audit existing secret
 payloads separately before claiming key separation.
 
 ## Roadmap
 
-**Next milestone:** run the 101-package published archive against a pinned
-Debian snapshot. The 98-entry builder inventory was published and its archive
-signature verified in run `53015641196`; offline primary-key custody still
-needs a separate audit.
+**Next milestone:** build and publish compiled packages for arm64, then run
+the full published set against a pinned Debian snapshot. The 98-entry builder
+inventory was published and its archive signature verified in run
+`53015641196`; offline primary-key custody still needs a separate audit.
 
 ## See Also
 
