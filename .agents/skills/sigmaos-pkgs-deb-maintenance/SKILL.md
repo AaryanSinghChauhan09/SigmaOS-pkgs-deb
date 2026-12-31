@@ -68,6 +68,20 @@ Adding a component to the binary overlay is a four-point wiring job — do all f
 
 **Gap status (2026-12-30 audit):** all 48 registered component debs are overlay-installable — the seven suite members, `sigmaos-live-credentials` (builder in `SigmaOS-ISO`), six util-linux ports, eleven derivative-inspired components (`firejail`, `bubblewrap`→`sigmaos-bwrap`, `tor`, `macchanger`, `live-build`, `debian-installer`, `calamares`, `mx-tools`, `pve-manager`, `lxc`, `mintinstall`), three laptop/cloud components (`cloud-init`, `nvidia-settings`, `system76-power`), nineteen Debian system-infrastructure components (`unattended-upgrades`, `needrestart`, `ufw`, `apparmor`, `timeshift`, `seatd`, `mandoc`, `popsicle`, `repoman`, `hidpi-daemon`, `elogind`, `sbuild`, `piuparts`, `autopkgtest`, `dkms`, `fwupd`, `firmware-manager`, `debootstrap`, `mmdebstrap`), and `sigmaos-devscripts` (bins renamed `sigmaos-dpkg-depcheck`/`sigmaos-dpkg-genbuilddeps`, `95aeaf2`). `smoke-debs.sh` passes 50 `.deb`s locally (48 component + 2 suite metapackages; all suite members now have local checkouts). Remaining work is publish-side only: real `reprepro` publish needs `SIGMAOS_DEB_SIGN_KEY` custody. `tests/repo-install-all.sh` exercises apt-install of every sigmaos-* package in one trixie container (wired into publish-repo.yml). Local `piuparts -d trixie` subset PASS (2026-12-30): tor, fwupd, apparmor, live-credentials, mx-tools, debootstrap, timeshift all install+purge clean; `sigmaos-base` can't be piuparts-tested standalone (internal sigmaos-* Depends unresolvable outside the flat repo — expected, covered by repo-install-all). Full 50-deb lintian sweep 2026-12-30: zero E: tags except the documented `embedded-library` suppression, zero `no-manual-page`/`non-standard-*-perm`/`copyright-without-copyright-notice` after the manpage+copyright-year fixes. `tests/repo-install.sh` PASS (2026-12-30): flat-repo `apt-get install sigmaos-base` on clean trixie resolves all nine sigmaos debs, binary smoke green, and the changelog 0.1.0-1→0.1.0-2 upgrade path verified — the unsigned-repo equivalent of the §2 exit criterion. Suite `packages/*.env` DEPENDS deliberately stays lean (suite test forbids Recommends on sigmaos-base); new debs install on demand via `apt install sigmaos-*`.
 
+**Gap status update (2026-12-31):** the overlay doubled to **98 component
+debs** — the 45-repo dpkg/devtools family (`sigmaos-dpkg-*` ×23,
+`sigmaos-lintian`, `sigmaos-reprepro`, `sigmaos-debhelper`, `sigmaos-debc`,
+`sigmaos-debclean`, `sigmaos-debconf`, `sigmaos-debdiff`, `sigmaos-debsums`,
+`sigmaos-debtags`, `sigmaos-dget`, `sigmaos-nmudiff`, `sigmaos-uscan`,
+`sigmaos-apt-cacher`, `sigmaos-apt-rdepends`, `sigmaos-deb-systemd-helper`,
+`sigmaos-deb-systemd-invoke`, `sigmaos-debian-distro-info`) was registered
+in `components.list` + `publish-repo.yml` (checkout + build loop). Depends
+audit of the family: debconf→`apt-utils`, reprepro→`curl`,
+dpkg-source→`patch`+`Recommends: git`, debdiff→`wdiff`. Publish job
+timeout raised to 60min. The signed Pages repo is live
+(`aaryansinghchauhan09.github.io/SigmaOS-pkgs-deb`) — publish runs are
+`workflow_dispatch` on `publish-repo.yml`.
+
 ### 3.3 Build & Test Commands
 
 ```sh
