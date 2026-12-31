@@ -43,7 +43,7 @@ check_field() {
     [[ "$got" == "$2" ]] || { echo "FAIL: $1='$got' expected '$2'" >&2; exit 1; }
 }
 check_field Package sigmaos-archive-keyring
-check_field Architecture "$(dpkg --print-architecture 2>/dev/null || uname -m)"
+check_field Architecture all
 
 # Payload checks on the .gpg-sourced package.
 mkdir -p "${TMP}/x"

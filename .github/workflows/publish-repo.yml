@@ -34,7 +34,7 @@ env:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
@@ -560,6 +560,48 @@ jobs:
           [[ -f "$lc_deb" ]] || { echo "missing live-credentials deb: $lc_deb" >&2; exit 1; }
           cp "$lc_deb" "$RUNNER_TEMP/debs/"
 
+      - name: Install arm64 cross toolchain
+        run: |
+          rustup target add aarch64-unknown-linux-gnu
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu
+
+      - name: Build arm64 component .debs
+        # Second-arch build for the trixie-sigmaos suite (already declared
+        # Architectures: amd64 arm64). Driven by tests/components.list so
+        # new components join automatically. arch:all payloads
+        # (live-credentials, bash tools without Cargo.toml) are skipped —
+        # their existing debs already serve arm64. A component that fails
+        # to cross-compile is reported but does not block the amd64
+        # publish; the amd64 set remains the release gate.
+        run: |
+          set -uo pipefail
+          mkdir -p "$RUNNER_TEMP/debs-arm64"
+          fails=()
+          while IFS='|' read -r _pkg builder _rest; do
+            [[ -z "${builder:-}" || "$builder" == \#* ]] && continue
+            repo="$(dirname "$builder" | cut -d/ -f1)"
+            [[ "$repo" == "SigmaOS-ISO" ]] && continue
+            [[ -f "fleet/${repo}/Cargo.toml" ]] || continue
+            log="$RUNNER_TEMP/${repo}-arm64.log"
+            if deb="$(SIGMAOS_DEB_ARCH=arm64 "fleet/${builder}" \
+                  --output="$RUNNER_TEMP/${repo}-dist-arm64" 2>"$log" | tail -1)" \
+               && [[ -f "$deb" ]]; then
+              cp "$deb" "$RUNNER_TEMP/debs-arm64/"
+            else
+              echo "::error::arm64 build failed: $repo"
+              tail -20 "$log" || true
+              fails+=("$repo")
+            fi
+          done < tests/components.list
+          {
+            echo "### arm64 component debs"
+            echo "built: $(find "$RUNNER_TEMP/debs-arm64" -name '*.deb' | wc -l)"
+            if ((${#fails[@]})); then
+              echo "failed (${#fails[@]}):"; printf -- '- %s\n' "${fails[@]}"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Lintian QA gate before repository publish
         run: |
           # sigmaos-cloud-init vendors libyaml through serde_yaml
@@ -569,8 +611,9 @@ jobs:
           # trixie-sigmaos apt source — package-installs-apt-sources is
           # its function, not a defect.
           printf 'embedded-library\npackage-installs-apt-sources\n' > "$RUNNER_TEMP/lintian-suppress"
+          shopt -s nullglob
           lintian --suppress-tags-from-file "$RUNNER_TEMP/lintian-suppress" \
-            "$RUNNER_TEMP"/debs/*.deb
+            "$RUNNER_TEMP"/debs/*.deb "$RUNNER_TEMP"/debs-arm64/*.deb
 
       - name: Build archive keyring .deb (when pubkey secret is set)
         env:
@@ -608,7 +651,8 @@ jobs:
           SIGMAOS_DEB_SIGN_KEY: ${{ secrets.SIGMAOS_DEB_SIGN_KEY }}
         run: |
           set -euo pipefail
-          debs=("$RUNNER_TEMP"/debs/*.deb)
+          shopt -s nullglob
+          debs=("$RUNNER_TEMP"/debs/*.deb "$RUNNER_TEMP"/debs-arm64/*.deb)
           [[ -e "${debs[0]}" ]] || { echo "no .deb files produced" >&2; exit 1; }
           bash scripts/publish-deb.sh --repo=repo "${debs[@]}"
           # The ISO ships a deb822 source listing trixie-sigmaos-security;

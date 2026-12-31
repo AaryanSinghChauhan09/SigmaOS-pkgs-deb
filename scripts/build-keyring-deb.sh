@@ -56,7 +56,10 @@ case "$KEY" in
     *) echo "build-keyring-deb: key must be .gpg or .asc: $KEY" >&2; exit 2 ;;
 esac
 
-ARCH="$(dpkg --print-architecture 2>/dev/null || uname -m)"
+# The payload is arch-independent data (public key + deb822 source), so
+# the package is Architecture: all — arm64 systems need it as the trust
+# root for trixie-sigmaos just as much as amd64.
+ARCH="all"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 
