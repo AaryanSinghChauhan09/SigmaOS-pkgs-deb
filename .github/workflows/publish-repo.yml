@@ -141,6 +141,231 @@ jobs:
 
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
+          repository: AaryanSinghChauhan09/SigmaOS-apt-cacher
+          path: fleet/SigmaOS-apt-cacher
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-apt-rdepends
+          path: fleet/SigmaOS-apt-rdepends
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-deb-systemd-helper
+          path: fleet/SigmaOS-deb-systemd-helper
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-deb-systemd-invoke
+          path: fleet/SigmaOS-deb-systemd-invoke
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-debc
+          path: fleet/SigmaOS-debc
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-debclean
+          path: fleet/SigmaOS-debclean
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-debconf
+          path: fleet/SigmaOS-debconf
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-debdiff
+          path: fleet/SigmaOS-debdiff
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-debhelper
+          path: fleet/SigmaOS-debhelper
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-debian-distro-info
+          path: fleet/SigmaOS-debian-distro-info
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-debsums
+          path: fleet/SigmaOS-debsums
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-debtags
+          path: fleet/SigmaOS-debtags
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dget
+          path: fleet/SigmaOS-dget
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-architecture
+          path: fleet/SigmaOS-dpkg-architecture
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-buildflags
+          path: fleet/SigmaOS-dpkg-buildflags
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-buildpackage
+          path: fleet/SigmaOS-dpkg-buildpackage
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-checkbuilddeps
+          path: fleet/SigmaOS-dpkg-checkbuilddeps
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-deb
+          path: fleet/SigmaOS-dpkg-deb
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-distaddfile
+          path: fleet/SigmaOS-dpkg-distaddfile
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-divert
+          path: fleet/SigmaOS-dpkg-divert
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-genbuildinfo
+          path: fleet/SigmaOS-dpkg-genbuildinfo
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-gencontrol
+          path: fleet/SigmaOS-dpkg-gencontrol
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-gensymbols
+          path: fleet/SigmaOS-dpkg-gensymbols
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-maintscript-helper
+          path: fleet/SigmaOS-dpkg-maintscript-helper
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-md5sums
+          path: fleet/SigmaOS-dpkg-md5sums
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-mergechangelogs
+          path: fleet/SigmaOS-dpkg-mergechangelogs
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-name
+          path: fleet/SigmaOS-dpkg-name
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-parsechangelog
+          path: fleet/SigmaOS-dpkg-parsechangelog
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-query
+          path: fleet/SigmaOS-dpkg-query
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-realpath
+          path: fleet/SigmaOS-dpkg-realpath
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-repack
+          path: fleet/SigmaOS-dpkg-repack
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-scan
+          path: fleet/SigmaOS-dpkg-scan
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-scanpackages
+          path: fleet/SigmaOS-dpkg-scanpackages
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-scansources
+          path: fleet/SigmaOS-dpkg-scansources
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-shlibdeps
+          path: fleet/SigmaOS-dpkg-shlibdeps
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-shlibs
+          path: fleet/SigmaOS-dpkg-shlibs
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-source
+          path: fleet/SigmaOS-dpkg-source
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-split
+          path: fleet/SigmaOS-dpkg-split
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-statoverride
+          path: fleet/SigmaOS-dpkg-statoverride
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-trigger
+          path: fleet/SigmaOS-dpkg-trigger
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-vendor
+          path: fleet/SigmaOS-dpkg-vendor
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-lintian
+          path: fleet/SigmaOS-lintian
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-nmudiff
+          path: fleet/SigmaOS-nmudiff
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-reprepro
+          path: fleet/SigmaOS-reprepro
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-uscan
+          path: fleet/SigmaOS-uscan
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
           repository: AaryanSinghChauhan09/SigmaOS-chcpu
           path: fleet/SigmaOS-chcpu
 
@@ -324,7 +549,8 @@ jobs:
                       SigmaOS-fstrim SigmaOS-ipcmk SigmaOS-ipcrm SigmaOS-ipcs SigmaOS-ldattach \
                       SigmaOS-rtcwake SigmaOS-switch_root SigmaOS-wdctl \
                       SigmaOS-cloud-init SigmaOS-nvidia-settings SigmaOS-system76-power \
-                      SigmaOS-unattended-upgrades SigmaOS-needrestart SigmaOS-ufw SigmaOS-apparmor SigmaOS-timeshift SigmaOS-seatd SigmaOS-mandoc SigmaOS-popsicle SigmaOS-repoman SigmaOS-hidpi-daemon SigmaOS-elogind SigmaOS-sbuild SigmaOS-piuparts SigmaOS-autopkgtest SigmaOS-dkms SigmaOS-fwupd SigmaOS-firmware-manager SigmaOS-debootstrap SigmaOS-mmdebstrap; do
+                      SigmaOS-unattended-upgrades SigmaOS-needrestart SigmaOS-ufw SigmaOS-apparmor SigmaOS-timeshift SigmaOS-seatd SigmaOS-mandoc SigmaOS-popsicle SigmaOS-repoman SigmaOS-hidpi-daemon SigmaOS-elogind SigmaOS-sbuild SigmaOS-piuparts SigmaOS-autopkgtest SigmaOS-dkms SigmaOS-fwupd SigmaOS-firmware-manager SigmaOS-debootstrap SigmaOS-mmdebstrap \
+                      SigmaOS-apt-cacher SigmaOS-apt-rdepends SigmaOS-deb-systemd-helper SigmaOS-deb-systemd-invoke SigmaOS-debc SigmaOS-debclean SigmaOS-debconf SigmaOS-debdiff SigmaOS-debhelper SigmaOS-debian-distro-info SigmaOS-debsums SigmaOS-debtags SigmaOS-dget SigmaOS-dpkg-architecture SigmaOS-dpkg-buildflags SigmaOS-dpkg-buildpackage SigmaOS-dpkg-checkbuilddeps SigmaOS-dpkg-deb SigmaOS-dpkg-distaddfile SigmaOS-dpkg-divert SigmaOS-dpkg-genbuildinfo SigmaOS-dpkg-gencontrol SigmaOS-dpkg-gensymbols SigmaOS-dpkg-maintscript-helper SigmaOS-dpkg-md5sums SigmaOS-dpkg-mergechangelogs SigmaOS-dpkg-name SigmaOS-dpkg-parsechangelog SigmaOS-dpkg-query SigmaOS-dpkg-realpath SigmaOS-dpkg-repack SigmaOS-dpkg-scan SigmaOS-dpkg-scanpackages SigmaOS-dpkg-scansources SigmaOS-dpkg-shlibdeps SigmaOS-dpkg-shlibs SigmaOS-dpkg-source SigmaOS-dpkg-split SigmaOS-dpkg-statoverride SigmaOS-dpkg-trigger SigmaOS-dpkg-vendor SigmaOS-lintian SigmaOS-nmudiff SigmaOS-reprepro SigmaOS-uscan; do
             deb="$("fleet/${comp}/scripts/build-deb.sh" --output="$RUNNER_TEMP/${comp}-dist" | tail -1)"
             [[ -f "$deb" ]] || { echo "missing deb from $comp: $deb" >&2; exit 1; }
             cp "$deb" "$RUNNER_TEMP/debs/"
