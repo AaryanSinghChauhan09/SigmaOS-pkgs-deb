@@ -90,6 +90,10 @@ the same lintian/reprepro path — the live `binary-arm64` index now
 carries all 101 packages incl. `sigmaos-base`; keyring is `Architecture:
 all` so arm64 can bootstrap trust. Cross failures are non-fatal and
 listed in the job summary; see `wiki/Regression-matrix.md`.
+**Pinned-snapshot gate PASSED:** all 101 published packages co-installed
+on trixie pinned to snapshot `20261220T000000Z` via the signed repo +
+shipped keyring (`PINNED_SNAPSHOT_INSTALL_OK`, 2026-12-31) — the last
+open package-side release gate.
 
 ### 3.3 Build & Test Commands
 

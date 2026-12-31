@@ -35,6 +35,16 @@ blocking the amd64 release gate. **Installed-system verification:**
 `signed-by` `apt-get update`, `apt-get install sigmaos-base` → 10
 sigmaos packages installed, `apt-get check` clean (`ARM64_INSTALL_OK`).
 
+**Pinned-snapshot co-install of the published set — PASSED
+(2026-12-31):** `debian:trixie-slim` amd64 container with the Debian
+archive pinned to snapshot `20261220T000000Z` (the same pin the ISO
+ships), `sigmaos-archive-keyring` installed from the published pool,
+`signed-by` `apt-get update` against `trixie-sigmaos`, then
+`apt-get install` of **all 101 published `sigmaos-*` packages** —
+`dpkg --audit` and `apt-get check` clean (`PINNED_SNAPSHOT_INSTALL_OK`).
+This exercises the real published artifact end-to-end, complementing the
+workflow's locally-built flat-repo check.
+
 ## See Also
 
 - [Home](Home.md) — component overview and dated publication evidence
