@@ -1,6 +1,6 @@
 # SigmaOS-pkgs-deb — Status, Connections & AI Agent Rules
 
-> **Last Inspected:** 2026-12-20 · **License:** `GPL-3.0-or-later` · **Maturity:** `beta`
+> **Last Inspected:** 2027-01-01 · **License:** `GPL-3.0-or-later` · **Maturity:** `beta`
 
 ## 1. Current Working Status
 
@@ -30,12 +30,12 @@ to a Debian archive-process gate):
 
 1. ~~**Host the repo on GitHub**~~ — **done 2026-12-21:** repo created and
    `main` pushed; CI runs on every push.
-2. ~~**Signing key custody**~~ — **done 2026-12-27:** the fleet signing
+2. **Signing key custody** — **signed publish verified 2026-12-27; offline
+   primary-key custody still needs an audit.** The fleet signing
    identity `SigmaOS Repo Signing Key
    <sigmaos@sigmaos.local>` (RSA-4096, fingerprint
    `5D84C58BA3122A437E37D03A88FE92B1F8871302`, already the Arch-track
-   pacman signing key) was exported passphrase-less and set as Actions
-   secrets: `SIGMAOS_DEB_GPG_KEY`, `SIGMAOS_DEB_SIGN_KEY`,
+   pacman signing key) is configured in Actions as `SIGMAOS_DEB_GPG_KEY`, `SIGMAOS_DEB_SIGN_KEY`,
    `SIGMAOS_ARCHIVE_PUBKEY` here, plus `SIGMAOS_ARCHIVE_KEYRING_B64`
    and `SIGMAOS_GPG_KEY_FILE` on SigmaOS-ISO. `publish-repo.yml` run
    `52115057146` produced a **signed** `trixie-sigmaos` publish:
@@ -43,7 +43,12 @@ to a Debian archive-process gate):
    `debian:trixie` container's `apt-get update` with
    `deb [signed-by=…]` accepts the repo and resolves
    `sigmaos-base 0.1.0-1`; the `sigmaos-archive-keyring` deb shipped
-   in the same publish.
+   in the same publish. A previous Wiki runbook version used
+   `gpg --export-secret-keys` for CI secrets, which can export the primary
+   secret as well as subkeys. Audit the configured payloads offline and
+   rotate CI secrets to `gpg --export-secret-subkeys` if the primary secret
+   is present; the successful signature check does not establish key
+   separation.
 3. ~~**First real publish**~~ — **done 2026-12-22 (unsigned dev
    publish):** run `51041204229` published `sigmaos-base`,
    `sigmaos-desktop-xfce`, `sigmaos-changelog`, `sigmaos-doctor`,
@@ -99,9 +104,8 @@ to a Debian archive-process gate):
 ## What's next
 
 - **Declared maturity:** `Beta`
-- **Next milestone:** ISO rebuild embedding sigmaos-archive-keyring + trixie-sigmaos sources so first-boot sigmaos-debian-extras.service installs sigmaos-base; then upgrade-path and point-release cadence verification
+- **Next milestone:** publish the current 98-entry builder inventory, verify its archive signature, and run the complete set against a pinned Debian snapshot. The 55-package publish and first-boot install are verified; the later 45 builder entries are not covered by a documented publish run.
 - **Test evidence:** tests/publish-deb.sh + tests/build-keyring-deb.sh + tests/build-metapackage.sh + tests/build-suite-debs.sh + tests/overlay-pipeline.sh + tests/smoke-debs.sh: dpkg-deb fixtures, dry-run plan, distributions rendering, keyring/metapackage/suite .debs, end-to-end trixie-sigmaos dry-run, extracted-payload binary smoke checks; CI component-debs job: lintian + piuparts trixie install/upgrade + repo-install apt install+upgrade resolution (sigmaos-changelog 0.1.0-1 -> 0.1.0-2 via post-install repo update); signed publish verified end-to-end 2026-12-27 (run 52115057146): InRelease gpg --verify Good signature, apt-get update accepts signed-by keyring in clean debian:trixie, sigmaos-base 0.1.0-1 resolves
-- Declared next milestone: ISO rebuild embedding sigmaos-archive-keyring + trixie-sigmaos sources so first-boot sigmaos-debian-extras.service installs sigmaos-base; then upgrade-path and point-release cadence verification
 - Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
