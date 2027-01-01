@@ -255,6 +255,21 @@ skipped 66 repos lacking `debian/copyright`, caught by a
 `embedded-library` + `package-installs-apt-sources`, so any
 remaining per-repo lintian E-tags surface in Component CI first.
 
+**Gap status update (2027-01-01, wave 18):** recovered 8 more
+declared-but-inactive repos — systemd ctl family (`bootctl`,
+`hostnamectl`, `localectl`), `journald` (journalctl multicall
+dispatch), service family (`service`, `services`), plus
+`rootfs-mount` and `nvme`. Generator gotcha fixed: `repo[7:]`
+assumes a 7-char prefix — `SigmaOS-` is 8 chars; use
+`repo[len("SigmaOS-"):]` or pkg names get a leading dash
+(`sigmaos--nvme`). `components.list` → **752 entries**;
+`COMPONENTS-ACTIVE.toml` → 750 components (`make verify` 30/30).
+Publish `53158599687` pending for the 752 inventory behind
+in-progress `53152021611` (744, post-lintian-fix). A local
+lintian sweep over all ~526 previously-built debs (debian:trixie
+container) pre-screens for other E-classes before the publish
+gate reaches them.
+
 ### 3.3 Build & Test Commands
 
 ```sh
