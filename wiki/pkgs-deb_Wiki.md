@@ -99,10 +99,11 @@ payloads separately before claiming key separation.
 
 ## Roadmap
 
-**Next milestone:** build and publish compiled packages for arm64, then run
-the full published set against a pinned Debian snapshot. The 98-entry builder
-inventory was published and its archive signature verified in run
-`53015641196`; offline primary-key custody still needs a separate audit.
+**Next milestone:** complete the offline primary-key custody audit and keep
+the full-set pinned-snapshot co-install in the scheduled release checks. The
+98-entry builder inventory now publishes 101 packages per architecture;
+arm64 package installation and full pinned-snapshot co-install passed on
+2026-12-31.
 
 ## See Also
 

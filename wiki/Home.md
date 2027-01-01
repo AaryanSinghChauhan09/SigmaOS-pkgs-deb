@@ -101,8 +101,8 @@ The earlier signed publish [`52115057146`](https://github.com/AaryanSinghChauhan
 expanded publish `53015641196` verified the served `InRelease` and
 `Release.gpg` against `sigmaos-archive-keyring` after deployment. These
 signature checks do not establish offline primary-key custody; see `STATUS.md`
-and the signing runbook. The pinned-snapshot install gate for the full current
-set also remains open.
+and the signing runbook. The pinned-snapshot co-install of all 101 published
+packages passed on snapshot `20261220T000000Z` (2026-12-31).
 
 Remaining engineering work includes archive-tooling parity. `SigmaOS-reprepro`
 provides a reprepro-compatible engine (`includedeb`/`includedsc`/
