@@ -116,3 +116,16 @@ sigmaos-archpath|SigmaOS-archpath/scripts/build-deb.sh
 sigmaos-svnpath|SigmaOS-svnpath/scripts/build-deb.sh
 sigmaos-vmstat|SigmaOS-vmstat/scripts/build-deb.sh
 sigmaos-vnstat|SigmaOS-vnstat/scripts/build-deb.sh
+sigmaos-dialog|SigmaOS-dialog/scripts/build-deb.sh
+sigmaos-eject|SigmaOS-eject/scripts/build-deb.sh
+sigmaos-grep|SigmaOS-grep/scripts/build-deb.sh
+sigmaos-man-db|SigmaOS-man-db/scripts/build-deb.sh
+sigmaos-menu|SigmaOS-menu/scripts/build-deb.sh
+sigmaos-parted|SigmaOS-parted/scripts/build-deb.sh
+sigmaos-sed|SigmaOS-sed/scripts/build-deb.sh
+sigmaos-start-stop-daemon|SigmaOS-start-stop-daemon/scripts/build-deb.sh
+sigmaos-unzip|SigmaOS-unzip/scripts/build-deb.sh
+sigmaos-usbutils|SigmaOS-usbutils/scripts/build-deb.sh
+sigmaos-whois|SigmaOS-whois/scripts/build-deb.sh
+sigmaos-logsave|SigmaOS-logsave/scripts/build-deb.sh
+sigmaos-tasksel|SigmaOS-tasksel/scripts/build-deb.sh

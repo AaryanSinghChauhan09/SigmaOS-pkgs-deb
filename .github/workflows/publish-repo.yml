@@ -629,6 +629,71 @@ jobs:
           repository: AaryanSinghChauhan09/SigmaOS-vnstat
           path: fleet/SigmaOS-vnstat
 
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dialog
+          path: fleet/SigmaOS-dialog
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-eject
+          path: fleet/SigmaOS-eject
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-grep
+          path: fleet/SigmaOS-grep
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-man-db
+          path: fleet/SigmaOS-man-db
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-menu
+          path: fleet/SigmaOS-menu
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-parted
+          path: fleet/SigmaOS-parted
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-sed
+          path: fleet/SigmaOS-sed
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-start-stop-daemon
+          path: fleet/SigmaOS-start-stop-daemon
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-unzip
+          path: fleet/SigmaOS-unzip
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-usbutils
+          path: fleet/SigmaOS-usbutils
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-whois
+          path: fleet/SigmaOS-whois
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-logsave
+          path: fleet/SigmaOS-logsave
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-tasksel
+          path: fleet/SigmaOS-tasksel
+
       - name: Install reprepro and lintian
         run: sudo apt-get update -qq && sudo apt-get install -y -qq reprepro lintian
 
@@ -653,7 +718,11 @@ jobs:
                       SigmaOS-apt-cacher SigmaOS-apt-rdepends SigmaOS-deb-systemd-helper SigmaOS-deb-systemd-invoke SigmaOS-debc SigmaOS-debclean SigmaOS-debconf SigmaOS-debdiff SigmaOS-debhelper SigmaOS-debian-distro-info SigmaOS-debsums SigmaOS-debtags SigmaOS-dget SigmaOS-dpkg-architecture SigmaOS-dpkg-buildflags SigmaOS-dpkg-buildpackage SigmaOS-dpkg-checkbuilddeps SigmaOS-dpkg-deb SigmaOS-dpkg-distaddfile SigmaOS-dpkg-divert SigmaOS-dpkg-genbuildinfo SigmaOS-dpkg-gencontrol SigmaOS-dpkg-gensymbols SigmaOS-dpkg-maintscript-helper SigmaOS-dpkg-md5sums SigmaOS-dpkg-mergechangelogs SigmaOS-dpkg-name SigmaOS-dpkg-parsechangelog SigmaOS-dpkg-query SigmaOS-dpkg-realpath SigmaOS-dpkg-repack SigmaOS-dpkg-scan SigmaOS-dpkg-scanpackages SigmaOS-dpkg-scansources SigmaOS-dpkg-shlibdeps SigmaOS-dpkg-shlibs SigmaOS-dpkg-source SigmaOS-dpkg-split SigmaOS-dpkg-statoverride SigmaOS-dpkg-trigger SigmaOS-dpkg-vendor SigmaOS-lintian SigmaOS-nmudiff SigmaOS-reprepro SigmaOS-uscan \
                       SigmaOS-diff2patches SigmaOS-dpkg-buildapi SigmaOS-dpkg-buildtree \
                       SigmaOS-dpkg-dev SigmaOS-shared-mime-info SigmaOS-i18n \
-                      SigmaOS-dep3changelog SigmaOS-mk-build-deps SigmaOS-what-patch SigmaOS-whodepends SigmaOS-suspicious-source SigmaOS-install-info SigmaOS-patch SigmaOS-pkg-config SigmaOS-rpm2cpio SigmaOS-checkinstall SigmaOS-archpath SigmaOS-svnpath SigmaOS-vmstat SigmaOS-vnstat; do
+                      SigmaOS-dep3changelog SigmaOS-mk-build-deps SigmaOS-what-patch SigmaOS-whodepends SigmaOS-suspicious-source SigmaOS-install-info SigmaOS-patch SigmaOS-pkg-config SigmaOS-rpm2cpio SigmaOS-checkinstall SigmaOS-archpath SigmaOS-svnpath SigmaOS-vmstat SigmaOS-vnstat \
+                      SigmaOS-dialog SigmaOS-eject SigmaOS-grep SigmaOS-man-db \
+                      SigmaOS-menu SigmaOS-parted SigmaOS-sed SigmaOS-start-stop-daemon \
+                      SigmaOS-unzip SigmaOS-usbutils SigmaOS-whois SigmaOS-logsave \
+                      SigmaOS-tasksel; do
             deb="$("fleet/${comp}/scripts/build-deb.sh" --output="$RUNNER_TEMP/${comp}-dist" | tail -1)"
             [[ -f "$deb" ]] || { echo "missing deb from $comp: $deb" >&2; exit 1; }
             cp "$deb" "$RUNNER_TEMP/debs/"
