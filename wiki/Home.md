@@ -83,10 +83,11 @@ The package inventory contains 98 component builder entries in
 [`tests/components.list`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/blob/main/tests/components.list). Publish run
 [`53015641196`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/53015641196)
 (2026-12-31) deployed 101 binary package outputs and verified the served
-archive signature. The archive declares amd64/arm64, but only five
-`Architecture: all` packages have arm64 entries; compiled payload packages
-are amd64-only, so `sigmaos-base` cannot install on arm64. A pinned-snapshot
-co-install of the full published set remains open.
+archive signature. Follow-up run `53030437441` cross-built every
+component for arm64 — the archive now serves all 101 packages on amd64 and
+arm64 (`sigmaos-base` install verified on arm64 trixie), and the
+pinned-snapshot co-install of all 101 packages passed on snapshot
+`20261220T000000Z`.
 `ci.yml` covers the core package subset with payload smoke, lintian,
 piuparts, and CLI smoke checks. `publish-repo.yml` builds the registered
 fleet set, runs lintian and an all-package apt co-install check, then

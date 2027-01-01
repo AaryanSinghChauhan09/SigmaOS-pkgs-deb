@@ -86,12 +86,14 @@ Actions according to `STATUS.md`. For routine publishing, use the workflow
 with the existing key and verify the resulting `InRelease`. Expanded publish
 run [`53015641196`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/53015641196)
 (2026-12-31) deployed 101 binary package outputs from the 98-entry builder
-inventory. The archive declares amd64/arm64, but only five `Architecture: all`
-packages have arm64 entries; compiled payload packages are amd64-only, so
-`sigmaos-base` cannot install on arm64. The workflow apt-installed every built
+inventory. Follow-up run [`53030437441`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/53030437441)
+cross-built every component for arm64 — the archive now serves the full
+101-package set on amd64 and arm64, and `sigmaos-base` installed cleanly on
+an arm64 trixie container. The workflow apt-installed every built
 package before deployment; the served `InRelease` and `Release.gpg` verified
-with `gpg --verify` against `sigmaos-archive-keyring`. A pinned-snapshot
-co-install of the full published set remains open. Signature verification does not
+with `gpg --verify` against `sigmaos-archive-keyring`. The pinned-snapshot
+co-install of the full published set **passed 2026-12-31** (all 101 packages
+on snapshot `20261220T000000Z`). Signature verification does not
 establish that CI lacks the offline primary secret; audit existing secret
 payloads separately before claiming key separation.
 
