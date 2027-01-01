@@ -188,6 +188,37 @@ the `install` path in `build-deb.sh` against the actual binary name
 lines in the deb script.
 Publish `53127965496` dispatched for the full 461-component
 inventory (~464 packages expected).
+
+**Gap status update (2027-01-01, waves 11–14):** systematic recovery
+of the declared-but-inactive backlog — **1,599 remote repos exist but
+were never activated**; triaged the 120 newest by src size +
+`src/main.rs` presence and onboarded **102 real binary
+implementations**: systemd suite ×26, init ×3, kernel-config ×11,
+live-installer ×5, flatpak ×3, Cinnamon/Mint desktop ×12, apt stack
+×5, plus df, du, lsirq, fsfreeze, apt-cache (~1 MB), dpkg,
+apt-cacher-ng, logrotate, udev, udevd, initramfs-tools, netplan,
+preseed, polkit, grub, kernelstub, udev-rules, libudev0-shim,
+debtap, debian-compat, debian-app-runner, initramfs, mangohud,
+power-profiles-daemon, genoffice, subiquity, session-manager2,
+nixos-configuration, mint, linux-mint, media-player, image-viewer,
+file-manager-system, system-cleaner, security-hardening,
+recovery-system, config-system, remmina-plugins, openpgpkey,
+webapp-manager, startup-manager, screen-shot, screen-recorder,
+mintnanny, mintlocale, mint-encryption-tool, mint-editor,
+mint-drivers, mint-drawing, linux-debian, lightdm-settings,
+display-manager, desktop-environment, daemon-apt, cinnamon ×8,
+bluetooth-manager, bluetoothd, blueman, audio-manager, aptkit,
+aptdaemon, checkmate. All built release-green; per-repo binary
+detection handles `SigmaOS-*` capitalized bins, underscore crate
+names, and src≠pkg mismatches (e.g. `sigmaos-debian-run` →
+`sigmaos-debian-app-runner`). 11 archived repos unarchived via
+`gh api -X PATCH .../repos -F archived=false`. `components.list` →
+**577 entries**, `COMPONENTS-ACTIVE.toml` → **576** (`make verify`
+30/30). Publish `53131094374` pending for the full 577 behind
+in-progress `53127965496` (461). Remaining declared-inactive repos
+are mostly lib-only models/stubs; true gaps (mount, sudo,
+fdisk/mkfs/e2fsprogs, kmod, swapon/losetup/wipefs/blockdev) need
+new-component implementations.
 `SigmaOS-dpkg-genbuilddeps` deliberately ships inside
 `sigmaos-devscripts` (duplicate impl; consolidation is maintainer-gated).
 

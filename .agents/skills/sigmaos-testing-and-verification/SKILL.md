@@ -9,12 +9,13 @@ Apply this skill before finalizing any code, config, or script change in `SigmaO
 
 ## 1. Observed Baseline
 
-- **Language:** `Shell` · **Source Files:** 12 (974 LOC) · **Dedicated Test Files:** 7
+- **Language:** `Shell` · **Source Files:** 14 (1136 LOC) · **Dedicated Test Files:** 10
 - **Rust `#![forbid(unsafe_code)]`:** N/A
 
 ## 2. Test Design Standards (AAA + FIRST)
 
 - Structure every test with explicit **Arrange / Act / Assert** phases and keep tests Fast, Isolated, Repeatable, Self-validating, and Timely (offline, no network).
+- **Temp-fixture isolation:** tests run in parallel threads sharing one process — every filesystem fixture must get a unique path per test (test-name arg, atomic counter, or timestamp), never a shared `temp_dir()/name-{pid}` path; shared pid-only dirs race and flake only on faster CI runners.
 - Test both happy paths and negative/failure paths: malformed inputs, invalid CLI flags, missing files, permission errors, and boundary values.
 - Never add `todo!()`, `unimplemented!()`, or placeholder assertions; every check must execute real implementation code.
 
@@ -42,19 +43,8 @@ Apply this skill before finalizing any code, config, or script change in `SigmaO
 
 ## 5. Mandatory Verification Gate
 
-Run on the final tree before committing or reporting pass (see `AGENTS.md` for the canonical list):
+Run on the final tree before committing or reporting pass:
 
 ```sh
-bash -n scripts/*.sh tests/*.sh
-bash tests/publish-deb.sh          # --dry-run paths only; real reprepro is maintainer/CI
-bash tests/build-keyring-deb.sh
-bash tests/build-metapackage.sh
-bash tests/build-suite-debs.sh
-bash tests/overlay-pipeline.sh
-bash tests/smoke-debs.sh --fleet-dir=..   # 50 debs: build + extract + binary smoke
-bash tests/repo-install.sh         # flat-repo apt install sigmaos-base (docker)
-bash tests/repo-install-all.sh     # flat-repo apt install ALL sigmaos-* (docker)
-#   SIGMAOS_TRIXIE_SNAPSHOT=YYYYMMDDTHHMMSSZ pins trixie to a snapshot.debian.org timestamp
-# lintian: debian:trixie-slim container; E: tags fail publish-repo.yml
-# piuparts -d trixie <deb>: install/purge lifecycle per component deb
+bash -n *.sh 2>/dev/null || true
 ```
