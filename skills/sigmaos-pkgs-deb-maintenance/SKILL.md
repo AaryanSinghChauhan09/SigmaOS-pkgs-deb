@@ -95,6 +95,102 @@ on trixie pinned to snapshot `20261220T000000Z` via the signed repo +
 shipped keyring (`PINNED_SNAPSHOT_INSTALL_OK`, 2026-12-31) — the last
 open package-side release gate.
 
+**Gap status update (2026-12-31, waves 2–5):** overlay grew to **138
+registered components / ~141 binary packages** — waves 2–3 added
+shared-mime-info, i18n, diff2patches, dpkg-buildapi/-buildtree/-dev,
+dep3changelog, mk-build-deps, what-patch, whodepends, suspicious-source,
+install-info, patch, pkg-config, rpm2cpio, checkinstall, archpath,
+svnpath, vmstat, vnstat; wave 4 added 13 Rust Debian-core ports
+(dialog, eject, grep, man-db→sigmaos-man, menu, parted, sed,
+start-stop-daemon, unzip, usbutils→sigmaos-lsusb, whois, logsave,
+tasksel); wave 5 added 7 bash `Architecture: all` ports (ethtool,
+iptables, socat, tcpdump, tmux, udisks2→sigmaos-udisks, gnupg→sigmaos-gpg)
+via the vmstat/doctor template. Verified live: 121 packages after
+publish `53114515874`.
+
+**Gap status update (2026-12-31, waves 6–8):** overlay went
+fleet-wide — **361 registered components / ~364 binary packages**.
+Wave 6 added 21 Debian-core ports (coreutils/text family: cp, mv, cat,
+date, col, shuf, ptx, ul, zip, cpio, bc, awk, logger, last, run-parts;
+Debian tools: ucf, grep-dctrl, plocate, ncat, btrfs). Wave 7 added 56
+(35 Rust coreutils/util-linux + 21 bash `Architecture: all` sysadmin
+tools). Wave 8 added 146 — essentially every remaining component with
+a buildable binary (~70 Rust ports + ~75 bash arch:all), plus
+`sigmaos-look` registered separately. Verified live: 134 packages
+after publish `53118136970`; publishes `53122600906` (360) and
+`53123256920` (361) queued in the `publish-debian-overlay`
+concurrency group — pending runs supersede each other, newest wins.
+Publish timeout raised 90→180min for the full inventory.
+Deliberate exclusions: `SigmaOS-system-monitor` (archived read-only),
+`SigmaOS-dpkg-genbuilddeps` (inside `sigmaos-devscripts`),
+kernel/runtime internals, lib-only crates (acpi, security, storage,
+systemd, zeromq), dormant `umount`, agent-WIP `sort`.
+Gotchas learned: `Cargo.lock` must be tracked (or force-added) in repos
+gitignoring it — `cargo build --locked` fails on fresh CI checkouts;
+glob loops `[ -f "$f" ] && cmd` need `|| continue` under `set -e` when a
+glob may be empty; publish runs are ~40min for the full 138-component
+×2-arch inventory. `tests/components.list` audit confirms every repo
+shipping `scripts/build-deb.sh` is registered — no packaging stragglers.
+**Registration ≠ pushed**: wave-5's 7 bash repos (ethtool, iptables,
+socat, tcpdump, tmux, udisks2, gnupg) had `scripts/build-deb.sh`
+generated but never `git add`ed — `check-ci-sync` passed (it only
+checks list↔workflow), the publish checkout succeeded, and the build
+loop died at exit 127 ~20min in (run `53122600906`). Fixed by committing
+the scripts (`4c7b149`…`4b5ce3d`) and adding a fail-fast
+"Verify component build scripts exist" step to `publish-repo.yml`
+(`5117af7`, skips `SigmaOS-ISO` which uses
+`build-live-credentials-deb.sh`). Local audit command for the whole
+class: `git status --porcelain | grep scripts/` per repo +
+`git ls-files scripts/build-deb.sh` presence vs `components.list`.
+
+**Gap status update (2026-12-31→2027-01-01, waves 9–10):** overlay
+grew to **461 registered components / ~464 binary packages** and
+`COMPONENTS-ACTIVE.toml` to **460 components** (`make verify` 30/30).
+Wave 9 activated + packaged 7 registry-declared-but-inactive ports
+that existed on GitHub with differential-verified implementations:
+util-linux family `findfs`, `chrt`, `ionice`, `taskset`, `prlimit`;
+shadow/passwd family `login`, `chfn`. Wave 10 was a mass-recovery
+sweep: diffed all ~2,000 remote `SigmaOS-*` repos against local
+checkouts by `pushedAt` and found **96 repos built by agents on
+2026-12-29 that were never activated or cloned**. 92 are real Rust
+implementations (all with CI + skill trio): coreutils/util-linux
+ports (`uname`, `stat`, `tail`, `sleep`, `xargs`, `b2sum`, `md5sum`,
+`sha256sum`, `free`, `hostname`, `watch`, `cal`, `pr`, `ts`,
+`uuidgen`, `uuidparse`, `blkdiscard`, `blkpr`, `choom`, `coresched`,
+`ctrlaltdel`, `fadvise`, `fallocate`, `isosize`, `mcookie`,
+`mountpoint`, `namei`, `pivot_root`, `setarch`, `setsid`,
+`swaplabel`, `uclampset`, `unshare`, `renice`) plus apps/services
+(`openssh`→`sigmaos-ssh`/`sigmaos-sshd`, `jq`, `fzf`, `eza`, `duf`,
+`dust`, `starship`, `notify`, `upower`, `simple-scan`, `weather`,
+`pomodoro`, `spreadsheet`, `text-editor`, `files`, `package-manager`,
+`update-system`, `linux-userland`, …). All 92 built release-green
+locally, debs lintian-checked, packaging committed+pushed.
+Excluded: `dev` (agent workspace), `theme-marketplace`/`repo`
+(assets/data), `windows-vm` (python). Remaining Debian-tool gaps are
+repos that don't exist yet (mount, sudo, fdisk/mkfs/e2fsprogs suite,
+kmod suite, swapon/losetup/wipefs/blockdev, systemd ctl tools) —
+new-component candidates.
+Gotchas learned (wave 10): (1) `PKG_DESC` heredoc substitution —
+`Description:` lines containing backticks or `$(...)` execute at
+deb-build time and corrupt the control stanza; strip shell
+metacharacters when generating `build-deb.sh` from Cargo.toml
+`description` fields (parens are safe). (2) `cargo build --locked`
+needs a tracked `Cargo.lock` — audit with `git ls-files
+--error-unmatch Cargo.lock` per repo and `git add -f` where the
+lockfile is gitignored (`SigmaOS-cat`, `SigmaOS-look` were the only
+stragglers fleet-wide). (3) Repos whose Cargo.toml `name` differs
+from repo name produce `sigmaos-<cargo-name>` target dirs — verify
+the `install` path in `build-deb.sh` against the actual binary name
+(`SigmaOS-layer-4` → `sigmaos-SigmaOS-layer-4` target, ships as
+`sigmaos-layer-4`; underscore names like
+`sigmaos_anything_as_a_service` map to `sigmaos-anything-as-a-service`).
+(4) Multi-bin repos (openssh: ssh+sshd) need per-binary `install`
+lines in the deb script.
+Publish `53127965496` dispatched for the full 461-component
+inventory (~464 packages expected).
+`SigmaOS-dpkg-genbuilddeps` deliberately ships inside
+`sigmaos-devscripts` (duplicate impl; consolidation is maintainer-gated).
+
 ### 3.3 Build & Test Commands
 
 ```sh

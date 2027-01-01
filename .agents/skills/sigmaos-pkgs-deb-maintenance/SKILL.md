@@ -142,6 +142,52 @@ the scripts (`4c7b149`…`4b5ce3d`) and adding a fail-fast
 `build-live-credentials-deb.sh`). Local audit command for the whole
 class: `git status --porcelain | grep scripts/` per repo +
 `git ls-files scripts/build-deb.sh` presence vs `components.list`.
+
+**Gap status update (2026-12-31→2027-01-01, waves 9–10):** overlay
+grew to **461 registered components / ~464 binary packages** and
+`COMPONENTS-ACTIVE.toml` to **460 components** (`make verify` 30/30).
+Wave 9 activated + packaged 7 registry-declared-but-inactive ports
+that existed on GitHub with differential-verified implementations:
+util-linux family `findfs`, `chrt`, `ionice`, `taskset`, `prlimit`;
+shadow/passwd family `login`, `chfn`. Wave 10 was a mass-recovery
+sweep: diffed all ~2,000 remote `SigmaOS-*` repos against local
+checkouts by `pushedAt` and found **96 repos built by agents on
+2026-12-29 that were never activated or cloned**. 92 are real Rust
+implementations (all with CI + skill trio): coreutils/util-linux
+ports (`uname`, `stat`, `tail`, `sleep`, `xargs`, `b2sum`, `md5sum`,
+`sha256sum`, `free`, `hostname`, `watch`, `cal`, `pr`, `ts`,
+`uuidgen`, `uuidparse`, `blkdiscard`, `blkpr`, `choom`, `coresched`,
+`ctrlaltdel`, `fadvise`, `fallocate`, `isosize`, `mcookie`,
+`mountpoint`, `namei`, `pivot_root`, `setarch`, `setsid`,
+`swaplabel`, `uclampset`, `unshare`, `renice`) plus apps/services
+(`openssh`→`sigmaos-ssh`/`sigmaos-sshd`, `jq`, `fzf`, `eza`, `duf`,
+`dust`, `starship`, `notify`, `upower`, `simple-scan`, `weather`,
+`pomodoro`, `spreadsheet`, `text-editor`, `files`, `package-manager`,
+`update-system`, `linux-userland`, …). All 92 built release-green
+locally, debs lintian-checked, packaging committed+pushed.
+Excluded: `dev` (agent workspace), `theme-marketplace`/`repo`
+(assets/data), `windows-vm` (python). Remaining Debian-tool gaps are
+repos that don't exist yet (mount, sudo, fdisk/mkfs/e2fsprogs suite,
+kmod suite, swapon/losetup/wipefs/blockdev, systemd ctl tools) —
+new-component candidates.
+Gotchas learned (wave 10): (1) `PKG_DESC` heredoc substitution —
+`Description:` lines containing backticks or `$(...)` execute at
+deb-build time and corrupt the control stanza; strip shell
+metacharacters when generating `build-deb.sh` from Cargo.toml
+`description` fields (parens are safe). (2) `cargo build --locked`
+needs a tracked `Cargo.lock` — audit with `git ls-files
+--error-unmatch Cargo.lock` per repo and `git add -f` where the
+lockfile is gitignored (`SigmaOS-cat`, `SigmaOS-look` were the only
+stragglers fleet-wide). (3) Repos whose Cargo.toml `name` differs
+from repo name produce `sigmaos-<cargo-name>` target dirs — verify
+the `install` path in `build-deb.sh` against the actual binary name
+(`SigmaOS-layer-4` → `sigmaos-SigmaOS-layer-4` target, ships as
+`sigmaos-layer-4`; underscore names like
+`sigmaos_anything_as_a_service` map to `sigmaos-anything-as-a-service`).
+(4) Multi-bin repos (openssh: ssh+sshd) need per-binary `install`
+lines in the deb script.
+Publish `53127965496` dispatched for the full 461-component
+inventory (~464 packages expected).
 `SigmaOS-dpkg-genbuilddeps` deliberately ships inside
 `sigmaos-devscripts` (duplicate impl; consolidation is maintainer-gated).
 
