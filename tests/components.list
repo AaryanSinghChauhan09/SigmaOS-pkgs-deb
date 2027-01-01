@@ -805,3 +805,17 @@ sigmaos-reflector|SigmaOS-reflector/scripts/build-deb.sh
 sigmaos-query|SigmaOS-query/scripts/build-deb.sh
 sigmaos-renamer-file|SigmaOS-renamer-file/scripts/build-deb.sh
 sigmaos-renamer-bulk|SigmaOS-renamer-bulk/scripts/build-deb.sh
+sigmaos-od|SigmaOS-od/scripts/build-deb.sh
+sigmaos-numfmt|SigmaOS-numfmt/scripts/build-deb.sh
+sigmaos-paste|SigmaOS-paste/scripts/build-deb.sh
+sigmaos-pinky|SigmaOS-pinky/scripts/build-deb.sh
+sigmaos-nproc|SigmaOS-nproc/scripts/build-deb.sh
+sigmaos-pathchk|SigmaOS-pathchk/scripts/build-deb.sh
+sigmaos-paccache|SigmaOS-paccache/scripts/build-deb.sh
+sigmaos-nsswitch|SigmaOS-nsswitch/scripts/build-deb.sh
+sigmaos-pledge-caps|SigmaOS-pledge-caps/scripts/build-deb.sh
+sigmaos-pf-firewall|SigmaOS-pf-firewall/scripts/build-deb.sh
+sigmaos-pkg-solver|SigmaOS-pkg-solver/scripts/build-deb.sh
+sigmaos-pkg-core|SigmaOS-pkg-core/scripts/build-deb.sh
+sigmaos-pacman|SigmaOS-pacman/scripts/build-deb.sh
+sigmaos-pacman-contrib|SigmaOS-pacman-contrib/scripts/build-deb.sh
