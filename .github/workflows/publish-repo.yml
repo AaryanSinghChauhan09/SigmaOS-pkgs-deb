@@ -1844,6 +1844,22 @@ jobs:
           repository: AaryanSinghChauhan09/SigmaOS-look
           path: fleet/SigmaOS-look
 
+      - name: Verify component build scripts exist
+        # Fail fast (~1min) instead of ~20min into the amd64 build loop
+        # (incident: SigmaOS-ethtool scripts/build-deb.sh unpushed,
+        # run 53122600906 died at exit 127 mid-inventory).
+        run: |
+          set -euo pipefail
+          missing=0
+          for d in fleet/SigmaOS-*/; do
+            comp="$(basename "$d")"
+            # SigmaOS-ISO ships sigmaos-live-credentials via
+            # build-live-credentials-deb.sh, not build-deb.sh.
+            [ "$comp" = "SigmaOS-ISO" ] && continue
+            [ -f "$d/scripts/build-deb.sh" ] || { echo "MISSING: $comp/scripts/build-deb.sh"; missing=1; }
+          done
+          [ "$missing" -eq 0 ] || exit 1
+
       - name: Install reprepro and lintian
         run: sudo apt-get update -qq && sudo apt-get install -y -qq reprepro lintian
 
