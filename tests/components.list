@@ -459,3 +459,17 @@ sigmaos-watch|SigmaOS-watch/scripts/build-deb.sh
 sigmaos-weather|SigmaOS-weather/scripts/build-deb.sh
 sigmaos-xargs|SigmaOS-xargs/scripts/build-deb.sh
 sigmaos-xkeyboard-config|SigmaOS-xkeyboard-config/scripts/build-deb.sh
+sigmaos-apt-cache|SigmaOS-apt-cache/scripts/build-deb.sh
+sigmaos-apt-cacher-ng|SigmaOS-apt-cacher-ng/scripts/build-deb.sh
+sigmaos-df|SigmaOS-df/scripts/build-deb.sh
+sigmaos-dpkg|SigmaOS-dpkg/scripts/build-deb.sh
+sigmaos-du|SigmaOS-du/scripts/build-deb.sh
+sigmaos-fsfreeze|SigmaOS-fsfreeze/scripts/build-deb.sh
+sigmaos-initramfs-tools|SigmaOS-initramfs-tools/scripts/build-deb.sh
+sigmaos-logrotate|SigmaOS-logrotate/scripts/build-deb.sh
+sigmaos-lsirq|SigmaOS-lsirq/scripts/build-deb.sh
+sigmaos-netplan|SigmaOS-netplan/scripts/build-deb.sh
+sigmaos-polkit|SigmaOS-polkit/scripts/build-deb.sh
+sigmaos-preseed|SigmaOS-preseed/scripts/build-deb.sh
+sigmaos-udev|SigmaOS-udev/scripts/build-deb.sh
+sigmaos-udevd|SigmaOS-udevd/scripts/build-deb.sh
