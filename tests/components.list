@@ -748,3 +748,5 @@ sigmaos-localectl|SigmaOS-localectl/scripts/build-deb.sh
 sigmaos-journald|SigmaOS-journald/scripts/build-deb.sh
 sigmaos-service|SigmaOS-service/scripts/build-deb.sh
 sigmaos-services|SigmaOS-services/scripts/build-deb.sh
+sigmaos-rootfs-mount|SigmaOS-rootfs-mount/scripts/build-deb.sh
+sigmaos-nvme|SigmaOS-nvme/scripts/build-deb.sh
