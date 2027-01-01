@@ -694,6 +694,41 @@ jobs:
           repository: AaryanSinghChauhan09/SigmaOS-tasksel
           path: fleet/SigmaOS-tasksel
 
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-ethtool
+          path: fleet/SigmaOS-ethtool
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-iptables
+          path: fleet/SigmaOS-iptables
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-socat
+          path: fleet/SigmaOS-socat
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-tcpdump
+          path: fleet/SigmaOS-tcpdump
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-tmux
+          path: fleet/SigmaOS-tmux
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-udisks2
+          path: fleet/SigmaOS-udisks2
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-gnupg
+          path: fleet/SigmaOS-gnupg
+
       - name: Install reprepro and lintian
         run: sudo apt-get update -qq && sudo apt-get install -y -qq reprepro lintian
 
@@ -722,7 +757,9 @@ jobs:
                       SigmaOS-dialog SigmaOS-eject SigmaOS-grep SigmaOS-man-db \
                       SigmaOS-menu SigmaOS-parted SigmaOS-sed SigmaOS-start-stop-daemon \
                       SigmaOS-unzip SigmaOS-usbutils SigmaOS-whois SigmaOS-logsave \
-                      SigmaOS-tasksel; do
+                      SigmaOS-tasksel \
+                      SigmaOS-ethtool SigmaOS-iptables SigmaOS-socat SigmaOS-tcpdump \
+                      SigmaOS-tmux SigmaOS-udisks2 SigmaOS-gnupg; do
             deb="$("fleet/${comp}/scripts/build-deb.sh" --output="$RUNNER_TEMP/${comp}-dist" | tail -1)"
             [[ -f "$deb" ]] || { echo "missing deb from $comp: $deb" >&2; exit 1; }
             cp "$deb" "$RUNNER_TEMP/debs/"

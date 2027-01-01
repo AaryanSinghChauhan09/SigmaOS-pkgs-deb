@@ -129,3 +129,10 @@ sigmaos-usbutils|SigmaOS-usbutils/scripts/build-deb.sh
 sigmaos-whois|SigmaOS-whois/scripts/build-deb.sh
 sigmaos-logsave|SigmaOS-logsave/scripts/build-deb.sh
 sigmaos-tasksel|SigmaOS-tasksel/scripts/build-deb.sh
+sigmaos-ethtool|SigmaOS-ethtool/scripts/build-deb.sh
+sigmaos-iptables|SigmaOS-iptables/scripts/build-deb.sh
+sigmaos-socat|SigmaOS-socat/scripts/build-deb.sh
+sigmaos-tcpdump|SigmaOS-tcpdump/scripts/build-deb.sh
+sigmaos-tmux|SigmaOS-tmux/scripts/build-deb.sh
+sigmaos-udisks2|SigmaOS-udisks2/scripts/build-deb.sh
+sigmaos-gnupg|SigmaOS-gnupg/scripts/build-deb.sh
