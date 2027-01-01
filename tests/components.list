@@ -358,3 +358,4 @@ sigmaos-wayvnc|SigmaOS-wayvnc/scripts/build-deb.sh
 sigmaos-webcam|SigmaOS-webcam/scripts/build-deb.sh
 sigmaos-whereis|SigmaOS-whereis/scripts/build-deb.sh
 sigmaos-wl-clipboard|SigmaOS-wl-clipboard/scripts/build-deb.sh
+sigmaos-look|SigmaOS-look/scripts/build-deb.sh
