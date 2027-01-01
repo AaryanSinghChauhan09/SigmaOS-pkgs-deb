@@ -131,6 +131,17 @@ glob loops `[ -f "$f" ] && cmd` need `|| continue` under `set -e` when a
 glob may be empty; publish runs are ~40min for the full 138-component
 ×2-arch inventory. `tests/components.list` audit confirms every repo
 shipping `scripts/build-deb.sh` is registered — no packaging stragglers.
+**Registration ≠ pushed**: wave-5's 7 bash repos (ethtool, iptables,
+socat, tcpdump, tmux, udisks2, gnupg) had `scripts/build-deb.sh`
+generated but never `git add`ed — `check-ci-sync` passed (it only
+checks list↔workflow), the publish checkout succeeded, and the build
+loop died at exit 127 ~20min in (run `53122600906`). Fixed by committing
+the scripts (`4c7b149`…`4b5ce3d`) and adding a fail-fast
+"Verify component build scripts exist" step to `publish-repo.yml`
+(`5117af7`, skips `SigmaOS-ISO` which uses
+`build-live-credentials-deb.sh`). Local audit command for the whole
+class: `git status --porcelain | grep scripts/` per repo +
+`git ls-files scripts/build-deb.sh` presence vs `components.list`.
 `SigmaOS-dpkg-genbuilddeps` deliberately ships inside
 `sigmaos-devscripts` (duplicate impl; consolidation is maintainer-gated).
 
