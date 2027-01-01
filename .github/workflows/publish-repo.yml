@@ -2322,8 +2322,6 @@ jobs:
           path: fleet/SigmaOS-kernel-memory-accounting
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-        with:
           repository: AaryanSinghChauhan09/SigmaOS-linux-arch
           path: fleet/SigmaOS-linux-arch
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -2462,6 +2460,8 @@ jobs:
         with:
           repository: AaryanSinghChauhan09/SigmaOS-local-ai
           path: fleet/SigmaOS-local-ai
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
           repository: AaryanSinghChauhan09/SigmaOS-sysctl
           path: fleet/SigmaOS-sysctl
 
