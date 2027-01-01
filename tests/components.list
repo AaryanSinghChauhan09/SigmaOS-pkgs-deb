@@ -360,3 +360,10 @@ sigmaos-whereis|SigmaOS-whereis/scripts/build-deb.sh
 sigmaos-wl-clipboard|SigmaOS-wl-clipboard/scripts/build-deb.sh
 sigmaos-look|SigmaOS-look/scripts/build-deb.sh
 sigmaos-sysctl|SigmaOS-sysctl/scripts/build-deb.sh
+sigmaos-findfs|SigmaOS-findfs/scripts/build-deb.sh
+sigmaos-chrt|SigmaOS-chrt/scripts/build-deb.sh
+sigmaos-ionice|SigmaOS-ionice/scripts/build-deb.sh
+sigmaos-taskset|SigmaOS-taskset/scripts/build-deb.sh
+sigmaos-prlimit|SigmaOS-prlimit/scripts/build-deb.sh
+sigmaos-login|SigmaOS-login/scripts/build-deb.sh
+sigmaos-chfn|SigmaOS-chfn/scripts/build-deb.sh
