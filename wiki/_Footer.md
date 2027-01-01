@@ -1,0 +1,1 @@
+**SigmaOS-pkgs-deb** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
