@@ -307,6 +307,26 @@ control-statement` (`systemd-repart` synopsis led with
 `components.list` → **789 entries**; publish `53162299319`
 pending for the 789 inventory.
 
+**Gap status update (2027-01-01, waves 21–23):** continued the
+not-local remote-tail sweep (positions 101–300 by `pushedAt`) —
+**57 more repos onboarded**: wave 21 (19 system/service/desktop),
+wave 22 (14 coreutils/pacman: `od`, `numfmt`, `paste`, `pinky`,
+`nproc`, `pathchk`, `paccache`, `nsswitch`, `pledge-caps`,
+`pf-firewall`, `pkg-solver`, `pkg-core`, `pacman`,
+`pacman-contrib`), wave 23 (20 coreutils/network/storage:
+`mknod`, `nohup`, `nice`, `mkdir`, `mktemp`, `mkfifo`, `mesg`,
+`logname`, `network-config`, `modem-manager`, `luks`,
+`mkinitcpio`, `network-manager`, `notifications`, `logging`,
+`network-performance-monitoring`, `makechrootpkg`,
+`logical-volume-snapshotting`, `menus`, `mkinitcpio-archiso`).
+All undeclared in `COMPONENTS.toml` — registry entries generated
+from each repo's `COMPONENT.toml` contract into BOTH registries
+(`make verify` 30/30). `components.list` → **841 entries**.
+Publish timeout raised 180→360min — the 744-component run's
+arm64 cross-build alone exceeded 50min; ~800 components × 2
+arches needs the headroom. Publish `53163760465` pending for
+the 841 inventory.
+
 ### 3.3 Build & Test Commands
 
 ```sh
