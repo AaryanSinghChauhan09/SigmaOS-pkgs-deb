@@ -107,6 +107,24 @@ tasksel); wave 5 added 7 bash `Architecture: all` ports (ethtool,
 iptables, socat, tcpdump, tmux, udisks2→sigmaos-udisks, gnupg→sigmaos-gpg)
 via the vmstat/doctor template. Verified live: 121 packages after
 publish `53114515874`.
+
+**Gap status update (2026-12-31, waves 6–8):** overlay went
+fleet-wide — **361 registered components / ~364 binary packages**.
+Wave 6 added 21 Debian-core ports (coreutils/text family: cp, mv, cat,
+date, col, shuf, ptx, ul, zip, cpio, bc, awk, logger, last, run-parts;
+Debian tools: ucf, grep-dctrl, plocate, ncat, btrfs). Wave 7 added 56
+(35 Rust coreutils/util-linux + 21 bash `Architecture: all` sysadmin
+tools). Wave 8 added 146 — essentially every remaining component with
+a buildable binary (~70 Rust ports + ~75 bash arch:all), plus
+`sigmaos-look` registered separately. Verified live: 134 packages
+after publish `53118136970`; publishes `53122600906` (360) and
+`53123256920` (361) queued in the `publish-debian-overlay`
+concurrency group — pending runs supersede each other, newest wins.
+Publish timeout raised 90→180min for the full inventory.
+Deliberate exclusions: `SigmaOS-system-monitor` (archived read-only),
+`SigmaOS-dpkg-genbuilddeps` (inside `sigmaos-devscripts`),
+kernel/runtime internals, lib-only crates (acpi, security, storage,
+systemd, zeromq), dormant `umount`, agent-WIP `sort`.
 Gotchas learned: `Cargo.lock` must be tracked (or force-added) in repos
 gitignoring it — `cargo build --locked` fails on fresh CI checkouts;
 glob loops `[ -f "$f" ] && cmd` need `|| continue` under `set -e` when a
