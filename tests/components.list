@@ -102,3 +102,15 @@ sigmaos-dpkg-buildtree|SigmaOS-dpkg-buildtree/scripts/build-deb.sh
 sigmaos-dpkg-dev|SigmaOS-dpkg-dev/scripts/build-deb.sh
 sigmaos-shared-mime-info|SigmaOS-shared-mime-info/scripts/build-deb.sh
 sigmaos-i18n|SigmaOS-i18n/scripts/build-deb.sh
+sigmaos-dep3changelog|SigmaOS-dep3changelog/scripts/build-deb.sh
+sigmaos-mk-build-deps|SigmaOS-mk-build-deps/scripts/build-deb.sh
+sigmaos-what-patch|SigmaOS-what-patch/scripts/build-deb.sh
+sigmaos-whodepends|SigmaOS-whodepends/scripts/build-deb.sh
+sigmaos-suspicious-source|SigmaOS-suspicious-source/scripts/build-deb.sh
+sigmaos-install-info|SigmaOS-install-info/scripts/build-deb.sh
+sigmaos-patch|SigmaOS-patch/scripts/build-deb.sh
+sigmaos-pkg-config|SigmaOS-pkg-config/scripts/build-deb.sh
+sigmaos-rpm2cpio|SigmaOS-rpm2cpio/scripts/build-deb.sh
+sigmaos-checkinstall|SigmaOS-checkinstall/scripts/build-deb.sh
+sigmaos-archpath|SigmaOS-archpath/scripts/build-deb.sh
+sigmaos-svnpath|SigmaOS-svnpath/scripts/build-deb.sh
