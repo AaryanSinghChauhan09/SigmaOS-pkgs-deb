@@ -114,3 +114,5 @@ sigmaos-rpm2cpio|SigmaOS-rpm2cpio/scripts/build-deb.sh
 sigmaos-checkinstall|SigmaOS-checkinstall/scripts/build-deb.sh
 sigmaos-archpath|SigmaOS-archpath/scripts/build-deb.sh
 sigmaos-svnpath|SigmaOS-svnpath/scripts/build-deb.sh
+sigmaos-vmstat|SigmaOS-vmstat/scripts/build-deb.sh
+sigmaos-vnstat|SigmaOS-vnstat/scripts/build-deb.sh
