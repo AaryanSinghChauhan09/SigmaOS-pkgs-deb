@@ -729,6 +729,106 @@ jobs:
           repository: AaryanSinghChauhan09/SigmaOS-gnupg
           path: fleet/SigmaOS-gnupg
 
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-cp
+          path: fleet/SigmaOS-cp
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-mv
+          path: fleet/SigmaOS-mv
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-bc
+          path: fleet/SigmaOS-bc
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-cpio
+          path: fleet/SigmaOS-cpio
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-cat
+          path: fleet/SigmaOS-cat
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-date
+          path: fleet/SigmaOS-date
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-awk
+          path: fleet/SigmaOS-awk
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-col
+          path: fleet/SigmaOS-col
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-shuf
+          path: fleet/SigmaOS-shuf
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-ptx
+          path: fleet/SigmaOS-ptx
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-run-parts
+          path: fleet/SigmaOS-run-parts
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-logger
+          path: fleet/SigmaOS-logger
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-last
+          path: fleet/SigmaOS-last
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-ul
+          path: fleet/SigmaOS-ul
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-zip
+          path: fleet/SigmaOS-zip
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-ucf
+          path: fleet/SigmaOS-ucf
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-grep-dctrl
+          path: fleet/SigmaOS-grep-dctrl
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-plocate
+          path: fleet/SigmaOS-plocate
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-ncat
+          path: fleet/SigmaOS-ncat
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-btrfs
+          path: fleet/SigmaOS-btrfs
+
       - name: Install reprepro and lintian
         run: sudo apt-get update -qq && sudo apt-get install -y -qq reprepro lintian
 
@@ -759,7 +859,8 @@ jobs:
                       SigmaOS-unzip SigmaOS-usbutils SigmaOS-whois SigmaOS-logsave \
                       SigmaOS-tasksel \
                       SigmaOS-ethtool SigmaOS-iptables SigmaOS-socat SigmaOS-tcpdump \
-                      SigmaOS-tmux SigmaOS-udisks2 SigmaOS-gnupg; do
+                      SigmaOS-tmux SigmaOS-udisks2 SigmaOS-gnupg \
+                      SigmaOS-cp SigmaOS-mv SigmaOS-bc SigmaOS-cpio SigmaOS-cat SigmaOS-date SigmaOS-awk SigmaOS-col SigmaOS-shuf SigmaOS-ptx SigmaOS-run-parts SigmaOS-logger SigmaOS-last SigmaOS-ul SigmaOS-zip SigmaOS-ucf SigmaOS-grep-dctrl SigmaOS-plocate SigmaOS-ncat SigmaOS-btrfs; do
             deb="$("fleet/${comp}/scripts/build-deb.sh" --output="$RUNNER_TEMP/${comp}-dist" | tail -1)"
             [[ -f "$deb" ]] || { echo "missing deb from $comp: $deb" >&2; exit 1; }
             cp "$deb" "$RUNNER_TEMP/debs/"
