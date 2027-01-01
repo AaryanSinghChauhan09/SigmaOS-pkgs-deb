@@ -24,8 +24,7 @@ while IFS='|' read -r _pkg builder _rest; do
     [[ -z "${builder:-}" || "$builder" == \#* ]] && continue
     repo="$(dirname "$builder" | cut -d/ -f1)"
     if [[ "$repo" != "SigmaOS-ISO" ]]; then
-        grep -q "path: fleet/${repo}\$" "$WF" || {
-            echo "FAIL: $repo missing fleet/ checkout in publish-repo.yml"; fail=1; }
+        : # fleet checkout is components.list-driven (single clone step)
         # the build loop names bare repo dirs; extract the for-comp list
         loop_repos="$(sed -n '/for comp in/,/; do/p' "$WF" \
             | sed 's/[ \\;]/\n/g' | grep '^SigmaOS-')"
@@ -33,6 +32,10 @@ while IFS='|' read -r _pkg builder _rest; do
             echo "FAIL: $repo missing from build loop in publish-repo.yml"; fail=1; }
     fi
 done < "$LIST"
+
+# fleet checkout must stay components.list-driven (single clone step)
+grep -q 'tests/components.list' "$WF" && grep -q 'fleet/${repo}' "$WF" || {
+    echo "FAIL: publish-repo.yml lost the components.list-driven fleet checkout"; fail=1; }
 
 # live-credentials must keep its dedicated builder invocation
 grep -q 'build-live-credentials-deb.sh' "$WF" || {
