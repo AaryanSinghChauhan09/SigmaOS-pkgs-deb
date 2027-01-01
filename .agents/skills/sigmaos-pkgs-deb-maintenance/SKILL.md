@@ -270,6 +270,23 @@ lintian sweep over all ~526 previously-built debs (debian:trixie
 container) pre-screens for other E-classes before the publish
 gate reaches them.
 
+**Gap status update (2027-01-01, wave 19 + lintian alignment):**
+second sweep of the not-local remote tail (newest 100 by
+`pushedAt`) — 18 more repos with real binary implementations
+onboarded (system/service/desktop family incl. `sysupdate`,
+`system-monitor2`, `system-service` ×4, `thermal-*`,
+`update-manager`, `terminal-emulator`, `task-manager`, `timer`).
+None were declared in `COMPONENTS.toml` — generated full registry
+entries from each repo's `COMPONENT.toml` contract into BOTH
+`COMPONENTS.toml` and `COMPONENTS-ACTIVE.toml` (`make verify`
+30/30). `components.list` → **770 entries**; publish
+`53160819361` pending for the 770 inventory. Lintian sweep over
+~526 pre-fix debs found `embedded-library` (libyaml) — patched
+all 63 per-repo `component-ci.yml` deb-lintian jobs to use
+`--suppress-tags-from-file` with the same two suppressions as
+`publish-repo.yml`. W-class backlog: `extended-description-
+line-too-long` (64 debs), `synopsis-too-long` (29).
+
 ### 3.3 Build & Test Commands
 
 ```sh
