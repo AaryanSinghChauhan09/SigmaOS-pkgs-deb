@@ -222,6 +222,39 @@ new-component implementations.
 `SigmaOS-dpkg-genbuilddeps` deliberately ships inside
 `sigmaos-devscripts` (duplicate impl; consolidation is maintainer-gated).
 
+**Gap status update (2027-01-01, waves 15–17):** continued the
+declared-inactive recovery sweep — **37 more binary repos** onboarded
+(X/wine/gui family: `xorg-server`, `wine`, `zen-browser`,
+`waterfox`, `wayland-portal`, `xapp*`, `zfs*`,
+`video-codec-libraries`, `vdpau`, `vhost-user`, `tkinter`, `base`,
+`email`, `audio`, `coreutils`, `timesync`, `wallpaper-engine`,
+`warp`, `window-management-library`, etc.). Archived-403 push
+failures resolved by `gh api -X PATCH .../repos -F archived=false`
++ push. `components.list` → **744 entries**; publish checkouts+loop
+updated, `check-ci-sync` PASS, `make verify` 30/30. Publish
+`53135469726` queued for the 744-component inventory (earlier
+dispatches auto-cancelled/superseded in the
+`publish-debian-overlay` concurrency group).
+
+**Lintian mass-fix (2027-01-01):** `SigmaOS-apt-cache` Component CI
+exposed two fleet-wide lintian E-classes in generated packaging —
+`description-synopsis-is-duplicated` (control `Description:` first
+line repeated verbatim in the extended description) and
+`copyright-not-using-common-license-for-gpl` (DEP-5 short name
+instead of the common-license reference + full text). Mass-patched
+~524 `build-deb.sh` (dedup Description: emit synopsis-only first
+line, extended body after a blank line, never repeating the
+synopsis) and ~626 `debian/copyright` files (`License: GPL-3+`
+followed by the full GPL-3 notice text ending with the
+`/usr/share/common-licenses/GPL-3` pointer). Committed+pushed
+across 692 repos, 0 push failures; gotcha: `git add a b` fails
+entirely when one pathspec is missing — the first pass silently
+skipped 66 repos lacking `debian/copyright`, caught by a
+`git status` re-audit and fixed with per-path adds. apt-cache CI
+`53135734123` green post-fix; publish gate suppresses only
+`embedded-library` + `package-installs-apt-sources`, so any
+remaining per-repo lintian E-tags surface in Component CI first.
+
 ### 3.3 Build & Test Commands
 
 ```sh
