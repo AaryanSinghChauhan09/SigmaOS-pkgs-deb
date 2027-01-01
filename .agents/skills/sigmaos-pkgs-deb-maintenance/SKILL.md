@@ -327,6 +327,17 @@ arm64 cross-build alone exceeded 50min; ~800 components × 2
 arches needs the headroom. Publish `53163760465` pending for
 the 841 inventory.
 
+**Gap status update (2027-01-01, wave 24):** sweep positions
+401–500 — 20 more repos onboarded (`join`, `ln`, `link`,
+`ldap-client`, `kerberos`, `key-manager`, `keyring-manager`,
+`libinput`, `libusb`, `locale-generation`, `locale-manager`,
+`keyboard-layout-management`, `kernel-install`, `kernel-cmdline`,
+`kernel-diagnostics`, `kernel-image`, `kernel-panic`,
+`log-aggregation`, `libva`, `kernel-memory-accounting`).
+`components.list` → **861 entries**; publish `53164849508`
+pending for the 861 inventory (360min timeout) behind
+in-progress `53152021611` (744).
+
 ### 3.3 Build & Test Commands
 
 ```sh
