@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-pkgs-deb
 - **Description:** SigmaOS Debian binary overlay repository tooling: reprepro trixie-sigmaos suite layout, signed .deb publish pipeline, and dpkg-deb validation
-- **Implementation:** 12 shell script(s), ~1081 LOC
+- **Implementation:** 14 shell script(s), ~1279 LOC
 - **Language:** shell · **Maturity:** Beta
-- **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs(agents): check off signed trixie-sigmaos publish (2026-12-27)
-- **Working tree:** 3 uncommitted change(s)
+- **Tests:** `tests/` present · **CI workflows:** 3
+- **Last commit:** docs(wiki): add _Sidebar.md navigation generated from wiki pages (2027-01-01)
+- **Working tree:** clean
 
 ## Connection status
 
