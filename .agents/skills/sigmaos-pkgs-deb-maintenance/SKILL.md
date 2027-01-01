@@ -287,6 +287,26 @@ all 63 per-repo `component-ci.yml` deb-lintian jobs to use
 `publish-repo.yml`. W-class backlog: `extended-description-
 line-too-long` (64 debs), `synopsis-too-long` (29).
 
+**Gap status update (2027-01-01, wave 20 + lintian sweep
+complete):** third sweep of the not-local remote tail
+(positions 101–200) — 19 more repos onboarded (`seq`, `sum`,
+`signoff`, `system-logger`, `swap-manager`, `storage-manager`,
+`sys`, `settings`, `sensor-manager`, `snapshot`,
+`service-discovery`, `service-files`, `service-deployer`,
+`service-resource-limits`, `security-scanner`, `seccomp`,
+`ssh-server`, `sys-declare`, `screenshot`); `scheduler` skipped
+(kernel lib). Full local lintian sweep over 552 debs
+(debian:trixie container, reusable `lintian-img` docker image
+committed from the sweep container): remaining E-tags were
+`embedded-library` ×2 (publish-suppressed),
+`missing-depends-on-sensible-utils` (`ucf` → `Depends:
+libc6, sensible-utils`), `description-contains-invalid-
+control-statement` (`systemd-repart` synopsis led with
+`.repart` — never start a Description synopsis with `.`).
+**Zero E-tags fleet-wide** under publish suppressions.
+`components.list` → **789 entries**; publish `53162299319`
+pending for the 789 inventory.
+
 ### 3.3 Build & Test Commands
 
 ```sh
