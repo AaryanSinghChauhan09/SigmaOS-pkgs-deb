@@ -95,16 +95,22 @@ on trixie pinned to snapshot `20261220T000000Z` via the signed repo +
 shipped keyring (`PINNED_SNAPSHOT_INSTALL_OK`, 2026-12-31) — the last
 open package-side release gate.
 
-**Gap status update (2026-12-31, wave 2+3):** overlay grew to **118
-registered components / ~121 binary packages** — added shared-mime-info,
-i18n, diff2patches, dpkg-buildapi/-buildtree/-dev, dep3changelog,
-mk-build-deps, what-patch, whodepends, suspicious-source, install-info,
-patch, pkg-config, rpm2cpio, checkinstall, archpath, svnpath, vmstat,
-vnstat (two `Architecture: all` bash ports via the doctor template).
+**Gap status update (2026-12-31, waves 2–5):** overlay grew to **138
+registered components / ~141 binary packages** — waves 2–3 added
+shared-mime-info, i18n, diff2patches, dpkg-buildapi/-buildtree/-dev,
+dep3changelog, mk-build-deps, what-patch, whodepends, suspicious-source,
+install-info, patch, pkg-config, rpm2cpio, checkinstall, archpath,
+svnpath, vmstat, vnstat; wave 4 added 13 Rust Debian-core ports
+(dialog, eject, grep, man-db→sigmaos-man, menu, parted, sed,
+start-stop-daemon, unzip, usbutils→sigmaos-lsusb, whois, logsave,
+tasksel); wave 5 added 7 bash `Architecture: all` ports (ethtool,
+iptables, socat, tcpdump, tmux, udisks2→sigmaos-udisks, gnupg→sigmaos-gpg)
+via the vmstat/doctor template. Verified live: 121 packages after
+publish `53114515874`.
 Gotchas learned: `Cargo.lock` must be tracked (or force-added) in repos
 gitignoring it — `cargo build --locked` fails on fresh CI checkouts;
 glob loops `[ -f "$f" ] && cmd` need `|| continue` under `set -e` when a
-glob may be empty; publish runs are ~20min for the full 118-component
+glob may be empty; publish runs are ~40min for the full 138-component
 ×2-arch inventory. `tests/components.list` audit confirms every repo
 shipping `scripts/build-deb.sh` is registered — no packaging stragglers.
 `SigmaOS-dpkg-genbuilddeps` deliberately ships inside
