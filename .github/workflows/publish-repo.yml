@@ -1884,6 +1884,466 @@ jobs:
           repository: AaryanSinghChauhan09/SigmaOS-chfn
           path: fleet/SigmaOS-chfn
 
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-about
+          path: fleet/SigmaOS-about
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-anything-as-a-service
+          path: fleet/SigmaOS-anything-as-a-service
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-apm-agent
+          path: fleet/SigmaOS-apm-agent
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-archive
+          path: fleet/SigmaOS-archive
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-ark
+          path: fleet/SigmaOS-ark
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-b2sum
+          path: fleet/SigmaOS-b2sum
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-blkdiscard
+          path: fleet/SigmaOS-blkdiscard
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-blkpr
+          path: fleet/SigmaOS-blkpr
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-brand-logo
+          path: fleet/SigmaOS-brand-logo
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-cal
+          path: fleet/SigmaOS-cal
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-choom
+          path: fleet/SigmaOS-choom
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-control-center
+          path: fleet/SigmaOS-control-center
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-coresched
+          path: fleet/SigmaOS-coresched
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-ctrlaltdel
+          path: fleet/SigmaOS-ctrlaltdel
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-data-compare
+          path: fleet/SigmaOS-data-compare
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-data-diff
+          path: fleet/SigmaOS-data-diff
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-disk
+          path: fleet/SigmaOS-disk
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dmi
+          path: fleet/SigmaOS-dmi
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-drawing
+          path: fleet/SigmaOS-drawing
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dstat
+          path: fleet/SigmaOS-dstat
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-duf
+          path: fleet/SigmaOS-duf
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dust
+          path: fleet/SigmaOS-dust
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-etcher
+          path: fleet/SigmaOS-etcher
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-eza
+          path: fleet/SigmaOS-eza
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-fadvise
+          path: fleet/SigmaOS-fadvise
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-fallocate
+          path: fleet/SigmaOS-fallocate
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-files
+          path: fleet/SigmaOS-files
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-firmware
+          path: fleet/SigmaOS-firmware
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-free
+          path: fleet/SigmaOS-free
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-fzf
+          path: fleet/SigmaOS-fzf
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-guide-developer
+          path: fleet/SigmaOS-guide-developer
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-hostname
+          path: fleet/SigmaOS-hostname
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-hwdb
+          path: fleet/SigmaOS-hwdb
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-hype
+          path: fleet/SigmaOS-hype
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-hyprland-config
+          path: fleet/SigmaOS-hyprland-config
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-init
+          path: fleet/SigmaOS-init
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-isosize
+          path: fleet/SigmaOS-isosize
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-jq
+          path: fleet/SigmaOS-jq
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-layer-4
+          path: fleet/SigmaOS-layer-4
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-linux-userland
+          path: fleet/SigmaOS-linux-userland
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-llvm
+          path: fleet/SigmaOS-llvm
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-log
+          path: fleet/SigmaOS-log
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-mcookie
+          path: fleet/SigmaOS-mcookie
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-md5sum
+          path: fleet/SigmaOS-md5sum
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-mirror
+          path: fleet/SigmaOS-mirror
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-mountpoint
+          path: fleet/SigmaOS-mountpoint
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-namei
+          path: fleet/SigmaOS-namei
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-noctalia
+          path: fleet/SigmaOS-noctalia
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-notify
+          path: fleet/SigmaOS-notify
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-openssh
+          path: fleet/SigmaOS-openssh
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-package-manager
+          path: fleet/SigmaOS-package-manager
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-pager
+          path: fleet/SigmaOS-pager
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-path-monitor
+          path: fleet/SigmaOS-path-monitor
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-permission-manager
+          path: fleet/SigmaOS-permission-manager
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-pivot_root
+          path: fleet/SigmaOS-pivot_root
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-plain
+          path: fleet/SigmaOS-plain
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-pomodoro
+          path: fleet/SigmaOS-pomodoro
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-power
+          path: fleet/SigmaOS-power
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-pr
+          path: fleet/SigmaOS-pr
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-profiler
+          path: fleet/SigmaOS-profiler
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-pyRenamer
+          path: fleet/SigmaOS-pyRenamer
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-qrencode
+          path: fleet/SigmaOS-qrencode
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-renice
+          path: fleet/SigmaOS-renice
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-setarch
+          path: fleet/SigmaOS-setarch
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-setsid
+          path: fleet/SigmaOS-setsid
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-sha256sum
+          path: fleet/SigmaOS-sha256sum
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-simple-scan
+          path: fleet/SigmaOS-simple-scan
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-sleep
+          path: fleet/SigmaOS-sleep
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-spreadsheet
+          path: fleet/SigmaOS-spreadsheet
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-starship
+          path: fleet/SigmaOS-starship
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-stat
+          path: fleet/SigmaOS-stat
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-stopwatch
+          path: fleet/SigmaOS-stopwatch
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-swaplabel
+          path: fleet/SigmaOS-swaplabel
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-tail
+          path: fleet/SigmaOS-tail
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-term
+          path: fleet/SigmaOS-term
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-text-editor
+          path: fleet/SigmaOS-text-editor
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-theme-set
+          path: fleet/SigmaOS-theme-set
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-transaction-manager
+          path: fleet/SigmaOS-transaction-manager
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-ts
+          path: fleet/SigmaOS-ts
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-uclampset
+          path: fleet/SigmaOS-uclampset
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-umask
+          path: fleet/SigmaOS-umask
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-uname
+          path: fleet/SigmaOS-uname
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-unshare
+          path: fleet/SigmaOS-unshare
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-update-system
+          path: fleet/SigmaOS-update-system
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-upload
+          path: fleet/SigmaOS-upload
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-upower
+          path: fleet/SigmaOS-upower
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-uuidgen
+          path: fleet/SigmaOS-uuidgen
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-uuidparse
+          path: fleet/SigmaOS-uuidparse
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-watch
+          path: fleet/SigmaOS-watch
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-weather
+          path: fleet/SigmaOS-weather
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-xargs
+          path: fleet/SigmaOS-xargs
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-xkeyboard-config
+          path: fleet/SigmaOS-xkeyboard-config
+
       - name: Verify component build scripts exist
         # Fail fast (~1min) instead of ~20min into the amd64 build loop
         # (incident: SigmaOS-ethtool scripts/build-deb.sh unpushed,
@@ -1933,7 +2393,7 @@ jobs:
                       SigmaOS-tmux SigmaOS-udisks2 SigmaOS-gnupg \
                       SigmaOS-cp SigmaOS-mv SigmaOS-bc SigmaOS-cpio SigmaOS-cat SigmaOS-date SigmaOS-awk SigmaOS-col SigmaOS-shuf SigmaOS-ptx SigmaOS-run-parts SigmaOS-logger SigmaOS-last SigmaOS-ul SigmaOS-zip SigmaOS-ucf SigmaOS-grep-dctrl SigmaOS-plocate SigmaOS-ncat SigmaOS-btrfs \
                       SigmaOS-blkid SigmaOS-findmnt SigmaOS-finger SigmaOS-fmt SigmaOS-hexdump SigmaOS-lscpu SigmaOS-lspci SigmaOS-m4 SigmaOS-memtester SigmaOS-mergechanges SigmaOS-msgfmt SigmaOS-nl SigmaOS-printf SigmaOS-pv SigmaOS-pwgen SigmaOS-quilt SigmaOS-rev SigmaOS-samba SigmaOS-schroot SigmaOS-script SigmaOS-sfdisk SigmaOS-shred SigmaOS-tac SigmaOS-tee SigmaOS-tempfile SigmaOS-time SigmaOS-tree SigmaOS-unexpand SigmaOS-update-alternatives SigmaOS-utmpdump SigmaOS-which SigmaOS-who SigmaOS-write SigmaOS-anacron SigmaOS-arp SigmaOS-auditd SigmaOS-axel SigmaOS-brightnessctl SigmaOS-iperf SigmaOS-iw SigmaOS-lftp SigmaOS-lm-sensors SigmaOS-lynis SigmaOS-masscan SigmaOS-mpc SigmaOS-nvtop SigmaOS-pandoc SigmaOS-powertop SigmaOS-screen SigmaOS-smbclient SigmaOS-snap SigmaOS-sshfs SigmaOS-wavemon SigmaOS-xinput SigmaOS-yt-dlp SigmaOS-zellij \
-                      SigmaOS-3d-renderer SigmaOS-a2x SigmaOS-acme SigmaOS-ananicy-cpp SigmaOS-annotate-output SigmaOS-archive-manager SigmaOS-auto-cpufreq SigmaOS-auto-mounter SigmaOS-backup-tool SigmaOS-binutils SigmaOS-bsd-ports SigmaOS-cache SigmaOS-chsh SigmaOS-cleaner SigmaOS-cli-router SigmaOS-clipboard-manager SigmaOS-cliphist SigmaOS-colcrt SigmaOS-colrm SigmaOS-command SigmaOS-compress SigmaOS-config SigmaOS-container SigmaOS-cron SigmaOS-crypto SigmaOS-defrag SigmaOS-desktop SigmaOS-device SigmaOS-dhcp-client SigmaOS-disk-usage SigmaOS-display SigmaOS-dns SigmaOS-dnsutils SigmaOS-dosfstools SigmaOS-driver-manager SigmaOS-dunst SigmaOS-earlyoom SigmaOS-easy-rsa SigmaOS-ed SigmaOS-efi-manager SigmaOS-equivs SigmaOS-ethernet SigmaOS-event SigmaOS-expand SigmaOS-factor SigmaOS-ffmpegthumbnailer SigmaOS-file-manager SigmaOS-filesystem SigmaOS-findutils SigmaOS-firewall SigmaOS-flatpak-manager2 SigmaOS-fonts SigmaOS-fs SigmaOS-fs-admin SigmaOS-ftp SigmaOS-gamemode SigmaOS-graphing-calculator SigmaOS-greetd SigmaOS-grub-configurator SigmaOS-gvfs SigmaOS-hardware SigmaOS-haveged SigmaOS-hibernation SigmaOS-http SigmaOS-inittab SigmaOS-integrity SigmaOS-iso9660 SigmaOS-jails SigmaOS-job-control SigmaOS-kdeconnect SigmaOS-keyboard-manager SigmaOS-launch SigmaOS-light SigmaOS-lightdm SigmaOS-list-unreleased SigmaOS-load-balancer SigmaOS-logrotation SigmaOS-ls SigmaOS-lsblk SigmaOS-mako SigmaOS-microphone SigmaOS-modules-loader SigmaOS-monitor SigmaOS-mosh SigmaOS-netdiag SigmaOS-nethogs SigmaOS-network-discovery SigmaOS-network-interface SigmaOS-network-manager2 SigmaOS-network-setup SigmaOS-networking SigmaOS-nfs SigmaOS-nohang SigmaOS-ntp SigmaOS-package-manager2 SigmaOS-packages SigmaOS-pacman-alternatives SigmaOS-pci SigmaOS-pdf SigmaOS-perf-monitor SigmaOS-printing SigmaOS-process-monitor SigmaOS-qos SigmaOS-recovery SigmaOS-refresh SigmaOS-remmina SigmaOS-remote SigmaOS-resource SigmaOS-restart SigmaOS-scanner-backend SigmaOS-scrot SigmaOS-search SigmaOS-security-audit SigmaOS-security-core SigmaOS-sensors SigmaOS-session-logger SigmaOS-sigma-power SigmaOS-solaar SigmaOS-sound SigmaOS-speedtest-cli SigmaOS-stall SigmaOS-state-of-components SigmaOS-system SigmaOS-system-adjustments SigmaOS-system-info SigmaOS-system-tools SigmaOS-systemd-fsck SigmaOS-task-automation SigmaOS-task-scheduler SigmaOS-team SigmaOS-tftp SigmaOS-timer2 SigmaOS-tlp SigmaOS-toggle SigmaOS-touch SigmaOS-trim SigmaOS-uninstaller SigmaOS-units SigmaOS-user-manager SigmaOS-virtualization SigmaOS-voice SigmaOS-waybar-themes SigmaOS-wayvnc SigmaOS-webcam SigmaOS-whereis SigmaOS-wl-clipboard SigmaOS-look SigmaOS-sysctl SigmaOS-findfs SigmaOS-chrt SigmaOS-ionice SigmaOS-taskset SigmaOS-prlimit SigmaOS-login SigmaOS-chfn; do
+                      SigmaOS-3d-renderer SigmaOS-a2x SigmaOS-acme SigmaOS-ananicy-cpp SigmaOS-annotate-output SigmaOS-archive-manager SigmaOS-auto-cpufreq SigmaOS-auto-mounter SigmaOS-backup-tool SigmaOS-binutils SigmaOS-bsd-ports SigmaOS-cache SigmaOS-chsh SigmaOS-cleaner SigmaOS-cli-router SigmaOS-clipboard-manager SigmaOS-cliphist SigmaOS-colcrt SigmaOS-colrm SigmaOS-command SigmaOS-compress SigmaOS-config SigmaOS-container SigmaOS-cron SigmaOS-crypto SigmaOS-defrag SigmaOS-desktop SigmaOS-device SigmaOS-dhcp-client SigmaOS-disk-usage SigmaOS-display SigmaOS-dns SigmaOS-dnsutils SigmaOS-dosfstools SigmaOS-driver-manager SigmaOS-dunst SigmaOS-earlyoom SigmaOS-easy-rsa SigmaOS-ed SigmaOS-efi-manager SigmaOS-equivs SigmaOS-ethernet SigmaOS-event SigmaOS-expand SigmaOS-factor SigmaOS-ffmpegthumbnailer SigmaOS-file-manager SigmaOS-filesystem SigmaOS-findutils SigmaOS-firewall SigmaOS-flatpak-manager2 SigmaOS-fonts SigmaOS-fs SigmaOS-fs-admin SigmaOS-ftp SigmaOS-gamemode SigmaOS-graphing-calculator SigmaOS-greetd SigmaOS-grub-configurator SigmaOS-gvfs SigmaOS-hardware SigmaOS-haveged SigmaOS-hibernation SigmaOS-http SigmaOS-inittab SigmaOS-integrity SigmaOS-iso9660 SigmaOS-jails SigmaOS-job-control SigmaOS-kdeconnect SigmaOS-keyboard-manager SigmaOS-launch SigmaOS-light SigmaOS-lightdm SigmaOS-list-unreleased SigmaOS-load-balancer SigmaOS-logrotation SigmaOS-ls SigmaOS-lsblk SigmaOS-mako SigmaOS-microphone SigmaOS-modules-loader SigmaOS-monitor SigmaOS-mosh SigmaOS-netdiag SigmaOS-nethogs SigmaOS-network-discovery SigmaOS-network-interface SigmaOS-network-manager2 SigmaOS-network-setup SigmaOS-networking SigmaOS-nfs SigmaOS-nohang SigmaOS-ntp SigmaOS-package-manager2 SigmaOS-packages SigmaOS-pacman-alternatives SigmaOS-pci SigmaOS-pdf SigmaOS-perf-monitor SigmaOS-printing SigmaOS-process-monitor SigmaOS-qos SigmaOS-recovery SigmaOS-refresh SigmaOS-remmina SigmaOS-remote SigmaOS-resource SigmaOS-restart SigmaOS-scanner-backend SigmaOS-scrot SigmaOS-search SigmaOS-security-audit SigmaOS-security-core SigmaOS-sensors SigmaOS-session-logger SigmaOS-sigma-power SigmaOS-solaar SigmaOS-sound SigmaOS-speedtest-cli SigmaOS-stall SigmaOS-state-of-components SigmaOS-system SigmaOS-system-adjustments SigmaOS-system-info SigmaOS-system-tools SigmaOS-systemd-fsck SigmaOS-task-automation SigmaOS-task-scheduler SigmaOS-team SigmaOS-tftp SigmaOS-timer2 SigmaOS-tlp SigmaOS-toggle SigmaOS-touch SigmaOS-trim SigmaOS-uninstaller SigmaOS-units SigmaOS-user-manager SigmaOS-virtualization SigmaOS-voice SigmaOS-waybar-themes SigmaOS-wayvnc SigmaOS-webcam SigmaOS-whereis SigmaOS-wl-clipboard SigmaOS-look SigmaOS-sysctl SigmaOS-findfs SigmaOS-chrt SigmaOS-ionice SigmaOS-taskset SigmaOS-prlimit SigmaOS-login SigmaOS-chfn SigmaOS-about SigmaOS-anything-as-a-service SigmaOS-apm-agent SigmaOS-archive SigmaOS-ark SigmaOS-b2sum SigmaOS-blkdiscard SigmaOS-blkpr SigmaOS-brand-logo SigmaOS-cal SigmaOS-choom SigmaOS-control-center SigmaOS-coresched SigmaOS-ctrlaltdel SigmaOS-data-compare SigmaOS-data-diff SigmaOS-disk SigmaOS-dmi SigmaOS-drawing SigmaOS-dstat SigmaOS-duf SigmaOS-dust SigmaOS-etcher SigmaOS-eza SigmaOS-fadvise SigmaOS-fallocate SigmaOS-files SigmaOS-firmware SigmaOS-free SigmaOS-fzf SigmaOS-guide-developer SigmaOS-hostname SigmaOS-hwdb SigmaOS-hype SigmaOS-hyprland-config SigmaOS-init SigmaOS-isosize SigmaOS-jq SigmaOS-layer-4 SigmaOS-linux-userland SigmaOS-llvm SigmaOS-log SigmaOS-mcookie SigmaOS-md5sum SigmaOS-mirror SigmaOS-mountpoint SigmaOS-namei SigmaOS-noctalia SigmaOS-notify SigmaOS-openssh SigmaOS-package-manager SigmaOS-pager SigmaOS-path-monitor SigmaOS-permission-manager SigmaOS-pivot_root SigmaOS-plain SigmaOS-pomodoro SigmaOS-power SigmaOS-pr SigmaOS-profiler SigmaOS-pyRenamer SigmaOS-qrencode SigmaOS-renice SigmaOS-setarch SigmaOS-setsid SigmaOS-sha256sum SigmaOS-simple-scan SigmaOS-sleep SigmaOS-spreadsheet SigmaOS-starship SigmaOS-stat SigmaOS-stopwatch SigmaOS-swaplabel SigmaOS-tail SigmaOS-term SigmaOS-text-editor SigmaOS-theme-set SigmaOS-transaction-manager SigmaOS-ts SigmaOS-uclampset SigmaOS-umask SigmaOS-uname SigmaOS-unshare SigmaOS-update-system SigmaOS-upload SigmaOS-upower SigmaOS-uuidgen SigmaOS-uuidparse SigmaOS-watch SigmaOS-weather SigmaOS-xargs SigmaOS-xkeyboard-config; do
             deb="$("fleet/${comp}/scripts/build-deb.sh" --output="$RUNNER_TEMP/${comp}-dist" | tail -1)"
             [[ -f "$deb" ]] || { echo "missing deb from $comp: $deb" >&2; exit 1; }
             cp "$deb" "$RUNNER_TEMP/debs/"
