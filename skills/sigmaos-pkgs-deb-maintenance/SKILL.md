@@ -356,6 +356,25 @@ build-deb.sh; fleet audit found 9 repos ahead of origin
 remote file presence for every registered repo, not just
 local ls-files.
 
+**Gap status update (2027-01-01, waves 26-27 + step-limit refactor):**
+wave 26 onboarded 78 repos (positions 601-700: head/id/groups/
+hostid/gpart, hostapd, irqbalance, inxi, hypr*/gtk*/gpui/imgui
+GUI stack, gnu-*, hadoop, grafana, installer family) ->
+components.list 974. wave 27 onboarded 68 repos (positions
+701-800: fold, fprintd, encryption, etc-*, fail2ban, firefox,
+fcitx5, emerge, esp, genoffice-*, git-gui, flamegraph,
+freedreno, flutter/fyne/flet, ggplot2, emacs theme dirs)
+-> components.list 1042, COMPONENTS-ACTIVE 1021. Excluded:
+SigmaOS-find (needs llama.cpp engine), SigmaOS-herdr (needs
+zig), SigmaOS-gliff (needs wayland-server), ~25 emacs-3d-*
+spam-theme repos. 38 archived repos unarchived across w26-27.
+CRITICAL refactor: GitHub rejects workflows >~1000 steps
+("Unable to create a unique name") — publish-repo.yml now
+uses ONE components.list-driven `git clone --depth 1` loop
+into fleet/ instead of per-repo actions/checkout steps;
+check-ci-sync.sh updated accordingly. Publish 53183750768
+in progress for the 1042 inventory.
+
 ### 3.3 Build & Test Commands
 
 ```sh
