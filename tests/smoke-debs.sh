@@ -163,6 +163,9 @@ for deb in "${debs[@]}"; do
         sigmaos-mintstick)
             run_smoke "$pkg" usr/bin/sigmaos_mintstick --help
             ;;
+        sigmaos-timeshift)
+            run_smoke "$pkg" usr/bin/sigmaos-timeshift --help
+            ;;
         sigmaos-live-credentials)
             # Failure path: outside the live session the reveal tool must
             # refuse to run (it requires user 'sigmaos' + /run handoff).
