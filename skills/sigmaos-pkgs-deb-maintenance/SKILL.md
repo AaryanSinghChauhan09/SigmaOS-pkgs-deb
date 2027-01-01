@@ -338,6 +338,24 @@ the 841 inventory.
 pending for the 861 inventory (360min timeout) behind
 in-progress `53152021611` (744).
 
+**Gap status update (2027-01-01, waves 25-26 + publish incidents):**
+wave 25 onboarded 35 repos (linux-arch, langchain, ironbar,
+jupyter, librewolf, kernel-version-selection, iwd, launcher,
+keepalived, libreoffice x6, kde-connect, libadwaita,
+local-send, lightdash, keepass, krita, knime, javafx, kivy,
+jvm, kconfig, labwc, kernel-object, libfuzzer, kwallet,
+julia, kbuild, kdump, lamp, local-ai) -> components.list 896,
+COMPONENTS-ACTIVE 875. Two publish incidents fixed:
+(1) private repos break actions/checkout cross-repo fetch
+(GITHUB_TOKEN 404) — audit ALL registered repos for
+isPrivate before dispatch; fixed pinky/data-diff/free/term/
+upload by making public. (2) "registration != pushed":
+fail-fast guard caught SigmaOS-settings missing remote
+build-deb.sh; fleet audit found 9 repos ahead of origin
+(unpushed feature/packaging commits) — pushed all; verify
+remote file presence for every registered repo, not just
+local ls-files.
+
 ### 3.3 Build & Test Commands
 
 ```sh
