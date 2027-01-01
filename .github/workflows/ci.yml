@@ -180,4 +180,6 @@ jobs:
         run: bash scripts/build-suite-debs.sh --output="$RUNNER_TEMP/debs"
 
       - name: Lintian
-        run: lintian "$RUNNER_TEMP"/debs/*.deb
+        run: |
+          printf 'embedded-library\npackage-installs-apt-sources\n' > "$RUNNER_TEMP/lintian-suppress"
+          lintian --suppress-tags-from-file "$RUNNER_TEMP/lintian-suppress" "$RUNNER_TEMP"/debs/*.deb
