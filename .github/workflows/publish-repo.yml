@@ -529,6 +529,36 @@ jobs:
           repository: AaryanSinghChauhan09/SigmaOS-mmdebstrap
           path: fleet/SigmaOS-mmdebstrap
 
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-diff2patches
+          path: fleet/SigmaOS-diff2patches
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-buildapi
+          path: fleet/SigmaOS-dpkg-buildapi
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-buildtree
+          path: fleet/SigmaOS-dpkg-buildtree
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-dpkg-dev
+          path: fleet/SigmaOS-dpkg-dev
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-shared-mime-info
+          path: fleet/SigmaOS-shared-mime-info
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-i18n
+          path: fleet/SigmaOS-i18n
+
       - name: Install reprepro and lintian
         run: sudo apt-get update -qq && sudo apt-get install -y -qq reprepro lintian
 
@@ -550,7 +580,9 @@ jobs:
                       SigmaOS-rtcwake SigmaOS-switch_root SigmaOS-wdctl \
                       SigmaOS-cloud-init SigmaOS-nvidia-settings SigmaOS-system76-power \
                       SigmaOS-unattended-upgrades SigmaOS-needrestart SigmaOS-ufw SigmaOS-apparmor SigmaOS-timeshift SigmaOS-seatd SigmaOS-mandoc SigmaOS-popsicle SigmaOS-repoman SigmaOS-hidpi-daemon SigmaOS-elogind SigmaOS-sbuild SigmaOS-piuparts SigmaOS-autopkgtest SigmaOS-dkms SigmaOS-fwupd SigmaOS-firmware-manager SigmaOS-debootstrap SigmaOS-mmdebstrap \
-                      SigmaOS-apt-cacher SigmaOS-apt-rdepends SigmaOS-deb-systemd-helper SigmaOS-deb-systemd-invoke SigmaOS-debc SigmaOS-debclean SigmaOS-debconf SigmaOS-debdiff SigmaOS-debhelper SigmaOS-debian-distro-info SigmaOS-debsums SigmaOS-debtags SigmaOS-dget SigmaOS-dpkg-architecture SigmaOS-dpkg-buildflags SigmaOS-dpkg-buildpackage SigmaOS-dpkg-checkbuilddeps SigmaOS-dpkg-deb SigmaOS-dpkg-distaddfile SigmaOS-dpkg-divert SigmaOS-dpkg-genbuildinfo SigmaOS-dpkg-gencontrol SigmaOS-dpkg-gensymbols SigmaOS-dpkg-maintscript-helper SigmaOS-dpkg-md5sums SigmaOS-dpkg-mergechangelogs SigmaOS-dpkg-name SigmaOS-dpkg-parsechangelog SigmaOS-dpkg-query SigmaOS-dpkg-realpath SigmaOS-dpkg-repack SigmaOS-dpkg-scan SigmaOS-dpkg-scanpackages SigmaOS-dpkg-scansources SigmaOS-dpkg-shlibdeps SigmaOS-dpkg-shlibs SigmaOS-dpkg-source SigmaOS-dpkg-split SigmaOS-dpkg-statoverride SigmaOS-dpkg-trigger SigmaOS-dpkg-vendor SigmaOS-lintian SigmaOS-nmudiff SigmaOS-reprepro SigmaOS-uscan; do
+                      SigmaOS-apt-cacher SigmaOS-apt-rdepends SigmaOS-deb-systemd-helper SigmaOS-deb-systemd-invoke SigmaOS-debc SigmaOS-debclean SigmaOS-debconf SigmaOS-debdiff SigmaOS-debhelper SigmaOS-debian-distro-info SigmaOS-debsums SigmaOS-debtags SigmaOS-dget SigmaOS-dpkg-architecture SigmaOS-dpkg-buildflags SigmaOS-dpkg-buildpackage SigmaOS-dpkg-checkbuilddeps SigmaOS-dpkg-deb SigmaOS-dpkg-distaddfile SigmaOS-dpkg-divert SigmaOS-dpkg-genbuildinfo SigmaOS-dpkg-gencontrol SigmaOS-dpkg-gensymbols SigmaOS-dpkg-maintscript-helper SigmaOS-dpkg-md5sums SigmaOS-dpkg-mergechangelogs SigmaOS-dpkg-name SigmaOS-dpkg-parsechangelog SigmaOS-dpkg-query SigmaOS-dpkg-realpath SigmaOS-dpkg-repack SigmaOS-dpkg-scan SigmaOS-dpkg-scanpackages SigmaOS-dpkg-scansources SigmaOS-dpkg-shlibdeps SigmaOS-dpkg-shlibs SigmaOS-dpkg-source SigmaOS-dpkg-split SigmaOS-dpkg-statoverride SigmaOS-dpkg-trigger SigmaOS-dpkg-vendor SigmaOS-lintian SigmaOS-nmudiff SigmaOS-reprepro SigmaOS-uscan \
+                      SigmaOS-diff2patches SigmaOS-dpkg-buildapi SigmaOS-dpkg-buildtree \
+                      SigmaOS-dpkg-dev SigmaOS-shared-mime-info SigmaOS-i18n; do
             deb="$("fleet/${comp}/scripts/build-deb.sh" --output="$RUNNER_TEMP/${comp}-dist" | tail -1)"
             [[ -f "$deb" ]] || { echo "missing deb from $comp: $deb" >&2; exit 1; }
             cp "$deb" "$RUNNER_TEMP/debs/"

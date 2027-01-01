@@ -96,3 +96,9 @@ sigmaos-lintian|SigmaOS-lintian/scripts/build-deb.sh
 sigmaos-nmudiff|SigmaOS-nmudiff/scripts/build-deb.sh
 sigmaos-reprepro|SigmaOS-reprepro/scripts/build-deb.sh
 sigmaos-uscan|SigmaOS-uscan/scripts/build-deb.sh
+sigmaos-diff2patches|SigmaOS-diff2patches/scripts/build-deb.sh
+sigmaos-dpkg-buildapi|SigmaOS-dpkg-buildapi/scripts/build-deb.sh
+sigmaos-dpkg-buildtree|SigmaOS-dpkg-buildtree/scripts/build-deb.sh
+sigmaos-dpkg-dev|SigmaOS-dpkg-dev/scripts/build-deb.sh
+sigmaos-shared-mime-info|SigmaOS-shared-mime-info/scripts/build-deb.sh
+sigmaos-i18n|SigmaOS-i18n/scripts/build-deb.sh
