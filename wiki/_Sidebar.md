@@ -1,6 +1,7 @@
 ## SigmaOS-pkgs-deb
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-pkgs-deb — Development Plan
 - [pkgs-deb_Wiki](pkgs-deb_Wiki.md) — SigmaOS-pkgs-deb Component Wiki
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-pkgs-deb Regression Matrix
 - [SIGMAOS-PKGS-DEB_Wiki](SIGMAOS-PKGS-DEB_Wiki.md) — SigmaOS-SigmaOS-pkgs-deb Component Wiki
