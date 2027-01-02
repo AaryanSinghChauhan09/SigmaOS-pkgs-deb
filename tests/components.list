@@ -275,6 +275,7 @@ sigmaos-buildbtw|SigmaOS-buildbtw/scripts/build-deb.sh
 sigmaos-buildroot|SigmaOS-buildroot/scripts/build-deb.sh
 sigmaos-build|SigmaOS-build/scripts/build-deb.sh
 sigmaos-bulk-renamer|SigmaOS-bulk-renamer/scripts/build-deb.sh
+sigmaos-bzip2|SigmaOS-bzip2/scripts/build-deb.sh
 sigmaos-cache|SigmaOS-cache/scripts/build-deb.sh
 sigmaos-cadvisor|SigmaOS-cadvisor/scripts/build-deb.sh
 sigmaos-cairo-dock|SigmaOS-cairo-dock/scripts/build-deb.sh
@@ -1013,6 +1014,7 @@ sigmaos-lutris|SigmaOS-lutris/scripts/build-deb.sh
 sigmaos-lxc|SigmaOS-lxc/scripts/build-deb.sh
 sigmaos-lynis|SigmaOS-lynis/scripts/build-deb.sh
 sigmaos-ly|SigmaOS-ly/scripts/build-deb.sh
+sigmaos-lz4|SigmaOS-lz4/scripts/build-deb.sh
 sigmaos-m4|SigmaOS-m4/scripts/build-deb.sh
 sigmaos-mac-pkgs|SigmaOS-mac-pkgs/scripts/build-deb.sh
 sigmaos-mac-support|SigmaOS-mac-support/scripts/build-deb.sh
@@ -1230,6 +1232,7 @@ sigmaos-patch|SigmaOS-patch/scripts/build-deb.sh
 sigmaos-path-monitor|SigmaOS-path-monitor/scripts/build-deb.sh
 sigmaos-pathchk|SigmaOS-pathchk/scripts/build-deb.sh
 sigmaos-pci|SigmaOS-pci/scripts/build-deb.sh
+sigmaos-pcre2|SigmaOS-pcre2/scripts/build-deb.sh
 sigmaos-pdf|SigmaOS-pdf/scripts/build-deb.sh
 sigmaos-perf-monitor|SigmaOS-perf-monitor/scripts/build-deb.sh
 sigmaos-permission-manager|SigmaOS-permission-manager/scripts/build-deb.sh
@@ -1830,4 +1833,5 @@ sigmaos-zip|SigmaOS-zip/scripts/build-deb.sh
 sigmaos-zoxide|SigmaOS-zoxide/scripts/build-deb.sh
 sigmaos-zram-generator|SigmaOS-zram-generator/scripts/build-deb.sh
 sigmaos-zsh|SigmaOS-zsh/scripts/build-deb.sh
+sigmaos-zstd|SigmaOS-zstd/scripts/build-deb.sh
 sigmaos-zypper|SigmaOS-zypper/scripts/build-deb.sh
