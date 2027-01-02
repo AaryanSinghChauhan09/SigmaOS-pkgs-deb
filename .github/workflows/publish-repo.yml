@@ -39,9 +39,15 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Check out deb-producing component repos
+        env:
+          # Authenticated clones avoid anonymous git-over-https throttling
+          # (incident: run 53321244706 lost 8 fleet clones to transient
+          # failures even after retry passes).
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           mkdir -p fleet
+          git config --global url."https://x-access-token:${GH_TOKEN}@github.com/".insteadOf "https://github.com/"
           cut -d'|' -f2 tests/components.list | cut -d/ -f1 | sort -u | while read -r repo; do
             [ "$repo" = "SigmaOS-ISO" ] && continue
             git clone --depth 1 "https://github.com/AaryanSinghChauhan09/${repo}.git" "fleet/${repo}" &
