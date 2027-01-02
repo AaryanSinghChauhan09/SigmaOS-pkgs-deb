@@ -221,6 +221,7 @@ sigmaos-bin-cache|SigmaOS-bin-cache/scripts/build-deb.sh
 sigmaos-binary-stripping|SigmaOS-binary-stripping/scripts/build-deb.sh
 sigmaos-binutils|SigmaOS-binutils/scripts/build-deb.sh
 sigmaos-bios-boot|SigmaOS-bios-boot/scripts/build-deb.sh
+sigmaos-bison|SigmaOS-bison/scripts/build-deb.sh
 sigmaos-blender|SigmaOS-blender/scripts/build-deb.sh
 sigmaos-blkdiscard|SigmaOS-blkdiscard/scripts/build-deb.sh
 sigmaos-blkid|SigmaOS-blkid/scripts/build-deb.sh
@@ -257,6 +258,7 @@ sigmaos-bsd-free|SigmaOS-bsd-free/scripts/build-deb.sh
 sigmaos-bsd-ghost|SigmaOS-bsd-ghost/scripts/build-deb.sh
 sigmaos-bsd-open|SigmaOS-bsd-open/scripts/build-deb.sh
 sigmaos-bsd-ports|SigmaOS-bsd-ports/scripts/build-deb.sh
+sigmaos-btrfs-progs|SigmaOS-btrfs-progs/scripts/build-deb.sh
 sigmaos-btrfs-subvols|SigmaOS-btrfs-subvols/scripts/build-deb.sh
 sigmaos-btrfs|SigmaOS-btrfs/scripts/build-deb.sh
 sigmaos-bubblewrap|SigmaOS-bubblewrap/scripts/build-deb.sh
@@ -554,6 +556,7 @@ sigmaos-duplicates|SigmaOS-duplicates/scripts/build-deb.sh
 sigmaos-dust|SigmaOS-dust/scripts/build-deb.sh
 sigmaos-du|SigmaOS-du/scripts/build-deb.sh
 sigmaos-dynamic-user|SigmaOS-dynamic-user/scripts/build-deb.sh
+sigmaos-e2fsprogs|SigmaOS-e2fsprogs/scripts/build-deb.sh
 sigmaos-early-userspace|SigmaOS-early-userspace/scripts/build-deb.sh
 sigmaos-earlyoom|SigmaOS-earlyoom/scripts/build-deb.sh
 sigmaos-easy-rsa|SigmaOS-easy-rsa/scripts/build-deb.sh
@@ -624,6 +627,7 @@ sigmaos-file-manager|SigmaOS-file-manager/scripts/build-deb.sh
 sigmaos-file-writer|SigmaOS-file-writer/scripts/build-deb.sh
 sigmaos-filesystem|SigmaOS-filesystem/scripts/build-deb.sh
 sigmaos-files|SigmaOS-files/scripts/build-deb.sh
+sigmaos-file|SigmaOS-file/scripts/build-deb.sh
 sigmaos-findfs|SigmaOS-findfs/scripts/build-deb.sh
 sigmaos-findmnt|SigmaOS-findmnt/scripts/build-deb.sh
 sigmaos-findutils|SigmaOS-findutils/scripts/build-deb.sh
@@ -631,6 +635,7 @@ sigmaos-finger|SigmaOS-finger/scripts/build-deb.sh
 sigmaos-firefox|SigmaOS-firefox/scripts/build-deb.sh
 sigmaos-firejail|SigmaOS-firejail/scripts/build-deb.sh
 sigmaos-firewall-manager|SigmaOS-firewall-manager/scripts/build-deb.sh
+sigmaos-firewalld|SigmaOS-firewalld/scripts/build-deb.sh
 sigmaos-firewall|SigmaOS-firewall/scripts/build-deb.sh
 sigmaos-firmware-hub|SigmaOS-firmware-hub/scripts/build-deb.sh
 sigmaos-firmware-installation|SigmaOS-firmware-installation/scripts/build-deb.sh
@@ -646,6 +651,7 @@ sigmaos-flatpak-portals|SigmaOS-flatpak-portals/scripts/build-deb.sh
 sigmaos-flatpak-sandbox-management|SigmaOS-flatpak-sandbox-management/scripts/build-deb.sh
 sigmaos-fleet-management|SigmaOS-fleet-management/scripts/build-deb.sh
 sigmaos-flet|SigmaOS-flet/scripts/build-deb.sh
+sigmaos-flex|SigmaOS-flex/scripts/build-deb.sh
 sigmaos-flink|SigmaOS-flink/scripts/build-deb.sh
 sigmaos-flock|SigmaOS-flock/scripts/build-deb.sh
 sigmaos-flowtunes|SigmaOS-flowtunes/scripts/build-deb.sh
@@ -674,6 +680,7 @@ sigmaos-fwupd|SigmaOS-fwupd/scripts/build-deb.sh
 sigmaos-fyne|SigmaOS-fyne/scripts/build-deb.sh
 sigmaos-fzf|SigmaOS-fzf/scripts/build-deb.sh
 sigmaos-gamemode|SigmaOS-gamemode/scripts/build-deb.sh
+sigmaos-gawk|SigmaOS-gawk/scripts/build-deb.sh
 sigmaos-generations|SigmaOS-generations/scripts/build-deb.sh
 sigmaos-genfstab|SigmaOS-genfstab/scripts/build-deb.sh
 sigmaos-genoffice-docs|SigmaOS-genoffice-docs/scripts/build-deb.sh
@@ -734,6 +741,7 @@ sigmaos-guide-installation|SigmaOS-guide-installation/scripts/build-deb.sh
 sigmaos-guide-translations|SigmaOS-guide-translations/scripts/build-deb.sh
 sigmaos-gvfs|SigmaOS-gvfs/scripts/build-deb.sh
 sigmaos-hadoop|SigmaOS-hadoop/scripts/build-deb.sh
+sigmaos-hardware-detection|SigmaOS-hardware-detection/scripts/build-deb.sh
 sigmaos-hardware-matrix|SigmaOS-hardware-matrix/scripts/build-deb.sh
 sigmaos-hardware|SigmaOS-hardware/scripts/build-deb.sh
 sigmaos-haveged|SigmaOS-haveged/scripts/build-deb.sh
@@ -768,6 +776,7 @@ sigmaos-hyprlock|SigmaOS-hyprlock/scripts/build-deb.sh
 sigmaos-hyprpicker|SigmaOS-hyprpicker/scripts/build-deb.sh
 sigmaos-i18n|SigmaOS-i18n/scripts/build-deb.sh
 sigmaos-i3|SigmaOS-i3/scripts/build-deb.sh
+sigmaos-iana-etc|SigmaOS-iana-etc/scripts/build-deb.sh
 sigmaos-icon-themes|SigmaOS-icon-themes/scripts/build-deb.sh
 sigmaos-icu|SigmaOS-icu/scripts/build-deb.sh
 sigmaos-ide-manager|SigmaOS-ide-manager/scripts/build-deb.sh
@@ -775,6 +784,7 @@ sigmaos-id|SigmaOS-id/scripts/build-deb.sh
 sigmaos-ike|SigmaOS-ike/scripts/build-deb.sh
 sigmaos-iloveapi|SigmaOS-iloveapi/scripts/build-deb.sh
 sigmaos-iloveimg|SigmaOS-iloveimg/scripts/build-deb.sh
+sigmaos-ilovepdf|SigmaOS-ilovepdf/scripts/build-deb.sh
 sigmaos-ilovesign|SigmaOS-ilovesign/scripts/build-deb.sh
 sigmaos-image-viewer|SigmaOS-image-viewer/scripts/build-deb.sh
 sigmaos-imgui|SigmaOS-imgui/scripts/build-deb.sh
@@ -784,6 +794,7 @@ sigmaos-indicator-sound2|SigmaOS-indicator-sound2/scripts/build-deb.sh
 sigmaos-indicator-sound|SigmaOS-indicator-sound/scripts/build-deb.sh
 sigmaos-init-openrc|SigmaOS-init-openrc/scripts/build-deb.sh
 sigmaos-init-runit|SigmaOS-init-runit/scripts/build-deb.sh
+sigmaos-init-s6|SigmaOS-init-s6/scripts/build-deb.sh
 sigmaos-init-systemd|SigmaOS-init-systemd/scripts/build-deb.sh
 sigmaos-initramfs-tools|SigmaOS-initramfs-tools/scripts/build-deb.sh
 sigmaos-initramfs|SigmaOS-initramfs/scripts/build-deb.sh
@@ -798,6 +809,7 @@ sigmaos-installation-logging|SigmaOS-installation-logging/scripts/build-deb.sh
 sigmaos-installation-recovery|SigmaOS-installation-recovery/scripts/build-deb.sh
 sigmaos-installation-wizard|SigmaOS-installation-wizard/scripts/build-deb.sh
 sigmaos-installer-config|SigmaOS-installer-config/scripts/build-deb.sh
+sigmaos-install|SigmaOS-install/scripts/build-deb.sh
 sigmaos-integrity|SigmaOS-integrity/scripts/build-deb.sh
 sigmaos-inxi|SigmaOS-inxi/scripts/build-deb.sh
 sigmaos-ionice|SigmaOS-ionice/scripts/build-deb.sh
@@ -807,6 +819,7 @@ sigmaos-ipcrm|SigmaOS-ipcrm/scripts/build-deb.sh
 sigmaos-ipcs|SigmaOS-ipcs/scripts/build-deb.sh
 sigmaos-ipc|SigmaOS-ipc/scripts/build-deb.sh
 sigmaos-iperf|SigmaOS-iperf/scripts/build-deb.sh
+sigmaos-iproute2|SigmaOS-iproute2/scripts/build-deb.sh
 sigmaos-iptables|SigmaOS-iptables/scripts/build-deb.sh
 sigmaos-ironbar|SigmaOS-ironbar/scripts/build-deb.sh
 sigmaos-irq-management|SigmaOS-irq-management/scripts/build-deb.sh
@@ -871,6 +884,7 @@ sigmaos-keyring-manager|SigmaOS-keyring-manager/scripts/build-deb.sh
 sigmaos-keyring|SigmaOS-keyring/scripts/build-deb.sh
 sigmaos-kill|SigmaOS-kill/scripts/build-deb.sh
 sigmaos-kivy|SigmaOS-kivy/scripts/build-deb.sh
+sigmaos-kmod|SigmaOS-kmod/scripts/build-deb.sh
 sigmaos-knime|SigmaOS-knime/scripts/build-deb.sh
 sigmaos-krita|SigmaOS-krita/scripts/build-deb.sh
 sigmaos-kwallet|SigmaOS-kwallet/scripts/build-deb.sh
@@ -1092,6 +1106,7 @@ sigmaos-network|SigmaOS-network/scripts/build-deb.sh
 sigmaos-neutralinojs|SigmaOS-neutralinojs/scripts/build-deb.sh
 sigmaos-news|SigmaOS-news/scripts/build-deb.sh
 sigmaos-nfs|SigmaOS-nfs/scripts/build-deb.sh
+sigmaos-nftables|SigmaOS-nftables/scripts/build-deb.sh
 sigmaos-nginx|SigmaOS-nginx/scripts/build-deb.sh
 sigmaos-nicegui|SigmaOS-nicegui/scripts/build-deb.sh
 sigmaos-nice|SigmaOS-nice/scripts/build-deb.sh
@@ -1199,6 +1214,7 @@ sigmaos-pivot_root|SigmaOS-pivot_root/scripts/build-deb.sh
 sigmaos-pkg-config|SigmaOS-pkg-config/scripts/build-deb.sh
 sigmaos-pkg-core|SigmaOS-pkg-core/scripts/build-deb.sh
 sigmaos-pkg-solver|SigmaOS-pkg-solver/scripts/build-deb.sh
+sigmaos-pkgconf|SigmaOS-pkgconf/scripts/build-deb.sh
 sigmaos-pkgfile-speedup|SigmaOS-pkgfile-speedup/scripts/build-deb.sh
 sigmaos-pkgs|SigmaOS-pkgs/scripts/build-deb.sh
 sigmaos-plain|SigmaOS-plain/scripts/build-deb.sh
@@ -1244,6 +1260,7 @@ sigmaos-process-manager|SigmaOS-process-manager/scripts/build-deb.sh
 sigmaos-process-monitor|SigmaOS-process-monitor/scripts/build-deb.sh
 sigmaos-process|SigmaOS-process/scripts/build-deb.sh
 sigmaos-procps-ng|SigmaOS-procps-ng/scripts/build-deb.sh
+sigmaos-procps|SigmaOS-procps/scripts/build-deb.sh
 sigmaos-profiler|SigmaOS-profiler/scripts/build-deb.sh
 sigmaos-profile|SigmaOS-profile/scripts/build-deb.sh
 sigmaos-prometheus-node-exporter|SigmaOS-prometheus-node-exporter/scripts/build-deb.sh
@@ -1403,6 +1420,7 @@ sigmaos-settings|SigmaOS-settings/scripts/build-deb.sh
 sigmaos-sfdisk|SigmaOS-sfdisk/scripts/build-deb.sh
 sigmaos-sha256sum|SigmaOS-sha256sum/scripts/build-deb.sh
 sigmaos-shadow-utils|SigmaOS-shadow-utils/scripts/build-deb.sh
+sigmaos-shadow|SigmaOS-shadow/scripts/build-deb.sh
 sigmaos-shared-mime-info|SigmaOS-shared-mime-info/scripts/build-deb.sh
 sigmaos-shell-config|SigmaOS-shell-config/scripts/build-deb.sh
 sigmaos-shell|SigmaOS-shell/scripts/build-deb.sh
@@ -1448,6 +1466,7 @@ sigmaos-storage-manager|SigmaOS-storage-manager/scripts/build-deb.sh
 sigmaos-stream|SigmaOS-stream/scripts/build-deb.sh
 sigmaos-stty|SigmaOS-stty/scripts/build-deb.sh
 sigmaos-subiquity|SigmaOS-subiquity/scripts/build-deb.sh
+sigmaos-sudo|SigmaOS-sudo/scripts/build-deb.sh
 sigmaos-sum|SigmaOS-sum/scripts/build-deb.sh
 sigmaos-suspicious-source|SigmaOS-suspicious-source/scripts/build-deb.sh
 sigmaos-svnpath|SigmaOS-svnpath/scripts/build-deb.sh
@@ -1459,6 +1478,7 @@ sigmaos-switch-root|SigmaOS-switch_root/scripts/build-deb.sh
 sigmaos-sync|SigmaOS-sync/scripts/build-deb.sh
 sigmaos-sys-declare|SigmaOS-sys-declare/scripts/build-deb.sh
 sigmaos-sysctl|SigmaOS-sysctl/scripts/build-deb.sh
+sigmaos-sysklogd|SigmaOS-sysklogd/scripts/build-deb.sh
 sigmaos-syslog|SigmaOS-syslog/scripts/build-deb.sh
 sigmaos-sysroot|SigmaOS-sysroot/scripts/build-deb.sh
 sigmaos-system-adjustments|SigmaOS-system-adjustments/scripts/build-deb.sh
@@ -1520,6 +1540,7 @@ sigmaos-tac|SigmaOS-tac/scripts/build-deb.sh
 sigmaos-tailscale|SigmaOS-tailscale/scripts/build-deb.sh
 sigmaos-tail|SigmaOS-tail/scripts/build-deb.sh
 sigmaos-talend|SigmaOS-talend/scripts/build-deb.sh
+sigmaos-tar|SigmaOS-tar/scripts/build-deb.sh
 sigmaos-task-automation|SigmaOS-task-automation/scripts/build-deb.sh
 sigmaos-task-manager|SigmaOS-task-manager/scripts/build-deb.sh
 sigmaos-task-scheduler|SigmaOS-task-scheduler/scripts/build-deb.sh
@@ -1671,6 +1692,7 @@ sigmaos-user-quota|SigmaOS-user-quota/scripts/build-deb.sh
 sigmaos-user-resource-limits|SigmaOS-user-resource-limits/scripts/build-deb.sh
 sigmaos-userland|SigmaOS-userland/scripts/build-deb.sh
 sigmaos-users|SigmaOS-users/scripts/build-deb.sh
+sigmaos-util-linux|SigmaOS-util-linux/scripts/build-deb.sh
 sigmaos-utmpdump|SigmaOS-utmpdump/scripts/build-deb.sh
 sigmaos-uuidgen|SigmaOS-uuidgen/scripts/build-deb.sh
 sigmaos-uuidparse|SigmaOS-uuidparse/scripts/build-deb.sh
@@ -1757,4 +1779,5 @@ sigmaos-zfs-snapshots|SigmaOS-zfs-snapshots/scripts/build-deb.sh
 sigmaos-zfs|SigmaOS-zfs/scripts/build-deb.sh
 sigmaos-zip|SigmaOS-zip/scripts/build-deb.sh
 sigmaos-zoxide|SigmaOS-zoxide/scripts/build-deb.sh
+sigmaos-zram-generator|SigmaOS-zram-generator/scripts/build-deb.sh
 sigmaos-zsh|SigmaOS-zsh/scripts/build-deb.sh
