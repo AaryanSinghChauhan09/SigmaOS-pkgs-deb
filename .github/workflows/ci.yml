@@ -51,6 +51,9 @@ jobs:
       - name: components.list ↔ publish-repo.yml sync
         run: bash tests/check-ci-sync.sh
 
+      - name: Debian Policy .deb structural gate
+        run: bash tests/verify-deb-policy.sh
+
   component-debs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
