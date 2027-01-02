@@ -375,6 +375,27 @@ into fleet/ instead of per-repo actions/checkout steps;
 check-ci-sync.sh updated accordingly. Publish 53183750768
 in progress for the 1042 inventory.
 
+**Gap status update (2027-01-02, waves 28-30 + bin-name fix):**
+waves 28-30 onboarded 25+95+84 repos (positions 801-1100:
+elf/efi/efivar, duckdb, drivers*, draw*, element, echo,
+coreutils chown/chgrp/comm/chmod/chroot, cut/csplit/dd/dir,
+dpkg-genchanges, dm-verity, crun, dbeaver, dev-tools,
+data-* engines, dos-*, craft-*, crewai, crossover, dbt,
+databricks, deepseek-coder, docs, drawio, domain-blocker,
+betteroffice-*, bigquery, bulk-renamer, branding,
+brightness-control, cline, codexcli, command-code,
+compositor, cadvisor, cairo-dock, brave, ceph, bottles,
+cgroup-manager, camera-application, chatroom, boot,
+chromium-integration, build*, binary-stripping,
+buffer-cache, bigdata) -> components.list 1246,
+COMPONENTS-ACTIVE 1224. ~74 archived repos unarchived.
+CRITICAL bin-name fix: ELF-detection from target/release
+picks STALE artifacts (old Cargo.toml bin names) — always
+derive the install source from Cargo.toml [[bin]] name or
+package-name-with-underscores. 410 build-deb.sh install
+lines fixed fleet-wide and pushed. Publish 53240237504
+in progress for the 1246 inventory.
+
 ### 3.3 Build & Test Commands
 
 ```sh
