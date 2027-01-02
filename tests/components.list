@@ -1801,6 +1801,7 @@ sigmaos-window-management-library|SigmaOS-window-management-library/scripts/buil
 sigmaos-window-manager|SigmaOS-window-manager/scripts/build-deb.sh
 sigmaos-wine|SigmaOS-wine/scripts/build-deb.sh
 sigmaos-wireguard|SigmaOS-wireguard/scripts/build-deb.sh
+sigmaos-wireshark|SigmaOS-wireshark/scripts/build-deb.sh
 sigmaos-wl-clipboard|SigmaOS-wl-clipboard/scripts/build-deb.sh
 sigmaos-workspace|SigmaOS-workspace/scripts/build-deb.sh
 sigmaos-wpa-supplicant|SigmaOS-wpa-supplicant/scripts/build-deb.sh

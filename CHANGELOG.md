@@ -4,6 +4,7 @@
 
 ### Added
 
+- overlay registration for `sigmaos-wireshark` (`tests/components.list` entry plus `sigmaos-desktop-xfce` recommends) backed by the new locally implemented component repository `SigmaOS-wireshark` — offline pcap/pcapng analyzer with reproducible `.deb` packaging and DEP-8 smoke (2027-01-02)
 - reproducibility gate `tests/reproducibility-report.sh`: double-builds every suite metapackage (and the keyring package with one fixed key), asserts byte-identical `.deb`s, validates each `.buildinfo` checksum + pinned `SOURCE_DATE_EPOCH`, and diffs payload listings (diffoscope-style) across builds (2027-01-02)
 - `.buildinfo` records emitted next to every built `.deb` by `build-metapackage.sh` and `build-keyring-deb.sh` (2027-01-02)
 - `publish-deb.sh` archives matching `.buildinfo` sidecars under `repo/buildinfo/<suite>/` and fails closed on checksum mismatches (2027-01-02)
