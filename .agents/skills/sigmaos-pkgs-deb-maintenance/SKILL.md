@@ -393,8 +393,29 @@ CRITICAL bin-name fix: ELF-detection from target/release
 picks STALE artifacts (old Cargo.toml bin names) — always
 derive the install source from Cargo.toml [[bin]] name or
 package-name-with-underscores. 410 build-deb.sh install
-lines fixed fleet-wide and pushed. Publish 53240237504
-in progress for the 1246 inventory.
+lines fixed fleet-wide and pushed.
+
+Waves 31-32 (2027-01-02): wave 31 = 84 a/b-range repos
+(appimage family, aur*, apt-*, backup*, base*, api*,
+application-*, android-*, antivirus...) — 43 needed deb
+rebuilds after the bin-name fixer rewrote install lines
+(scripts were already correct; NODEB was stale-target).
+SigmaOS-shadow-utils onboarded separately: 20-bin faithful
+Debian shadow 4.13 port via debconf multi-bin template
+(install as sigmaos-<tool>, zero lintian E/W).
+Wave 32 = 84 repos (ab-boot, accessibility*, acct, mesa*,
+openvpn, pacman-*, pamac*, printer*, runit*, swaync,
+Node.js-Binary -> sigmaos-nodejs-binary pkg fix).
+components.list -> 1415, COMPONENTS-ACTIVE -> 1414.
+Publish incident chain: stale Cargo.lock in SigmaOS-workspace
+broke --locked build at 1h12m (fixed; fleet-wide
+cargo metadata --locked audit = 0 bad); 5 archived wave-31
+repos silently rejected pushes -> MISSING build-deb.sh at
+verify step. LESSON: `git commit` no-op + `; git push`
+masks failures — always audit `git status` ahead count AND
+`git cat-file -e origin/main:scripts/build-deb.sh` per
+registered repo after push sweeps. Publish 53257832613
+in progress for the 1415 inventory.
 
 ### 3.3 Build & Test Commands
 
