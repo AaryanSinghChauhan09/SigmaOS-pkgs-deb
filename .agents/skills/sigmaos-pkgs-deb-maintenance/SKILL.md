@@ -496,6 +496,14 @@ missing .git dirs (3 passes); verify step diffs
 components.list repo set vs fleet/ explicitly.
 RULE: glob-based existence checks are blind to
 missing clones — always diff the expected set.
+Incidents #6-7: 7 registered repos were PRIVATE
+(fleet-automation default) — anonymous clone AND
+GITHUB_TOKEN (repo-scoped) both fail; audit with
+`gh repo list --json visibility` ∩ components.list
+and set public. SigmaOS-wireshark was registered
+but never pushed (local-only clone) — same class as
+wave-38/43. Clone step now uses GITHUB_TOKEN
+url.insteadOf auth for public-repo throttling.
 
 ### 3.3 Build & Test Commands
 
