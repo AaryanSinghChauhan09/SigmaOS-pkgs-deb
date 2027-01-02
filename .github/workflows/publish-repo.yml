@@ -48,6 +48,18 @@ jobs:
             while [ "$(jobs -r | wc -l)" -ge 16 ]; do sleep 1; done
           done
           wait
+          # Retry pass: transient clone failures leave no fleet/<repo>
+          # dir, which the verify step's glob cannot see (incident:
+          # run 53318332726 died at exit 127 on missing SigmaOS-bzip2).
+          for attempt in 1 2 3; do
+            missing=0
+            while read -r repo; do
+              [ "$repo" = "SigmaOS-ISO" ] && continue
+              [ -d "fleet/${repo}/.git" ] || { git clone --depth 1 "https://github.com/AaryanSinghChauhan09/${repo}.git" "fleet/${repo}" || missing=1; }
+            done < <(cut -d'|' -f2 tests/components.list | cut -d/ -f1 | sort -u)
+            [ "$missing" -eq 0 ] && break
+            sleep 20
+          done
           test "$(ls fleet | wc -l)" -ge 900
       - name: Verify component build scripts exist
         # Fail fast (~1min) instead of ~20min into the amd64 build loop
@@ -56,6 +68,12 @@ jobs:
         run: |
           set -euo pipefail
           missing=0
+          # Every repo named in components.list must have been cloned —
+          # a failed clone leaves no dir and would slip past the glob.
+          while read -r repo; do
+            [ "$repo" = "SigmaOS-ISO" ] && continue
+            [ -d "fleet/${repo}" ] || { echo "MISSING CLONE: ${repo}"; missing=1; }
+          done < <(cut -d'|' -f2 tests/components.list | cut -d/ -f1 | sort -u)
           for d in fleet/SigmaOS-*/; do
             comp="$(basename "$d")"
             # SigmaOS-ISO ships sigmaos-live-credentials via
