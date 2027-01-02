@@ -595,6 +595,7 @@ sigmaos-emoji-font-support|SigmaOS-emoji-font-support/scripts/build-deb.sh
 sigmaos-encryption|SigmaOS-encryption/scripts/build-deb.sh
 sigmaos-environment-reproducibility|SigmaOS-environment-reproducibility/scripts/build-deb.sh
 sigmaos-env|SigmaOS-env/scripts/build-deb.sh
+sigmaos-epic-games|SigmaOS-epic-games/scripts/build-deb.sh
 sigmaos-equivs|SigmaOS-equivs/scripts/build-deb.sh
 sigmaos-esp|SigmaOS-esp/scripts/build-deb.sh
 sigmaos-etc-group|SigmaOS-etc-group/scripts/build-deb.sh
@@ -1098,6 +1099,7 @@ sigmaos-msgfmt|SigmaOS-msgfmt/scripts/build-deb.sh
 sigmaos-multi-monitor|SigmaOS-multi-monitor/scripts/build-deb.sh
 sigmaos-multi-user|SigmaOS-multi-user/scripts/build-deb.sh
 sigmaos-multifunction-printer-support|SigmaOS-multifunction-printer-support/scripts/build-deb.sh
+sigmaos-music-production-complete|SigmaOS-music-production-complete/scripts/build-deb.sh
 sigmaos-mutexes|SigmaOS-mutexes/scripts/build-deb.sh
 sigmaos-mv|SigmaOS-mv/scripts/build-deb.sh
 sigmaos-mx-tools|SigmaOS-mx-tools/scripts/build-deb.sh
@@ -1171,6 +1173,7 @@ sigmaos-octopi|SigmaOS-octopi/scripts/build-deb.sh
 sigmaos-od|SigmaOS-od/scripts/build-deb.sh
 sigmaos-oem-installation-mode|SigmaOS-oem-installation-mode/scripts/build-deb.sh
 sigmaos-office-interop|SigmaOS-office-interop/scripts/build-deb.sh
+sigmaos-office-suites-complete|SigmaOS-office-suites-complete/scripts/build-deb.sh
 sigmaos-office-web|SigmaOS-office-web/scripts/build-deb.sh
 sigmaos-office|SigmaOS-office/scripts/build-deb.sh
 sigmaos-official-images|SigmaOS-official-images/scripts/build-deb.sh
@@ -1250,6 +1253,7 @@ sigmaos-plain|SigmaOS-plain/scripts/build-deb.sh
 sigmaos-platform|SigmaOS-platform/scripts/build-deb.sh
 sigmaos-player-library|SigmaOS-player-library/scripts/build-deb.sh
 sigmaos-player|SigmaOS-player/scripts/build-deb.sh
+sigmaos-playnite|SigmaOS-playnite/scripts/build-deb.sh
 sigmaos-pledge-caps|SigmaOS-pledge-caps/scripts/build-deb.sh
 sigmaos-plocate|SigmaOS-plocate/scripts/build-deb.sh
 sigmaos-plotly|SigmaOS-plotly/scripts/build-deb.sh
