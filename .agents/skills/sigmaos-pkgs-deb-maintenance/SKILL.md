@@ -464,6 +464,29 @@ remainder is lib-only crates, agent/AI tooling,
 generated stub families, kernel internals.
 components.list -> 1833, check-ci-sync PASS.
 
+Waves 41-43 (2027-01-02): wave 41/42 added bzip2,
+lz4, zstd, pcre2 (Rust src/main.rs, cargo-built).
+Wave 43 = 7 POSIX userland codecs/editors
+(diffutils/kbd/ncurses/readline/vim/xz/zlib) —
+all local-only clones (no GitHub repo), same
+createRepository rate-limit class as wave 38;
+serial retry loop /tmp/create-w43.sh. LESSON
+(3rd occurrence): publish 53286742022 failed at
+~27min on SigmaOS-bison "cannot create the lock
+file ... --locked" — wave-38/42 repos were cloned
+with .gitignore'd Cargo.lock never tracked.
+Fleet audit found 31 registered repos missing
+tracked Cargo.lock; generate-lockfile + git add -f
++ push fixed all (17 pushed immediately; 7 w43
+repos pending GitHub creation). RULE: after ANY
+onboarding wave, run the lock audit
+(git ls-files --error-unmatch Cargo.lock) across
+ALL registered repos before dispatching publish —
+local-only clones and gitignored locks are the two
+recurring silent-push failure classes.
+components.list -> 1845, ACTIVE +7, make verify
+30/30, check-ci-sync PASS.
+
 ### 3.3 Build & Test Commands
 
 ```sh
