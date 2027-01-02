@@ -441,6 +441,29 @@ check-ci-sync PASS. Publish 53273078350 dispatched
 ui, view, video, console, oligarchy, community-site,
 signed, themes-loops).
 
+Waves 38-40 (2027-01-02): wave 38 = 23 Debian-core
+suite repos (tar/procps/sudo/shadow/util-linux/
+iproute2/nftables/firewalld/kmod/e2fsprogs/btrfs-progs/
+file/pkgconf/gawk/bison/flex/sysklogd/zram-generator/
+init-s6/iana-etc/ilovepdf/hardware-detection + bash
+install) — LOCAL-ONLY clones never pushed to GitHub;
+hit account secondary rate limit on createRepository,
+serial retry loop required (~1h+). LESSON: pending
+publish runs read components.list at START time —
+cancel/supersede dispatches when the registry grows
+past repos that don't exist on GitHub yet, or the
+verify step fails on missing checkouts. Wave 39 = 47
+bash repos with root sigmaos-* executables (pacman
+helpers, distro bridges xbps/zypper, app/IDE/game
+launchers); wave 40 = 4 game launchers. Root-script
+repos use the vmstat Architecture:all template with
+the install line pointing at the repo-root script
+(srcbin may differ from pkg name — grafana-loki ships
+sigmaos-loki). Remote SigmaOS-* surface fully triaged:
+remainder is lib-only crates, agent/AI tooling,
+generated stub families, kernel internals.
+components.list -> 1833, check-ci-sync PASS.
+
 ### 3.3 Build & Test Commands
 
 ```sh
