@@ -14,11 +14,10 @@
 
 ## Gaps to Fill for Full Debian Distribution Parity
 
-- [x] **`autopkgtest` (DEP-8) smoke coverage:** CI installs every component `.deb` inside a pinned trixie container and smoke-runs each installed binary; `SigmaOS-piuparts` additionally ships `debian/tests/control` + offline `debian/tests/smoke` for real autopkgtest runs.
-- [x] **Automated `piuparts` gate:** CI runs `piuparts --no-eatmydata -d trixie` per component `.deb` on the pinned trixie container (install/upgrade/purge lifecycle) alongside the flat-repo `apt-get install sigmaos-base` end-to-end step.
-- [x] **Reproducible build + `.buildinfo` publication:** metapackage and keyring builders pin `SOURCE_DATE_EPOCH` (env override or fixed default), clamp staged mtimes, emit `.buildinfo` records, `publish-deb.sh` archives and checksum-validates them, and `tests/reproducibility-report.sh` proves byte-identical double builds in CI.
-- [ ] **Multiarch parity:** cross-build component `.deb`s for `arm64` (`SIGMAOS_DEB_ARCH=arm64`) and diff payload manifests against `amd64` in CI.
-- [ ] **Offline primary-key custody audit:** complete offline signing-key custody review for `SIGMAOS_DEB_SIGN_KEY` handling.
+- [ ] **Clean-room `piuparts` & `autopkgtest` (DEP-8):** Verify install -> upgrade -> purge lifecycle in a clean `debian:trixie` chroot (`piuparts`) and add `debian/tests/control` smoke tests.
+- [ ] **Reproducible build & multiarch parity:** Verify deterministic output with pinned `SOURCE_DATE_EPOCH` and cross-build parity for both `amd64` and `arm64`.
+- [ ] **Automated `piuparts` + `autopkgtest` CI gate:** Run full install/upgrade/purge `piuparts` and DEP-8 `autopkgtest` on every published `.deb` in CI.
+- [ ] **Offline primary-key custody & `.buildinfo`:** Complete offline signing-key custody audit and publish `.buildinfo` + `diffoscope` reproducibility reports.
 
 ## References
 
