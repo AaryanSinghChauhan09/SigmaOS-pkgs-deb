@@ -57,6 +57,9 @@ jobs:
       - name: Debian Policy .deb structural gate
         run: bash tests/verify-deb-policy.sh
 
+      - name: Reproducible .deb gate
+        run: bash tests/verify-deb-repro.sh
+
   component-debs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
