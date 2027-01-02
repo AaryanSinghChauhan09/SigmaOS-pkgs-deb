@@ -487,6 +487,16 @@ recurring silent-push failure classes.
 components.list -> 1845, ACTIVE +7, make verify
 30/30, check-ci-sync PASS.
 
+Publish incident #5 (2026-01-02): run 53318332726
+(1845) died at exit 127 mid-build — a transient
+`git clone` failure left no fleet/SigmaOS-bzip2 dir
+and the verify step's `fleet/SigmaOS-*/` glob cannot
+see absent dirs. FIX shipped: clone step retries
+missing .git dirs (3 passes); verify step diffs
+components.list repo set vs fleet/ explicitly.
+RULE: glob-based existence checks are blind to
+missing clones — always diff the expected set.
+
 ### 3.3 Build & Test Commands
 
 ```sh
