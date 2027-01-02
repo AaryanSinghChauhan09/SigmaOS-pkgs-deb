@@ -34,7 +34,13 @@ for deb_a in "${WORK}/a"/*.deb; do
         echo "FAIL: non-reproducible .deb $base ($sha_a != $sha_b)" >&2
         fail=1
     else
-        echo "  ok $base ($sha_a)"
+        bi_a="$("${ROOT}/scripts/emit-buildinfo.sh" "$deb_a" "${WORK}/a")"
+        bi_b="$("${ROOT}/scripts/emit-buildinfo.sh" "$deb_b" "${WORK}/b")"
+        if ! cmp -s "$bi_a" "$bi_b"; then
+            echo "FAIL: non-reproducible .buildinfo for $base" >&2
+            fail=1
+        fi
+        echo "  ok $base ($sha_a, .buildinfo match)"
     fi
     count=$((count + 1))
 done
