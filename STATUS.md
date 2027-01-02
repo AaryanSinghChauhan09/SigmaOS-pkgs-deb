@@ -1,6 +1,6 @@
 # SigmaOS-pkgs-deb — Status, Connections & AI Agent Rules
 
-> **Last Inspected:** 2027-01-01 · **License:** `GPL-3.0-or-later` · **Maturity:** `beta`
+> **Last Inspected:** 2027-01-02 · **License:** `GPL-3.0-or-later` · **Maturity:** `beta`
 
 ## 1. Current Working Status
 
@@ -24,6 +24,13 @@
 
 Verified locally 2026-12-20: all five `tests/*.sh` pass (`publish-deb.sh`
 dry-run, keyring deb, metapackage deb, suite debs, overlay pipeline).
+
+Verified locally 2027-01-02: reproducibility gate
+`tests/reproducibility-report.sh` passes — every suite metapackage and the
+same-key keyring package rebuild byte-identically, each `.buildinfo`
+records the matching sha256 with a pinned `SOURCE_DATE_EPOCH`, and payload
+listings are identical across builds; `publish-deb.sh` archives and
+checksum-validates the sidecars (dry-run verified).
 
 Remaining steps before the overlay is "ready to use" (ordered; each maps
 to a Debian archive-process gate):

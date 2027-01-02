@@ -97,12 +97,19 @@ EOF
 # The sources entry is administrator-editable configuration.
 echo "/etc/apt/sources.list.d/sigmaos-debian.sources" > "${STAGE}/DEBIAN/conffiles"
 
+# Deterministic build metadata: honour SOURCE_DATE_EPOCH; otherwise pin a
+# fixed epoch so repeated builds of the same key/version stay byte-identical
+# apart from the (already ephemeral, test-only) signing key payload.
+EPOCH="${SOURCE_DATE_EPOCH:-1735689600}"
+export SOURCE_DATE_EPOCH="$EPOCH"
+CHANGELOG_DATE="$(date -u -d "@${EPOCH}" '+%a, %d %b %Y %H:%M:%S +0000')"
+
 # changelog.Debian.gz — Debian policy changelog for the overlay package.
 {
     printf '%s (%s) trixie-sigmaos; urgency=medium\n\n' "sigmaos-archive-keyring" "$VERSION"
     printf '  * Initial SigmaOS overlay packaging.\n\n'
     printf ' -- SigmaOS Contributors <sigmaos@users.noreply.github.com>  %s\n' \
-        "$(date -u '+%a, %d %b %Y %H:%M:%S %z')"
+        "$CHANGELOG_DATE"
 } | gzip -9n > "${STAGE}/usr/share/doc/sigmaos-archive-keyring/changelog.Debian.gz"
 
 cat > "${STAGE}/DEBIAN/control" <<EOF
@@ -122,5 +129,22 @@ DEB="${OUT}/sigmaos-archive-keyring_${VERSION}_${ARCH}.deb"
 # Normalize permissions for lintian (non-standard-dir/file-perm warnings).
 find "$STAGE" -type d -exec chmod 0755 {} +
 find "$STAGE" -type f -exec chmod 0644 {} +
+find "$STAGE" -exec touch -d "@${EPOCH}" {} +
 dpkg-deb --build -Zxz --root-owner-group "$STAGE" "$DEB" >/dev/null
+
+# Reproducibility record: .buildinfo-style sidecar for the keyring package.
+{
+    printf 'Format: 1.0-SigmaOS\n'
+    printf 'Source: SigmaOS-pkgs-deb\n'
+    printf 'Binary: sigmaos-archive-keyring\n'
+    printf 'Version: %s\n' "$VERSION"
+    printf 'Architecture: %s\n' "$ARCH"
+    printf 'Build-Date: %s\n' "$CHANGELOG_DATE"
+    printf 'Build-Path: /build/SigmaOS-pkgs-deb\n'
+    printf 'Checksums-Sha256:\n'
+    printf ' %s %s sigmaos-archive-keyring_%s_%s.deb\n' \
+        "$(sha256sum "$DEB" | awk '{print $1}')" "$(stat -c '%s' "$DEB")" "$VERSION" "$ARCH"
+    printf 'Environment:\n'
+    printf ' SOURCE_DATE_EPOCH=%s\n' "$EPOCH"
+} > "${OUT}/sigmaos-archive-keyring_${VERSION}_${ARCH}.buildinfo"
 echo "$DEB"

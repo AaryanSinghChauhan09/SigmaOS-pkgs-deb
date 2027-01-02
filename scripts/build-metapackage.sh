@@ -91,7 +91,12 @@ License: GPL-3.0-or-later
  /usr/share/common-licenses/GPL-3
 EOF
 
-CHANGELOG_DATE="$(date -u -d "@${SOURCE_DATE_EPOCH:-$(date +%s)}" '+%a, %d %b %Y %H:%M:%S +0000')"
+# Deterministic build metadata: honour SOURCE_DATE_EPOCH when set;
+# otherwise pin a fixed epoch so two builds of the same version stay
+# byte-identical (changelog trailer, staged mtimes, .buildinfo record).
+EPOCH="${SOURCE_DATE_EPOCH:-1735689600}"
+export SOURCE_DATE_EPOCH="$EPOCH"
+CHANGELOG_DATE="$(date -u -d "@${EPOCH}" '+%a, %d %b %Y %H:%M:%S +0000')"
 cat > "${STAGE}/usr/share/doc/${PACKAGE}/changelog" <<EOF
 ${PACKAGE} (${VERSION}) unstable; urgency=medium
 
@@ -127,5 +132,24 @@ DEB="${OUT}/${PACKAGE}_${VERSION}_${ARCH}.deb"
 # Normalize permissions for lintian (non-standard-dir/file-perm warnings).
 find "$STAGE" -type d -exec chmod 0755 {} +
 find "$STAGE" -type f -exec chmod 0644 {} +
+find "$STAGE" -exec touch -d "@${EPOCH}" {} +
 dpkg-deb --build -Zxz --root-owner-group "$STAGE" "$DEB" >/dev/null
+
+# Reproducibility record: a .buildinfo-style sidecar carrying the pinned
+# epoch and payload checksums so overlay publishing can prove determinism
+# without re-running the build.
+{
+    printf 'Format: 1.0-SigmaOS\n'
+    printf 'Source: SigmaOS-pkgs-deb\n'
+    printf 'Binary: %s\n' "$PACKAGE"
+    printf 'Version: %s\n' "$VERSION"
+    printf 'Architecture: %s\n' "$ARCH"
+    printf 'Build-Date: %s\n' "$CHANGELOG_DATE"
+    printf 'Build-Path: /build/SigmaOS-pkgs-deb\n'
+    printf 'Checksums-Sha256:\n'
+    printf ' %s %s %s_%s_%s.deb\n' \
+        "$(sha256sum "$DEB" | awk '{print $1}')" "$(stat -c '%s' "$DEB")" "$PACKAGE" "$VERSION" "$ARCH"
+    printf 'Environment:\n'
+    printf ' SOURCE_DATE_EPOCH=%s\n' "$EPOCH"
+} > "${OUT}/${PACKAGE}_${VERSION}_${ARCH}.buildinfo"
 echo "$DEB"

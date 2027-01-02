@@ -4,6 +4,10 @@
 
 ### Added
 
+- reproducibility gate `tests/reproducibility-report.sh`: double-builds every suite metapackage (and the keyring package with one fixed key), asserts byte-identical `.deb`s, validates each `.buildinfo` checksum + pinned `SOURCE_DATE_EPOCH`, and diffs payload listings (diffoscope-style) across builds (2027-01-02)
+- `.buildinfo` records emitted next to every built `.deb` by `build-metapackage.sh` and `build-keyring-deb.sh` (2027-01-02)
+- `publish-deb.sh` archives matching `.buildinfo` sidecars under `repo/buildinfo/<suite>/` and fails closed on checksum mismatches (2027-01-02)
+
 - trixie-sigmaos-security suite + publish --suite override (2026-12-20, `e027f9b`)
 - publish via sigmaos-reprepro with system-reprepro fallback (2026-12-19, `0c5cddb`)
 - suite metapackages sigmaos-base + sigmaos-desktop-xfce (2026-12-19, `a17d888`)

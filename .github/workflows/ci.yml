@@ -45,6 +45,9 @@ jobs:
       - name: suite metapackages
         run: bash tests/build-suite-debs.sh
 
+      - name: reproducible metapackage builds + .buildinfo records
+        run: bash tests/reproducibility-report.sh
+
       - name: overlay pipeline
         run: bash tests/overlay-pipeline.sh
 

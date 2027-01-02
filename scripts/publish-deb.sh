@@ -96,13 +96,30 @@ for cand in sigmaos-reprepro reprepro; do
 done
 
 for deb in "${DEBS[@]}"; do
+    # Fail closed on stale reproducibility records: a .buildinfo sidecar
+    # must match the .deb it ships with before anything enters the repo.
+    info_sidecar="${deb%.deb}.buildinfo"
+    if [[ -f "$info_sidecar" ]]; then
+        deb_sha="$(sha256sum "$deb" | awk '{print $1}')"
+        grep -q "^ ${deb_sha} " "$info_sidecar" || {
+            echo "publish-deb: .buildinfo checksum mismatch for $deb" >&2
+            exit 1
+        }
+    fi
     if [[ "$DRY_RUN" -eq 1 ]]; then
         printf '%s -b %s includedeb %s %s\n' "${REP_BIN:-reprepro}" "$REPO_DIR" "$SUITE" "$deb"
+        if [[ -f "$info_sidecar" ]]; then
+            printf 'cp %s %s/buildinfo/%s/\n' "$info_sidecar" "$REPO_DIR" "$SUITE"
+        fi
     else
         if [[ -z "$REP_BIN" ]]; then
             echo "publish-deb: neither sigmaos-reprepro nor reprepro installed; use --dry-run" >&2
             exit 1
         fi
         "$REP_BIN" -b "$REPO_DIR" includedeb "$SUITE" "$deb"
+        if [[ -f "$info_sidecar" ]]; then
+            mkdir -p "${REPO_DIR}/buildinfo/${SUITE}"
+            install -m 644 "$info_sidecar" "${REPO_DIR}/buildinfo/${SUITE}/"
+        fi
     fi
 done
