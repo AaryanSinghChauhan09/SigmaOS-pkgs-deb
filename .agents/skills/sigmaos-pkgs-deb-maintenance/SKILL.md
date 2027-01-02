@@ -417,6 +417,30 @@ masks failures — always audit `git status` ahead count AND
 registered repo after push sweeps. Publish 53257832613
 in progress for the 1415 inventory.
 
+Waves 33-37 (2027-01-02): waves 33-36 finished the
+src/main.rs remote sweep — 84+80+79+57 repos
+(components.list -> 1715, ACTIVE -> 1713). Wave 37
+opened the no-main.rs surface: audited local clones
+for bin/ executables; 45 repos onboarded via a
+multi-script variant of the Architecture:all template
+(installs every bin/sigmaos-*/sigma-* script) — shells
+(bash/zsh/fish/dots), userland (200+ helper scripts in
+one deb), iso-builder (14 sigmaos-iso-* scripts),
+app launchers/integrations. These repos were absent
+from COMPONENTS.toml entirely — generated full
+[[component]] entries into both registries.
+LESSON: when generating build-deb.sh from the vmstat
+template, the Description-stanza rewrite regex must run
+AFTER the pkg-name substitution (it matches the
+post-substitution text) — a stale "vmstat-compatible"
+synopsis shipped in 45 controls until caught and
+re-pushed pre-dispatch. components.list -> 1760,
+check-ci-sync PASS. Publish 53273078350 dispatched
+(53271878096 superseded; 53263139260 still ahead).
+9 repos skipped (no sigmaos-* scripts: plugin-registry,
+ui, view, video, console, oligarchy, community-site,
+signed, themes-loops).
+
 ### 3.3 Build & Test Commands
 
 ```sh
